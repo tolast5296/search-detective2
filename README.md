@@ -1,1 +1,1 @@
-# Patetaro
+# 検索探偵パテ太郎 (Patetaro)
