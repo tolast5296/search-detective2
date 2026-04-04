@@ -1,8 +1,30 @@
 # 検索探偵パテ太郎
 
 ## 主要ドキュメント
-- docs/game_design_spec.md — ゲーム設計仕様書
-- docs/foreshadowing_management.md — 伏線管理表
+
+### ドキュメントマップ
+```
+docs/
+├── game_design_spec.md          — ゲーム設計仕様書（ハブ文書）
+├── foreshadowing_management.md  — 伏線管理表
+├── episodes/
+│   ├── episode1.md              — 第1話「看板娘の名前」詳細設計
+│   ├── episode2.md              — 第2話（特許）設計要件
+│   ├── episode3.md              — 第3話（意匠）設計要件
+│   └── episode4.md              — 第4話（クライマックス）詳細設計
+├── technical_design.md          — 技術設計書（テンプレート）
+├── search_database_spec.md      — 検索データベース設計書（テンプレート）
+├── ui_spec.md                   — UI詳細仕様書（テンプレート）
+└── asset_list.md                — アセット管理表（テンプレート）
+```
+
+### 設計書サイズ管理ルール
+- 1ファイル500行を上限目安。超えたら分割を検討
+- エピソード詳細は必ず episodes/ 配下の個別ファイルに記載（game_design_spec.md には入れない）
+- 同じ情報を複数ファイルに書かない。ポインタ（リンク）で参照する
+- 未決定事項のステータス管理は game_design_spec.md セクション7 に一元化
+
+### タスク別ガイド
 - .claude/skills/ — タスク別ガイド（エピソード設計、仕様書レビュー、Electron機能追加等）
 
 ## 言語
