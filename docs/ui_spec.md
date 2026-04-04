@@ -2,6 +2,7 @@
 
 > 本ファイルは実装開始前に詳細を記入する。現時点ではセクション構成のみ定義。
 > UI設計の基本方針は [game_design_spec.md](game_design_spec.md) セクション6を参照。
+> 関連仕様: [game_design_spec.md](game_design_spec.md) セクション3.1（J-PlatPat風検索）、3.3（フェーズ構成）
 
 ## 1. 画面一覧
 
