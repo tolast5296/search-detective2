@@ -8,14 +8,15 @@ docs/
 ├── game_design_spec.md          — ゲーム設計仕様書（ハブ文書）[確定]
 ├── foreshadowing_management.md  — 伏線管理表 [確定]
 ├── episodes/
-│   ├── episode1.md              — 第1話「看板娘の名前」詳細設計 [確定]
-│   ├── episode2.md              — 第2話（特許）設計要件 [確定]
-│   ├── episode3.md              — 第3話（意匠）設計要件 [確定]
-│   └── episode4.md              — 第4話（クライマックス）詳細設計 [確定]
-├── technical_design.md          — 技術設計書 [実装時記入]
-├── search_database_spec.md      — 検索データベース設計書 [実装時記入]
-├── ui_spec.md                   — UI詳細仕様書 [実装時記入]
-└── asset_list.md                — アセット管理表 [制作時記入]
+│   ├── episode1.md              — 第1話「看板娘の名前」詳細設計
+│   ├── episode2.md              — 第2話「二番煎じの味」（特許基礎）詳細設計
+│   ├── episode3.md              — 第3話「消えない異音」（特許応用）詳細設計
+│   ├── episode4.md              — 第4話「もうひとつの顔」（意匠）詳細設計
+│   └── episode5.md              — 第5話（クライマックス）詳細設計
+├── technical_design.md          — 技術設計書（テンプレート）
+├── search_database_spec.md      — 検索データベース設計書（テンプレート）
+├── ui_spec.md                   — UI詳細仕様書（テンプレート）
+└── asset_list.md                — アセット管理表（テンプレート）
 ```
 
 ### 設計書サイズ管理ルール
