@@ -7,6 +7,8 @@
 docs/
 ├── game_design_spec.md          — ゲーム設計仕様書（ハブ文書）[確定]
 ├── foreshadowing_management.md  — 伏線管理表 [確定]
+├── glossary.md                  — 用語集（正式用語・表記揺れ対応表）
+├── dependency_map.md            — 文書間依存関係マップ
 ├── episodes/
 │   ├── episode1.md              — 第1話「看板娘の名前」詳細設計
 │   ├── episode2.md              — 第2話「二番煎じの味」（特許基礎）詳細設計
@@ -17,6 +19,8 @@ docs/
 ├── search_database_spec.md      — 検索データベース設計書（テンプレート）
 ├── ui_spec.md                   — UI詳細仕様書（テンプレート）
 └── asset_list.md                — アセット管理表（テンプレート）
+scripts/
+└── check_foreshadowing.sh       — 伏線整合性チェックスクリプト
 ```
 
 ### 設計書サイズ管理ルール
@@ -36,6 +40,8 @@ docs/
 - 設計判断やステータスの変更は game_design_spec.md セクション7「未決定事項」に反映すること
 - セクション7でステータスが「確定」の項目を変更する場合、必ずユーザーに確認すること
 - エピソード内容を変更する際は、foreshadowing_management.md への影響を確認すること
+- エピソード内容・伏線を変更した後は `bash scripts/check_foreshadowing.sh` を実行して整合性を確認すること
+- 変更の影響範囲は `docs/dependency_map.md` の変更シナリオ別チェックリストで確認すること
 - ドキュメント間の相互参照（セクション番号・ファイル参照）の整合性を維持すること
 
 ## 作業効率化
@@ -43,7 +49,7 @@ docs/
 - Read ツールは構造の把握や少量の確認に使い、大量のテキスト操作には使わない
 
 ## 用語
-- プロジェクト固有用語（おっふ、法域、TSUKUMO、九十九堂等）は既存ドキュメントの用法に従うこと
+- プロジェクト固有用語（おっふ、法域、TSUKUMO、九十九堂等）は `docs/glossary.md` の定義と表記ルールに従うこと
 
 ## 技術スタック
 - Electron + React + TypeScript（ESM）

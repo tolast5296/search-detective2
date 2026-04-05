@@ -34,6 +34,7 @@
 3. **foreshadowing_management.md セクション6**: エピソード間のテーマ対称性が維持されているか
 4. **foreshadowing_management.md セクション8**: 完全性チェックリストの全項目を実行し、パスすることを確認する
 5. **game_design_spec.md セクション7**: 変更に伴うステータス更新を反映する
+6. **自動チェック**: `bash scripts/check_foreshadowing.sh` を実行し、全チェックが通過することを確認する
 
 ## 検索ノイズの設計原則
 
