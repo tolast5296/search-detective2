@@ -14,13 +14,14 @@
 
 ## 追加手順
 
-1. game_design_spec.md で対象レコードの設計意図（検索ノイズか、事件の証拠か、伏線か）を確認する
+1. `bash scripts/get_episode_context.sh <N>` で対象エピソードの設計意図（ノイズ・証拠・伏線）を確認する
 2. `src/renderer/data/database/` に該当法域のJSONファイルを編集する
-3. 検索ノイズとして追加する場合、foreshadowing_management.md セクション1の混入度設計に従う
+3. 検索ノイズとして追加する場合、`get_episode_context.sh` 出力の「検索ノイズ B-xx」セクションの混入度設計に従う
 4. レコードの詳細テキストには必ずクリック可能な内容を含める（フェアプレイ原則）
 
 ## 整合性チェック
 
-- 追加レコードの法域がエピソードの主軸法域と一致しているか（game_design_spec.md セクション3.4.1）
-- 伏線レコードの場合、foreshadowing_management.md に記載されているか
+- `bash scripts/check_foreshadowing.sh` を実行し、伏線整合性を確認する
+- `bash scripts/check_glossary_terms.sh <変更したファイル>` で用語表記を確認する
+- 追加レコードの法域がエピソードの主軸法域と一致しているか
 - 検索フィールドの値がゲーム内検索ロジックで正しくヒットするか確認する

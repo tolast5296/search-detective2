@@ -4,9 +4,9 @@
 
 ## 事前確認
 
-1. game_design_spec.md セクション7「未決定事項」で対象エピソードのステータスを確認する
-2. 「確定」ステータスの場合、ユーザーの承認なしに変更しない
-3. foreshadowing_management.md を通読し、対象エピソードに関連する伏線を把握する
+1. `bash scripts/get_episode_context.sh <N>` を実行し、対象エピソードの関連情報を一括取得する
+2. 出力の「未決定事項」セクションで「確定」ステータスの項目がある場合、ユーザーの承認なしに変更しない
+3. 出力の「検索ノイズ B-xx」「検索スキル表」「テーマ対称構造」を確認し、変更の影響範囲を把握する
 
 ## エピソードの必須構成要素
 
@@ -29,12 +29,11 @@
 
 エピソード内容を変更した後、以下を順に確認する:
 
-1. **foreshadowing_management.md セクション1-2**: 伏線の挿入話・トリガー検索操作・混入度が整合しているか
-2. **foreshadowing_management.md セクション3**: 検索スキルの「教える話→第4話での使用箇所」が整合しているか
-3. **foreshadowing_management.md セクション6**: エピソード間のテーマ対称性が維持されているか
-4. **foreshadowing_management.md セクション8**: 完全性チェックリストの全項目を実行し、パスすることを確認する
-5. **game_design_spec.md セクション7**: 変更に伴うステータス更新を反映する
-6. **自動チェック**: `bash scripts/check_foreshadowing.sh` を実行し、全チェックが通過することを確認する
+1. **変更シナリオの特定**: `bash scripts/get_change_checklist.sh <scenario>` で該当するチェックリストを取得し、手順に従う（skill/noise/oppu/story 等）
+2. **自動チェック**: `bash scripts/check_foreshadowing.sh` を実行し、全チェックが通過することを確認する
+3. **相互参照チェック**: `bash scripts/check_cross_references.sh` を実行し、リンク切れがないことを確認する
+4. **用語チェック**: `bash scripts/check_glossary_terms.sh <変更したファイル>` で非推奨表記がないことを確認する
+5. **ステータス更新**: 必要に応じて `bash scripts/get_undecided_status.sh` で現在のステータスを確認し、game_design_spec.md セクション7を更新する
 
 ## 検索ノイズの設計原則
 
