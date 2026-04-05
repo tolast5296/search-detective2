@@ -25,7 +25,7 @@
 | パテ太郎 | — | 主人公AI。TSUKUMO特許技術のコピー品 | game_design_spec.md セクション1 |
 | TSUKUMO | ツクモ（検索キーワードとして） | AIサービスブランド名。ツクモテクノロジーズの製品名 | foreshadowing_management.md セクション1 |
 | ツクモテクノロジーズ | — | TSUKUMO特許の元権利者（解散済み企業）。正式な企業名称 | game_design_spec.md #7 |
-| 九十九堂 | — | 第1話の舞台となる老舗和菓子屋。「ツクモ」の音で命名伏線を担う | episode1.md |
+| 九十九屋 | — | 第1話の舞台となる老舗和菓子屋。「ツクモ」の音で命名伏線を担う | episode1.md |
 | 笹原 | 笹原（仮） | 製造者。ツクモテクノロジーズ元開発者。正式名は未定（#20） | game_design_spec.md #7, #20 |
 | J-PlatPat | — | 特許庁の公式IPデータベース。ゲーム内UIのモデル | game_design_spec.md セクション3.1 |
 | Patent Tycoon | パテントタイクーン | 前作ゲーム。本作のUI連動手法を継承 | game_design_spec.md セクション2.2 |
