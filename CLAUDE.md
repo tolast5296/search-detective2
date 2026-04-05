@@ -9,9 +9,10 @@ docs/
 ├── foreshadowing_management.md  — 伏線管理表
 ├── episodes/
 │   ├── episode1.md              — 第1話「看板娘の名前」詳細設計
-│   ├── episode2.md              — 第2話（特許）設計要件
-│   ├── episode3.md              — 第3話（意匠）設計要件
-│   └── episode4.md              — 第4話（クライマックス）詳細設計
+│   ├── episode2.md              — 第2話「二番煎じの味」（特許基礎）詳細設計
+│   ├── episode3.md              — 第3話「消えない異音」（特許応用）詳細設計
+│   ├── episode4.md              — 第4話「もうひとつの顔」（意匠）詳細設計
+│   └── episode5.md              — 第5話（クライマックス）詳細設計
 ├── technical_design.md          — 技術設計書（テンプレート）
 ├── search_database_spec.md      — 検索データベース設計書（テンプレート）
 ├── ui_spec.md                   — UI詳細仕様書（テンプレート）
