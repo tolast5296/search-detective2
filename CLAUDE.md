@@ -5,8 +5,8 @@
 ### ドキュメントマップ
 ```
 docs/
-├── game_design_spec.md          — ゲーム設計仕様書（ハブ文書）
-├── foreshadowing_management.md  — 伏線管理表
+├── game_design_spec.md          — ゲーム設計仕様書（ハブ文書）[確定]
+├── foreshadowing_management.md  — 伏線管理表 [確定]
 ├── episodes/
 │   ├── episode1.md              — 第1話「看板娘の名前」詳細設計
 │   ├── episode2.md              — 第2話「二番煎じの味」（特許基礎）詳細設計
