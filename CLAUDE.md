@@ -17,12 +17,7 @@ docs/
 │   └── episode5.md              — 第5話（クライマックス）詳細設計
 ├── evaluation/
 │   ├── evaluation_guide.md      — エピソード評価手順書（評価基準＋チェックリスト）
-│   ├── episode1_evaluation.md   — 第1話 評価書
-│   ├── episode2_evaluation.md   — 第2話 評価書
-│   ├── episode3_evaluation.md   — 第3話 評価書
-│   ├── episode4_evaluation.md   — 第4話 評価書
-│   ├── episode5_evaluation.md   — 第5話 評価書
-│   └── cross_episode_evaluation.md — クロスエピソード評価書
+│   └── evaluation_results.md    — 全エピソード評価結果（個別評価＋クロスエピソード評価）
 ├── technical_design.md          — 技術設計書（テンプレート）
 ├── search_database_spec.md      — 検索データベース設計書（テンプレート）
 ├── ui_spec.md                   — UI詳細仕様書（テンプレート）
