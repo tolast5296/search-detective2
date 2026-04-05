@@ -7,6 +7,10 @@
           {
             "type": "command",
             "command": "bash .claude/hooks/post-edit-foreshadowing-check.sh"
+          },
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/post-edit-glossary-check.sh"
           }
         ]
       }

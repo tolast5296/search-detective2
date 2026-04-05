@@ -23,7 +23,14 @@ docs/
 ├── ui_spec.md                   — UI詳細仕様書（テンプレート）
 └── asset_list.md                — アセット管理表（テンプレート）
 scripts/
-└── check_foreshadowing.sh       — 伏線整合性チェックスクリプト
+├── check_foreshadowing.sh       — 伏線整合性チェック
+├── check_cross_references.sh    — 相互参照（リンク・セクション番号）チェック
+├── check_glossary_terms.sh      — 用語表記チェック（ファイル指定 or 全件）
+├── check_glossary_compliance.sh — 用語表記一括チェック（全ドキュメント）
+├── get_episode_context.sh       — エピソード関連情報の一括抽出
+├── get_change_checklist.sh      — 変更シナリオ別チェックリスト抽出
+├── get_undecided_status.sh      — 未決定事項ステータス抽出
+└── prepare_episode_edit.sh      — エピソード編集準備（上記の合成）
 ```
 
 ### 設計書サイズ管理ルール
@@ -42,9 +49,9 @@ scripts/
 - セクション構成・番号付けを変更しないこと
 - 設計判断やステータスの変更は game_design_spec.md セクション7「未決定事項」に反映すること
 - セクション7でステータスが「確定」の項目を変更する場合、必ずユーザーに確認すること
-- エピソード内容を変更する際は、foreshadowing_management.md への影響を確認すること
-- エピソード内容・伏線を変更した後は `bash scripts/check_foreshadowing.sh` を実行して整合性を確認すること
-- 変更の影響範囲は `docs/dependency_map.md` の変更シナリオ別チェックリストで確認すること
+- エピソード編集時は `bash scripts/prepare_episode_edit.sh <N> [シナリオ]` で事前情報を取得すること
+- エピソード内容・伏線を変更した後は `bash scripts/check_foreshadowing.sh` を実行して整合性を確認すること（PostToolUseフックでも自動実行）
+- 変更の影響範囲は `bash scripts/get_change_checklist.sh <シナリオ>` で確認すること
 - ドキュメント間の相互参照（セクション番号・ファイル参照）の整合性を維持すること
 - 相互参照にはGFM自動生成アンカーを使用すること（例: `[セクション3.1](game_design_spec.md#31-コアメカニクスj-platpat風検索)`）。見出し変更時は参照元も更新すること
 - 設計内容を変更した場合、対象ファイルの変更履歴セクションに日付・変更内容を記録すること
@@ -52,6 +59,7 @@ scripts/
 ## 作業効率化
 - 大量のテキストをコンテキストに読み込まないこと。ファイルの抽出・結合・置換は `sed`, `cat`, `cp` 等のシェルコマンドで直接ファイルに書き出し、結果を標準出力に流さない
 - Read ツールは構造の把握や少量の確認に使い、大量のテキスト操作には使わない
+- ドキュメント横断の情報収集には `scripts/` 配下の抽出スクリプトを使い、ファイル全体の読み込みを避けること
 
 ## 用語
 - プロジェクト固有用語（おっふ、法域、TSUKUMO、九十九堂等）は `docs/glossary.md` の定義と表記ルールに従うこと
