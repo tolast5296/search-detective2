@@ -15,6 +15,8 @@ docs/
 │   ├── episode3.md              — 第3話「消えない異音」（特許応用）詳細設計
 │   ├── episode4.md              — 第4話「もうひとつの顔」（意匠）詳細設計
 │   └── episode5.md              — 第5話（クライマックス）詳細設計
+├── evaluation/
+│   └── evaluation_guide.md      — エピソード評価手順書（評価基準＋チェックリスト）
 ├── technical_design.md          — 技術設計書（テンプレート）
 ├── search_database_spec.md      — 検索データベース設計書（テンプレート）
 ├── ui_spec.md                   — UI詳細仕様書（テンプレート）
