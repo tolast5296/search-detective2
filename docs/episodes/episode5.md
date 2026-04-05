@@ -1,6 +1,6 @@
 # 第5話 AIエージェント編（全法域収束・クライマックス）
 
-> 本ファイルは [game_design_spec.md](../game_design_spec.md) セクション4.4〜4.6, 4.5.3〜4.5.4, 4.7.5, 4.8, 4.9 から抽出したエピソード詳細設計である。
+> 本ファイルは [game_design_spec.md セクション4.4〜4.6](../game_design_spec.md#4446-第4話の詳細設計), [4.7.5](../game_design_spec.md#47549-依頼人黒幕設計着替えろの提示主体オチの方向性トーンコントロール) から抽出したエピソード詳細設計である。
 > 伏線との対応は [foreshadowing_management.md](../foreshadowing_management.md) を参照。
 
 ## 1. 基本情報
