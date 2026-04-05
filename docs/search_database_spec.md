@@ -2,11 +2,25 @@
 
 > 本ファイルは実装開始前に詳細を記入する。現時点ではセクション構成のみ定義。
 > エピソード別の検索レコードは [episodes/](episodes/) 配下の各エピソード設計書を参照。
-> 関連仕様: [game_design_spec.md](game_design_spec.md) セクション3.2（検索フィールド構成）、[foreshadowing_management.md](foreshadowing_management.md) セクション1〜2（ノイズレコード定義）
+> 関連仕様: [game_design_spec.md セクション3.2](game_design_spec.md#32-検索フィールド構成)（検索フィールド構成）、[foreshadowing_management.md セクション1〜2](foreshadowing_management.md#1-明の誘導検索ノイズとしての伏線)（ノイズレコード定義）
 
 ## 1. データモデル
 
-<!-- レコードの型定義（TypeScript interface） -->
+<!--
+記入ガイド:
+- 各レコード型のTypeScript interfaceを定義（サブセクション1.1〜1.3）
+- 共通フィールド（ID、タイトル、日付等）と種別固有フィールドを分けて定義
+- 参照: game_design_spec.md セクション3.2（検索フィールド構成）— 出願番号、出願日、出願人等
+
+記入例:
+  interface PatentRecord {
+    id: string;
+    title: string;
+    applicant: string;
+    filingDate: string;
+    // ...
+  }
+-->
 
 ### 1.1 特許レコード
 
@@ -16,7 +30,13 @@
 
 ## 2. レコード一覧
 
-<!-- 全エピソードのレコードをID付きで管理 -->
+<!--
+記入ガイド:
+- 各エピソードで使用するレコードをID付きでリスト化（サブセクション2.1〜2.5）
+- レコードの具体的内容は各エピソード設計書（episodes/episode1.md等）を参照して記入
+- 2.5（検索ノイズ用レコード）は foreshadowing_management.md セクション1（B-01〜B-05）を参照
+- フォーマット: テーブル形式（ID / タイトル / 種別 / エピソード / ノイズ/本筋）
+-->
 
 ### 2.1 第1話レコード
 
@@ -30,7 +50,13 @@
 
 ## 3. 検索ロジック
 
-<!-- フィルタリング仕様、マッチングルール -->
+<!--
+記入ガイド:
+- 3.1: 各検索フィールドのマッチング方式（完全一致/部分一致/前方一致等）を定義
+- 3.2: ノイズレコードの混入ロジック。参照: foreshadowing_management.md セクション1〜2
+- 3.3: 検索結果のソート順（日付順/関連度順等）
+- ゲームロジックはpure functionとして実装（CLAUDE.md「テスト」参照）
+-->
 
 ### 3.1 検索フィールドとマッチング方式
 
@@ -40,4 +66,10 @@
 
 ## 4. データ整合性ルール
 
-<!-- レコード追加時のチェックリスト、伏線管理表との対応確認 -->
+<!--
+記入ガイド:
+- レコード追加・変更時のチェックリストを定義
+- foreshadowing_management.md との整合性確認手順
+- scripts/check_foreshadowing.sh による自動チェックとの連携方法
+- 参照: dependency_map.md セクション2（変更シナリオ別チェックリスト）
+-->

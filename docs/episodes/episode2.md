@@ -1,6 +1,6 @@
 # 第2話「二番煎じの味」（特許基礎・検索スキル導入）
 
-> 本ファイルは [game_design_spec.md](../game_design_spec.md) セクション4.7.2 から抽出したエピソード詳細設計である。
+> 本ファイルは [game_design_spec.md セクション4.7.2](../game_design_spec.md#472-第2話二番煎じの味特許基礎) から抽出したエピソード詳細設計である。
 > 伏線との対応は [foreshadowing_management.md](../foreshadowing_management.md) を参照。
 
 ## 1. 基本情報

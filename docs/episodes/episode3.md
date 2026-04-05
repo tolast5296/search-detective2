@@ -1,6 +1,6 @@
 # 第3話「消えない異音」（特許応用・ソフトウェア発明）
 
-> 本ファイルは [game_design_spec.md](../game_design_spec.md) セクション4.7.3 から抽出したエピソード詳細設計である。
+> 本ファイルは [game_design_spec.md セクション4.7.3](../game_design_spec.md#473-第3話消えない異音特許応用) から抽出したエピソード詳細設計である。
 > 伏線との対応は [foreshadowing_management.md](../foreshadowing_management.md) を参照。
 
 ## 1. 基本情報
