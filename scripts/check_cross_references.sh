@@ -71,6 +71,17 @@ for md_file in $(find "$DOCS_DIR" -name "*.md" | sort); do
       continue
     fi
 
+    # HTMLコメント内の参照はスキップ（ファイル内部の番号体系等の誤検出を防止）
+    in_comment=$(awk -v target="$line_num" '
+      BEGIN { in_c=0 }
+      /<!--/ { in_c=1 }
+      NR==target { print in_c; exit }
+      /-->/ { in_c=0 }
+    ' "$md_file")
+    if [ "$in_comment" = "1" ]; then
+      continue
+    fi
+
     line_content=$(sed -n "${line_num}p" "$md_file")
     if echo "$line_content" | grep -q "foreshadowing_management.md"; then
       target_file="${DOCS_DIR}/foreshadowing_management.md"
