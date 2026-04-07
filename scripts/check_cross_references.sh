@@ -71,11 +71,39 @@ for md_file in $(find "$DOCS_DIR" -name "*.md" | sort); do
       continue
     fi
 
+    # HTMLコメント内の参照はスキップ（ファイル内部の番号体系等の誤検出を防止）
+    in_comment=$(awk -v target="$line_num" '
+      BEGIN { in_c=0 }
+      /<!--/ { in_c=1 }
+      NR==target { print in_c; exit }
+      /-->/ { in_c=0 }
+    ' "$md_file")
+    if [ "$in_comment" = "1" ]; then
+      continue
+    fi
+
     line_content=$(sed -n "${line_num}p" "$md_file")
-    if echo "$line_content" | grep -q "foreshadowing_management.md"; then
-      target_file="${DOCS_DIR}/foreshadowing_management.md"
-    else
+
+    # セクション番号を含むMarkdownリンクから明示的なターゲットファイルを抽出
+    # 例: [episodes/episode4.md セクション8.4](../episodes/episode4.md#84-...) → episode4.md
+    explicit_target=$(echo "$line_content" | grep -oE "\[([^]]*${ref}[^]]*)\]\(([^)]+)\)" | grep -oE '\]\([^)]+\)' | grep -oE '\(.*\)' | tr -d '()' | head -1)
+
+    if [ -n "$explicit_target" ]; then
+      # リンクからファイルパス部分を抽出（#以降を除去）
+      explicit_file="${explicit_target%%#*}"
+      # 相対パスを解決
+      resolved_file=$(cd "$(dirname "$md_file")" && realpath -q "$explicit_file" 2>/dev/null || echo "")
+      if [ -n "$resolved_file" ] && [ -f "$resolved_file" ]; then
+        target_file="$resolved_file"
+      else
+        target_file="${DOCS_DIR}/game_design_spec.md"
+      fi
+    elif echo "$line_content" | grep -qv 'foreshadowing_management.md' || echo "$line_content" | grep -q "game_design_spec.md.*${ref}"; then
+      # foreshadowing_management.md が行に含まれていても、セクション番号が
+      # game_design_spec.md のリンク内にある場合はそちらを優先
       target_file="${DOCS_DIR}/game_design_spec.md"
+    else
+      target_file="${DOCS_DIR}/foreshadowing_management.md"
     fi
 
     if grep -qE "^#{1,6} ${sec_num}" "$target_file" 2>/dev/null; then
