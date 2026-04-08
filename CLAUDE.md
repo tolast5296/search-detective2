@@ -41,7 +41,8 @@ scripts/
 ├── get_episode_context.sh       — エピソード関連情報の一括抽出
 ├── get_change_checklist.sh      — 変更シナリオ別チェックリスト抽出
 ├── get_undecided_status.sh      — 未決定事項ステータス抽出
-└── prepare_episode_edit.sh      — エピソード編集準備（上記の合成）
+├── prepare_episode_edit.sh      — エピソード編集準備（上記の合成）
+└── get_roadmap_progress.sh      — ロードマップ進捗確認・手戻り影響分析
 ```
 
 ### 設計書サイズ管理ルール
@@ -52,6 +53,12 @@ scripts/
 
 ### タスク別ガイド
 - .claude/skills/ — タスク別ガイド（エピソード設計、仕様書レビュー、Electron機能追加等）
+
+### ロードマップ進捗
+- セッション開始時に `bash scripts/get_roadmap_progress.sh` を実行し、次の作業を特定すること
+- 設計書の進捗管理は `docs/design_roadmap.md` の進捗トラッカーで行う
+- マイルストーン達成時はチェックボックスを更新してコミットすること
+- 完了済みPhaseの成果物を修正する場合は `bash scripts/get_roadmap_progress.sh --rework <Phase番号>` で影響範囲を確認し、影響を受けるマイルストーンをuncheckedに戻すこと
 
 ## 言語
 - ドキュメント、コミットメッセージ、PR、レビューコメントはすべて日本語で記述すること
