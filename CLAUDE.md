@@ -22,7 +22,14 @@ docs/
 │   ├── evaluation_results_202604071300.md — 全エピソード評価結果（2026-04-07実施）
 │   └── document_management_evaluation.md — 文書管理方法の評価レポート
 ├── technical_design.md          — 技術設計書（テンプレート）
-├── search_database_spec.md      — 検索データベース設計書（テンプレート）
+├── search_database_spec.md      — 検索データベース設計書（ハブ文書）[文書体系管理 確定]
+├── records/
+│   ├── ep1_records.md           — 第1話レコード詳細（商標）
+│   ├── ep2_records.md           — 第2話レコード詳細（特許基礎）
+│   ├── ep3_records.md           — 第3話レコード詳細（特許応用）
+│   ├── ep4_records.md           — 第4話レコード詳細（意匠）
+│   ├── ep5_records.md           — 第5話レコード詳細（全法域収束）
+│   └── cross_episode_records.md — 横断レコード（ノイズB-xx / 暗の誘導D-xx）
 ├── ui_spec.md                   — UI詳細仕様書（テンプレート）
 └── asset_list.md                — アセット管理表（テンプレート）
 scripts/
