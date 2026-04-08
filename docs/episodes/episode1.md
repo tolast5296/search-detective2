@@ -1,6 +1,6 @@
 # 第1話「看板娘の名前」（商標・チュートリアル）
 
-> 本ファイルは [game_design_spec.md セクション4.7.1](../game_design_spec.md#471-第1話看板娘の名前商標チュートリアル) から抽出したエピソード詳細設計である。
+> 本ファイルは [game_design_spec.md セクション4.4.1](../game_design_spec.md#441-第1話看板娘の名前商標チュートリアル) から抽出したエピソード詳細設計である。
 > 伏線との対応は [foreshadowing_management.md](../foreshadowing_management.md) を参照。
 
 ## 1. 基本情報

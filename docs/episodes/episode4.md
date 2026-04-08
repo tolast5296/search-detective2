@@ -1,6 +1,6 @@
 # 第4話「もうひとつの顔」（意匠）
 
-> 本ファイルは [game_design_spec.md セクション4.7.4](../game_design_spec.md#474-第4話もうひとつの顔意匠) から抽出したエピソード詳細設計である。
+> 本ファイルは [game_design_spec.md セクション4.4.4](../game_design_spec.md#444-第4話もうひとつの顔意匠) から抽出したエピソード詳細設計である。
 > 伏線との対応は [foreshadowing_management.md](../foreshadowing_management.md) を参照。
 
 ## 1. 基本情報
