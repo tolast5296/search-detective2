@@ -9,6 +9,7 @@ docs/
 ├── foreshadowing_management.md  — 伏線管理表 [確定]
 ├── glossary.md                  — 用語集（正式用語・表記揺れ対応表）
 ├── dependency_map.md            — 文書間依存関係マップ
+├── design_roadmap.md            — 設計書充実ロードマップ
 ├── episodes/
 │   ├── episode1.md              — 第1話「看板娘の名前」詳細設計
 │   ├── episode2.md              — 第2話「二番煎じの味」（特許基礎）詳細設計
