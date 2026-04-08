@@ -1,6 +1,6 @@
 # 検索データベース設計書
 
-> 本ファイルは実装開始前に詳細を記入する。現時点ではセクション構成のみ定義。
+> **ステータス: テンプレート（未記入）** — 実装開始前に詳細を記入する。現時点ではセクション構成のみ定義。
 > エピソード別の検索レコードは [episodes/](episodes/) 配下の各エピソード設計書を参照。
 > 関連仕様: [game_design_spec.md セクション3.2](game_design_spec.md#32-検索フィールド構成)（検索フィールド構成）、[foreshadowing_management.md セクション1](foreshadowing_management.md#1-明の誘導検索ノイズとしての伏線)・[セクション2](foreshadowing_management.md#2-暗の誘導全話共通常時検索可能)（ノイズレコード定義）
 

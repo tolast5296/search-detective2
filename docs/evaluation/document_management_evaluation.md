@@ -16,7 +16,7 @@
 ### 1. 階層的な文書構造
 
 **ハブ文書方式の採用**
-- [`game_design_spec.md`](game_design_spec.md)をハブとし、詳細を個別ファイルに分離
+- [`game_design_spec.md`](../game_design_spec.md)をハブとし、詳細を個別ファイルに分離
 - 各セクションから関連文書へのポインタ（リンク）で参照
 - 同じ情報を複数ファイルに書かない原則の徹底
 
@@ -40,7 +40,7 @@ docs/
 ### 2. 優れた伏線管理システム
 
 **体系的な伏線追跡**
-- [`foreshadowing_management.md`](foreshadowing_management.md)による一元管理
+- [`foreshadowing_management.md`](../foreshadowing_management.md)による一元管理
 - 「明の誘導」（検索ノイズ）と「暗の誘導」（能動検索）の明確な分類
 - エピソード間の依存関係を表形式で可視化
 
@@ -56,7 +56,7 @@ docs/
 
 ### 3. メタ文書の充実
 
-**[`CLAUDE.md`](../CLAUDE.md)の役割**
+**[`CLAUDE.md`](../../CLAUDE.md)の役割**
 - ドキュメントマップ（全体構造の可視化）
 - 設計書サイズ管理ルール
 - ドキュメント編集ルール
@@ -82,7 +82,7 @@ docs/
 ### 5. 未決定事項の一元管理
 
 **進捗追跡の仕組み**
-- [`game_design_spec.md`](game_design_spec.md) セクション7で一元管理
+- [`game_design_spec.md`](../game_design_spec.md) セクション7で一元管理
 - ステータス管理（未着手/検討中/方向性決定/確定）
 - 意思決定の履歴が残る
 
@@ -98,7 +98,7 @@ docs/
 ### 1. テンプレート文書の未完成
 
 **現状の問題**
-- [`technical_design.md`](technical_design.md)、[`search_database_spec.md`](search_database_spec.md)、[`ui_spec.md`](ui_spec.md)、[`asset_list.md`](asset_list.md)がセクション構成のみ
+- [`technical_design.md`](../technical_design.md)、[`search_database_spec.md`](../search_database_spec.md)、[`ui_spec.md`](../ui_spec.md)、[`asset_list.md`](../asset_list.md)がセクション構成のみ
 - 実装フェーズで情報が不足する可能性
 - 「実装開始前に記入」とあるが、具体的なタイミングが不明確
 
@@ -116,7 +116,7 @@ docs/
 ### 2. バージョン管理の不在
 
 **現状の問題**
-- [`game_design_spec.md`](game_design_spec.md)に「v0.9」とあるが、変更履歴が不明
+- [`game_design_spec.md`](../game_design_spec.md)に「v0.9」とあるが、変更履歴が不明
 - どのセクションがいつ変更されたか追跡困難
 - 大きな設計変更の経緯が記録されていない
 

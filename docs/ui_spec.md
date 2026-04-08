@@ -1,6 +1,6 @@
 # UI詳細仕様書
 
-> 本ファイルは実装開始前に詳細を記入する。現時点ではセクション構成のみ定義。
+> **ステータス: テンプレート（未記入）** — 実装開始前に詳細を記入する。現時点ではセクション構成のみ定義。
 > UI設計の基本方針は [game_design_spec.md セクション6](game_design_spec.md#6-ui設計方針) を参照。
 > 関連仕様: [game_design_spec.md セクション3.1](game_design_spec.md#31-コアメカニクスj-platpat風検索)（J-PlatPat風検索）、[3.3](game_design_spec.md#33-ゲームフロー3フェーズ構成)（フェーズ構成）
 
