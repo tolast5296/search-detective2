@@ -104,7 +104,8 @@ for ep_file in "${EPISODES_DIR}"/episode*.md; do
   ep_name=$(basename "$ep_file")
 
   # game_design_spec.md へのセクション参照を抽出
-  refs=$(grep -oE 'セクション[0-9]+\.[0-9]+(\.[0-9]+)?' "$ep_file" 2>/dev/null || true)
+  # 変更履歴セクション（各ファイル末尾）は旧番号や自ファイル参照を含むため除外
+  refs=$(sed '/^## 変更履歴/,$d' "$ep_file" | grep -oE 'セクション[0-9]+\.[0-9]+(\.[0-9]+)?' 2>/dev/null || true)
 
   if [ -z "$refs" ]; then
     continue
