@@ -12,10 +12,10 @@
 > 手戻り影響分析: `bash scripts/get_roadmap_progress.sh --rework <Phase番号>`
 
 ### Phase 1: 物語設計の完成
-- [ ] game_design_spec.md セクション7の全項目が「確定」「方向性決定」「廃止」のいずれか
-- [ ] episode5.md がセクション1-9まで完備（第1-4話と同等構造）
-- [ ] `[パテントトロール名]` プレースホルダーが全ファイルから消滅
-- [ ] check_foreshadowing.sh がエラー0で通過
+- [x] game_design_spec.md セクション7の全項目が「確定」「方向性決定」「廃止」のいずれか
+- [x] episode5.md がセクション1-9まで完備（第1-4話と同等構造）
+- [x] `[パテントトロール名]` プレースホルダーが全ファイルから消滅
+- [x] check_foreshadowing.sh がエラー0で通過
 
 ### Phase 2: レコード設計
 - [ ] ep1_records.md の全レコードが BaseRecord + 法域別拡張型のフィールドを完備
@@ -52,7 +52,7 @@
 
 | 分類 | 完成度 | 状態 |
 |------|--------|------|
-| 物語・ゲーム設計（game_design_spec / episodes） | 95% | Ep1-4確定・出版可判定済み。Ep5は構造確定だがフェーズ3A演出未設計 |
+| 物語・ゲーム設計（game_design_spec / episodes） | 100% | **Phase 1完了**。全話確定、Ep5フェーズ3A演出・先行技術・パテントトロール名すべて設計済み |
 | 伏線・用語・依存関係 | 100% | foreshadowing_management / glossary / dependency_map 全て確定 |
 | レコードデータ（records/） | 5% | 管理体系のみ確定。実レコードデータなし |
 | UI仕様（ui_spec） | 0% | テンプレートのみ |
@@ -115,10 +115,10 @@ Phase 5: アセット管理表
 
 ### マイルストーン
 
-- [ ] game_design_spec.md セクション7の全項目が「確定」「方向性決定」「廃止」のいずれか
-- [ ] episode5.md がセクション1-9まで完備（第1-4話と同等構造）
-- [ ] `[パテントトロール名]` プレースホルダーが全ファイルから消滅
-- [ ] check_foreshadowing.sh がエラー0で通過
+- [x] game_design_spec.md セクション7の全項目が「確定」「方向性決定」「廃止」のいずれか
+- [x] episode5.md がセクション1-9まで完備（第1-4話と同等構造）
+- [x] `[パテントトロール名]` プレースホルダーが全ファイルから消滅
+- [x] check_foreshadowing.sh がエラー0で通過
 
 ---
 
