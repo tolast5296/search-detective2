@@ -18,8 +18,8 @@
 - [x] check_foreshadowing.sh がエラー0で通過
 
 ### Phase 2: レコード設計
-- [ ] ep1_records.md の全レコードが BaseRecord + 法域別拡張型のフィールドを完備
-- [ ] ep2_records.md 同上
+- [x] ep1_records.md の全レコードが BaseRecord + 法域別拡張型のフィールドを完備
+- [x] ep2_records.md 同上
 - [ ] ep3_records.md 同上
 - [ ] ep4_records.md 同上
 - [ ] cross_episode_records.md の B-xx/D-xx 全レコードの詳細フィールドが記入済み
