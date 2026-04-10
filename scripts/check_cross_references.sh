@@ -84,26 +84,55 @@ for md_file in $(find "$DOCS_DIR" -name "*.md" | sort); do
 
     line_content=$(sed -n "${line_num}p" "$md_file")
 
-    # セクション番号を含むMarkdownリンクから明示的なターゲットファイルを抽出
+    # 旧セクション番号（リネーム履歴）はスキップ
+    if echo "$line_content" | grep -qP "旧${ref}|旧セクション[0-9.]*${sec_num}"; then
+      continue
+    fi
+
+    # 例示テキスト内のセクション番号はスキップ（例：「セクション4.7.4参照」）
+    if echo "$line_content" | grep -qP '例.*「[^」]*'"${ref}"'[^」]*」'; then
+      continue
+    fi
+
+    target_file=""
+
+    # 1. Markdownリンクから明示的なターゲットファイルを抽出
     # 例: [episodes/episode4.md セクション8.4](../episodes/episode4.md#84-...) → episode4.md
     explicit_target=$(echo "$line_content" | grep -oE "\[([^]]*${ref}[^]]*)\]\(([^)]+)\)" | grep -oE '\]\([^)]+\)' | grep -oE '\(.*\)' | tr -d '()' | head -1)
-
     if [ -n "$explicit_target" ]; then
-      # リンクからファイルパス部分を抽出（#以降を除去）
       explicit_file="${explicit_target%%#*}"
-      # 相対パスを解決
       resolved_file=$(cd "$(dirname "$md_file")" && realpath -q "$explicit_file" 2>/dev/null || echo "")
       if [ -n "$resolved_file" ] && [ -f "$resolved_file" ]; then
         target_file="$resolved_file"
-      else
-        target_file="${DOCS_DIR}/game_design_spec.md"
       fi
-    elif echo "$line_content" | grep -qv 'foreshadowing_management.md' || echo "$line_content" | grep -q "game_design_spec.md.*${ref}"; then
-      # foreshadowing_management.md が行に含まれていても、セクション番号が
-      # game_design_spec.md のリンク内にある場合はそちらを優先
-      target_file="${DOCS_DIR}/game_design_spec.md"
-    else
-      target_file="${DOCS_DIR}/foreshadowing_management.md"
+    fi
+
+    # 2. プレーンテキスト内のファイル参照を検出（例: "episode5.md セクション10.4"）
+    #    ファイル名から80文字以内にセクション参照がある場合のみ対象とし、
+    #    最も近い（最後にマッチした）ファイル名を採用する
+    if [ -z "$target_file" ]; then
+      plain_ref_file=$(echo "$line_content" | grep -oP '[a-zA-Z0-9_/]+\.md(?=.{0,80}'"${ref}"')' | tail -1)
+      if [ -n "$plain_ref_file" ]; then
+        found_file=$(find "$DOCS_DIR" -name "$(basename "$plain_ref_file")" -type f 2>/dev/null | head -1)
+        if [ -n "$found_file" ]; then
+          target_file="$found_file"
+        fi
+      fi
+    fi
+
+    # 3. 自ファイルのセクションを確認（変更履歴での自己参照）
+    if [ -z "$target_file" ] && grep -qE "^#{1,6} ${sec_num}" "$md_file" 2>/dev/null; then
+      ok "${file_name}:${line_num} → ${ref}: $(basename "$md_file") に見出しあり（自己参照）"
+      continue
+    fi
+
+    # 4. デフォルト: game_design_spec.md または foreshadowing_management.md
+    if [ -z "$target_file" ]; then
+      if echo "$line_content" | grep -qv 'foreshadowing_management.md' || echo "$line_content" | grep -q "game_design_spec.md.*${ref}"; then
+        target_file="${DOCS_DIR}/game_design_spec.md"
+      else
+        target_file="${DOCS_DIR}/foreshadowing_management.md"
+      fi
     fi
 
     if grep -qE "^#{1,6} ${sec_num}" "$target_file" 2>/dev/null; then
