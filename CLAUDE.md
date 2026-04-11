@@ -11,6 +11,7 @@ docs/
 ├── dependency_map.md            — 文書間依存関係マップ
 ├── design_roadmap.md            — 設計書充実ロードマップ
 ├── 仕様書.md                    — 文書案内インデックス（非正本）
+├── brand_concept.md             — ブランドコンセプト（ビジュアル × マーケティング統合・ハブ文書）[Phase 3 Task 3-0 確定]
 ├── episodes/
 │   ├── episode1.md              — 第1話「看板娘の名前」詳細設計
 │   ├── episode2.md              — 第2話「二番煎じの味」（特許基礎）詳細設計
@@ -89,7 +90,7 @@ scripts/
 - 相互参照にはGFM自動生成アンカーを使用すること（例: `[セクション3.1](game_design_spec.md#31-コアメカニクスj-platpat風検索)`）。見出し変更時は参照元も更新すること
 - 設計内容を変更した場合、対象ファイルの変更履歴セクションに日付・変更内容を記録すること
 - docs/ 直下に新規 .md を追加した場合、必ず CLAUDE.md のドキュメントマップに追記すること
-- `game_design_spec.md` / `foreshadowing_management.md` / `search_database_spec.md` / `evaluation_guide.md` / `CLAUDE.md` を更新した場合、`docs/仕様書.md` の導線更新要否を同時に確認すること
+- `game_design_spec.md` / `foreshadowing_management.md` / `search_database_spec.md` / `evaluation_guide.md` / `brand_concept.md` / `CLAUDE.md` を更新した場合、`docs/仕様書.md` の導線更新要否を同時に確認すること
 
 ## 作業効率化
 - 大量のテキストをコンテキストに読み込まないこと。ファイルの抽出・結合・置換は `sed`, `cat`, `cp` 等のシェルコマンドで直接ファイルに書き出し、結果を標準出力に流さない
@@ -98,7 +99,7 @@ scripts/
 - ドキュメント横断の情報収集には `scripts/` 配下の抽出スクリプトを使い、ファイル全体の読み込みを避けること
 
 ## 用語
-- プロジェクト固有用語（おっふ、法域、TSUKUMO、九十九堂等）は `docs/glossary.md` の定義と表記ルールに従うこと
+- プロジェクト固有用語（おっふ、法域、TSUKUMO、九十九屋等）は `docs/glossary.md` の定義と表記ルールに従うこと
 
 ## 技術スタック
 - Electron + React + TypeScript（ESM）
