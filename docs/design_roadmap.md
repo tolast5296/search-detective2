@@ -22,13 +22,13 @@
 - [x] ep2_records.md 同上
 - [x] ep3_records.md 同上
 - [x] ep4_records.md 同上
-- [ ] cross_episode_records.md の B-xx/D-xx 全レコードの詳細フィールドが記入済み
-- [ ] ep5_records.md 同上
-- [ ] search_database_spec.md セクション2 マスタ索引テーブルが全レコードで埋まっている
-- [ ] 各エピソードについて紙上検索シミュレーションが通過
-- [ ] 各話の照合ビュー対比行が定義されている
-- [ ] 各レコードのピン留め対象フィールドがマーキングされている
-- [ ] check_foreshadowing.sh がエラー0で通過
+- [x] cross_episode_records.md の B-xx/D-xx 全レコードの詳細フィールドが記入済み
+- [x] ep5_records.md 同上
+- [x] search_database_spec.md セクション2 マスタ索引テーブルが全レコードで埋まっている
+- [x] 各エピソードについて紙上検索シミュレーションが通過
+- [x] 各話の照合ビュー対比行が定義されている
+- [x] 各レコードのピン留め対象フィールドがマーキングされている
+- [x] check_foreshadowing.sh がエラー0で通過
 
 ### Phase 3: UI仕様書
 - [ ] 全画面のワイヤーフレーム相当の定義が完成
@@ -342,3 +342,4 @@ Electron + React + TypeScript の具体的なアーキテクチャを定義す�
 | 2026-04-08 | 初版作成 |
 | 2026-04-08 | Phase 2にタスク2-8,2-9（対比チャート行定義・ピン留め対象マーキング）とマイルストーン2件追加。Phase 3にタスク3-7〜3-11（推理メカニクスUI設計）とマイルストーン1件追加。game_design_spec.md セクション3.5のメカニクス設計に対応 |
 | 2026-04-08 | 進捗トラッカー・進捗管理方針・手戻り手順を追加。ステータスを「承認済み」に変更 |
+| 2026-04-11 | Phase 2 進捗トラッカー更新: cross_episode_records.md / ep5_records.md / check_foreshadowing.sh 通過の3件を完了マーク |
