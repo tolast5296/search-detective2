@@ -225,7 +225,7 @@ brand_concept.md §3.10「インゲーム・フレーム構図」を上流正本
 
 **固定比率の根拠**: 調査ボード 30〜40% 常設は [game_design_spec.md §3.5.1](../game_design_spec.md#351-調査ボードinvestigation-board-mvp) で確定。他の全推理メカニクス（仮説パネル・照合ビュー・反論フェーズ）が調査ボードからの事実カード供給を前提にする。
 
-**最小幅**: 1280px を前提とする。メインビューポートが 720px を下回る場合、調査ボードは折りたたまれる（詳細は Task 3-7 responsive_a11y.md）。
+**論理基準サイズ**: 1920×1080（Full HD）を論理ピクセル空間の基準とする。2K/4K 等の高解像度ディスプレイへは §10 解像度対応ルールに基づき Electron の `zoomFactor` で均一スケーリングする。論理サイズを下回る物理解像度への対応は Task 3-7 responsive_a11y.md で再検討する（現時点では非対応）。
 
 ### 2.3 画面占有比率（ノベルパート）
 
@@ -724,9 +724,181 @@ J-PlatPat の骨格は以下の範囲で想起させる。これらは業務シ�
 2. 判断がつかない場合、brand_concept.md §5 を参照
 3. それでも不明な場合、`docs/game_design_spec.md` §7 未決定事項に起票し、ユーザー確認を取る
 
+## 10. 解像度対応・DPI スケーリング方針
+
+全コンポーネントが HD / 2K / 4K の3解像度でぼやけることなく、同一の論理位置・サイズで表示されることを保証するためのルール。本節は §1 デザイントークン・§2 グローバルレイアウト骨格・§7 アイコン・イラストシステムの制約を統合する。
+
+### 10.1 論理基準と対応解像度
+
+本作は **1920×1080（Full HD）を論理ピクセル空間の基準** とし、すべての座標・サイズ・コンポーネント配置をこの論理空間で定義する。物理解像度は Electron の `zoomFactor` による均一スケーリングで吸収する。
+
+| 物理解像度 | 名称 | `zoomFactor` | 実効論理解像度 |
+|-----------|------|-------------|--------------|
+| 1920×1080 | HD / Full HD | `1.0` | 1920×1080 |
+| 2560×1440 | 2K / QHD | `1.3333...` | 1920×1080 |
+| 3840×2160 | 4K / UHD | `2.0` | 1920×1080 |
+
+**重要**: 論理空間を固定することで「ボタンの位置・サイズが解像度によって変わらない」ことを保証する。レスポンシブデザインは採用しない（詳細は Task 3-7 [responsive_a11y.md](./responsive_a11y.md) で再検討）。
+
+### 10.2 単位系ルール
+
+| 単位 | 使用可否 | 用途 |
+|------|---------|------|
+| `px`（整数） | **必須** | 座標・サイズ・境界線・margin/padding |
+| `px`（小数） | **禁止** | サブピクセルレンダリングの原因。`0.5px` や `1.5px` は使わない |
+| `rem` | 条件付可 | ルート要素 `font-size: 16px` 固定時のみ利用可。タイポ指定には §1.2 の px トークンを優先 |
+| `em` | 可 | `letter-spacing`、ローカルなフォント相対値 |
+| `%` | 条件付可 | 親コンテナ相対のカラム分割のみ（例: 調査ボード 30〜40%）。テキスト・アイコンサイズには使わない |
+| `vw` / `vh` | **禁止** | 論理基準での「同じ位置・サイズ」原則を崩すため使用禁止 |
+| `vmin` / `vmax` | **禁止** | 同上 |
+| `ch` | 禁止 | フォント差で揺れるため |
+
+**既存 §1 トークンとの整合**: §1.1〜§1.5 のすべての値は整数 px で定義済。本節は追加制約ではなく既存ルールの再宣言である。
+
+### 10.3 ぼやけ防止ルール
+
+#### 10.3.1 境界線・罫線
+
+- `--border-hairline`（1px）・`--border-thick`（2px）・`--border-subtle`（1px）はすべて整数 px（§1.4 既定）
+- **`0.5px` 等の小数境界線は禁止**: `zoomFactor 1.333` 環境で物理 0.67px になりぼやける
+- 円形・角丸要素の境界は整数 px を維持し、`border-radius` トークン（`--radius-*`）の範囲を守る
+- 装飾的な極細線を表現したい場合は SVG で描画する（CSS 境界線を細くしない）
+
+#### 10.3.2 transform のサブピクセル防止
+
+- `transform: translate(x, y)` の値は **整数 px** のみ
+- `transform: translate(-50%, -50%)` による中央配置は、対象の `width`/`height` が **偶数 px** の場合にのみ使用可（奇数時は物理ピクセル境界を跨ぐ）
+- `transform: translate3d(0, 0, 0)` による GPU レイヤー昇格は、アニメーション要素に限定して適用する。全体適用は避ける（テキストぼやけの原因）
+- スケーリングアニメーション（`transform: scale(1.05)` 等）は `--duration-fast`（160ms）以内に留め、終了時は整数 px サイズに戻す
+
+#### 10.3.3 ラスター画像
+
+- **SVG を第一選択** とする（§7.1 既定の再宣言）
+- SVG で表現できないラスター画像は `@1x` / `@2x` の 2 セットを用意する
+  - `@1x` — 1920×1080 / `zoomFactor 1.0` 用
+  - `@2x` — 3840×2160 / `zoomFactor 2.0` 用（2K は 2x を 75% に縮めて使用しても視覚的に劣化しない）
+- ファイル命名規約: `pate-taro.png` / `pate-taro@2x.png`
+- HTML 側は `<img srcset="...@2x.png 2x" src="...png">` で DPR 切替
+- `image-rendering`: 既定 `auto`（写真系・イラスト系）。`pixelated` は本作では使用しない
+
+#### 10.3.4 背景画像
+
+- SVG 背景を優先。`background-image: url(...svg)` を基本とする
+- PNG 背景は `@2x` バリアントを用意し、`image-set()` で指定
+  ```css
+  background-image: image-set(
+    url("bg.png") 1x,
+    url("bg@2x.png") 2x
+  );
+  ```
+- `background-size`: 整数 px か `contain` / `cover`。`50%` 等の % 指定は避ける
+
+#### 10.3.5 テキストレンダリング
+
+全体 CSS（`src/renderer/styles/global.css` 相当）に以下を適用する:
+
+```css
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "palt" 1; /* 和文プロポーショナル */
+}
+```
+
+- フォントサイズは §1.2 の `--font-size-*` トークン（整数 px）のみ使用
+- `line-height` は小数可（§1.2 では `1.4` / `1.7` / `2.0`）— これは倍率指定なので物理 px は整数に収まる
+- `letter-spacing` は `em` 単位（§1.2 既定）
+- **テキストへの `transform: scale()` 適用は禁止**: フォントヒンティングが崩れる
+
+#### 10.3.6 アイコン
+
+- すべての UI アイコンは SVG（§7.1 既定）
+- SVG 内部の座標は整数 px（viewBox は `0 0 24 24` 等の整数）
+- ストローク幅 `1.5` は `vector-effect: non-scaling-stroke` を併用して解像度非依存化
+
+### 10.4 Electron 実装要件
+
+#### 10.4.1 main プロセス
+
+- `BrowserWindow` 作成時のオプション:
+  ```typescript
+  new BrowserWindow({
+    width: 1920,
+    height: 1080,
+    minWidth: 1920,
+    minHeight: 1080,
+    useContentSize: true,
+    webPreferences: {
+      zoomFactor: 1.0, // 初期値、後で動的に上書き
+      contextIsolation: true,
+      nodeIntegration: false,
+    },
+  });
+  ```
+- `screen.getPrimaryDisplay()` で物理解像度を取得し、**物理幅 ÷ 1920** を `zoomFactor` として決定
+- `display-metrics-changed` / `display-added` イベントで再計算（マルチモニター環境対応）
+- `app.commandLine.appendSwitch('high-dpi-support', '1')` を起動前に追加
+
+#### 10.4.2 preload
+
+- `displayInfo` IPC チャンネルを追加:
+  ```typescript
+  // src/preload/displayInfo.ts
+  contextBridge.exposeInMainWorld('displayInfo', {
+    onZoomFactorChange: (cb: (factor: number) => void) => { ... },
+  });
+  ```
+- CLAUDE.md「Electronセキュリティ」の原則（`contextIsolation: true`）に従い、renderer から直接 `screen` API を呼ばないこと
+
+#### 10.4.3 renderer
+
+- 初期化時に `displayInfo` から `zoomFactor` を受け取り、`webFrame.setZoomFactor(factor)` を適用
+- ウィンドウリサイズ・モニター移動時に再適用
+- 詳細な IPC 設計は Task 4-2 [technical_design.md §3 IPC設計](../technical_design.md) で確定する
+
+### 10.5 デザイン時チェックリスト
+
+新規コンポーネント・画面設計時に以下を確認する（Task 3-3 以降の個別画面文書で本チェックリストを参照する）:
+
+- [ ] 座標・サイズがすべて整数 px で定義されているか
+- [ ] `vw` / `vh` / `vmin` / `vmax` を使用していないか
+- [ ] 境界線が 1px 以上の整数 px か（`0.5px` 禁止）
+- [ ] アイコン・装飾イラストが SVG か
+- [ ] ラスター画像に `@2x` バリアントが用意されているか
+- [ ] `transform: translate` の値が整数 px か
+- [ ] `transform: translate(-50%, -50%)` 対象の width/height が偶数 px か
+- [ ] 1920×1080 論理基準で画面全体が収まっているか
+- [ ] テキストに `transform: scale()` を適用していないか
+- [ ] `will-change` / `translate3d(0,0,0)` を全体適用していないか
+
+### 10.6 検証方法
+
+**手動検証**:
+1. Electron を 1920×1080 / 2560×1440 / 3840×2160 の各モニターで起動
+2. 全画面のスクリーンショットを撮影
+3. `zoomFactor` で正規化した論理座標でコンポーネント位置・サイズが一致することを確認
+4. テキスト・アイコン・境界線にぼやけがないことを目視確認
+
+**自動検証**（Task 4 技術設計で詳細化）:
+- `webContents.capturePage()` で各解像度のスクリーンショットを取得
+- 1920×1080 論理サイズにダウンサンプリングして pixel diff
+- ぼやけ検出は Laplacian variance 等の画像評価指標で代替可能
+
+### 10.7 非対応事項（将来検討）
+
+以下は本節のスコープ外。Task 3-7 responsive_a11y.md または将来のマイルストーンで扱う:
+
+- 1920×1080 未満の物理解像度（1366×768 等のラップトップ）
+- 縦向きディスプレイ・ウルトラワイド（21:9 / 32:9）
+- Windows/macOS の OS 側 DPI スケーリング（125% / 150% / 200%）との併用時の挙動
+- マルチモニター間でウィンドウを跨ぐケースの滑らかな再スケーリング
+- タッチデバイス・タブレット
+
 ## 変更履歴
 
 | 日付 | 変更内容 |
 |------|---------|
 | 2026-04-11 | 初版（スタブ）作成。フェーズ 3 Task 3-2「UI全体方針（デザインシステム）」新設に伴う新設 |
 | 2026-04-11 | 初版記入。§1 デザイントークン〜§9 J-PlatPat整合規則を `brand_concept.md` §3 / §5、`game_design_spec.md` §3.5.1 / §6.1、`.claude/skills/ui-jpplatpat.md` を上流正本として実装レベル（CSS 変数名・暫定 HEX 値・px 値）に昇格。HEX 値は brand_concept.md 正式版確定時に更新する暫定運用（§1.1 注記参照）。フェーズ 3 Task 3-2 マイルストーン達成 |
+| 2026-04-11 | §10「解像度対応・DPI スケーリング方針」新設。1920×1080 を論理基準とし、Electron `zoomFactor` で HD / 2K / 4K へ均一スケーリングする方針を明文化。ぼやけ防止のための単位系ルール（整数 px 必須・`vw`/`vh` 禁止）、SVG優先・ラスター @2x ルール、transform/テキストレンダリングのサブピクセル防止、Electron 実装要件（main/preload/renderer）、デザイン時チェックリスト、検証方法を追加。§2.2 の最小幅記述を論理基準 1920×1080 と整合 |
