@@ -25,6 +25,7 @@ docs/
 │   ├── evaluation_results_202604071300.md — 全エピソード評価結果（2026-04-07実施）
 │   ├── game_evaluation_guide.md         — 【作品全体】ゲーム評価手順書（MDA+PLAY+ミステリー固有軸、180点）
 │   ├── game_evaluation_template.md      — 【作品全体】ゲーム評価報告書テンプレート
+│   ├── game_evaluation_results_202604110741.md — 【作品全体】ゲーム評価結果（2026-04-11実施、158/180点・判定A）
 │   └── document_management_evaluation.md — 文書管理方法の評価レポート
 ├── technical_design.md          — 技術設計書（テンプレート）
 ├── search_database_spec.md      — 検索データベース設計書（ハブ文書）[文書体系管理 確定]
