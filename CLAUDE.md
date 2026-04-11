@@ -38,6 +38,7 @@ docs/
 │   └── cross_episode_records.md — 横断レコード（ノイズB-xx / 暗の誘導D-xx）
 ├── ui_spec.md                   — UI詳細仕様書（ハブ文書、§1 画面一覧記入済み）
 ├── ui/
+│   ├── design_system.md         — UI全体方針・デザインシステム（全画面共通）スタブ
 │   ├── search_screens.md        — 検索画面群（SC-SEARCH-01〜06）スタブ
 │   ├── novel_screens.md         — ノベルパート画面（SC-STORY-01, 02）スタブ
 │   ├── phase_transitions.md    — フェーズ別UI変化スタブ

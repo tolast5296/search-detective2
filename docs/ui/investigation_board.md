@@ -2,7 +2,7 @@
 
 > [ui_spec.md](../ui_spec.md) のサブ文書。
 > 担当範囲: SC-REASON-01 調査ボード（推理メカニクスの基盤）
-> 対応タスク: 3-7（[design_roadmap.md](../design_roadmap.md#phase-3-ui仕様書)）
+> 対応タスク: 3-8（[design_roadmap.md](../design_roadmap.md#フェーズ-3-ui仕様書)）
 > ステータス: 未記入（スタブ）
 
 ## 関連仕様

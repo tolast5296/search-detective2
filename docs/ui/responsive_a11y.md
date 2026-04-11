@@ -2,7 +2,7 @@
 
 > [ui_spec.md](../ui_spec.md) のサブ文書。
 > 担当範囲: 全画面共通のレスポンシブ対応・a11y方針
-> 対応タスク: 3-6（[design_roadmap.md](../design_roadmap.md#phase-3-ui仕様書)）
+> 対応タスク: 3-7（[design_roadmap.md](../design_roadmap.md#フェーズ-3-ui仕様書)）
 > ステータス: 未記入（スタブ）
 
 ## 関連仕様
