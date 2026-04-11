@@ -19,10 +19,12 @@ docs/
 │   ├── episode4.md              — 第4話「もうひとつの顔」（意匠）詳細設計
 │   └── episode5.md              — 第5話（クライマックス）詳細設計
 ├── evaluation/
-│   ├── evaluation_guide.md              — エピソード評価手順書（v4.1、評価基準）
+│   ├── evaluation_guide.md              — 【話単位】エピソード評価手順書（v4.1、評価基準）
 │   ├── evaluation_checklist_template.md — チェックリストテンプレート（evaluation_guideから分離）
-│   ├── evaluation_results.md            — 評価結果テンプレート
+│   ├── evaluation_results.md            — 【話単位】評価結果テンプレート
 │   ├── evaluation_results_202604071300.md — 全エピソード評価結果（2026-04-07実施）
+│   ├── game_evaluation_guide.md         — 【作品全体】ゲーム評価手順書（MDA+PLAY+ミステリー固有軸、180点）
+│   ├── game_evaluation_template.md      — 【作品全体】ゲーム評価報告書テンプレート
 │   └── document_management_evaluation.md — 文書管理方法の評価レポート
 ├── technical_design.md          — 技術設計書（テンプレート）
 ├── search_database_spec.md      — 検索データベース設計書（ハブ文書）[文書体系管理 確定]
