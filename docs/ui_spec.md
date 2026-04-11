@@ -21,7 +21,7 @@ ui_spec.md はUI仕様の **ハブ文書** として、画面の全体俯瞰（�
 | サブ文書 | 担当画面ID（§1.2 全画面リスト 参照） | 内容 | 対応タスク | ステータス |
 |---------|------------------------------------|------|-----------|----------|
 | [ui/design_system.md](ui/design_system.md) | 全画面共通 | UI全体方針・デザインシステム（デザイントークン・共通レイアウト骨格・共通コンポーネント・状態表現・インタラクション方針・アニメーション方針・テキスト表示ルール・J-PlatPat整合規則） | 3-2 | スタブ |
-| [ui/search_screens.md](ui/search_screens.md) | SC-SEARCH-01〜06 | J-PlatPat風検索フォーム / 結果一覧 / レコード詳細（特許・商標・意匠）/ 検索履歴 | 3-3 | スタブ |
+| [ui/search_screens.md](ui/search_screens.md) | SC-SEARCH-01〜06 | J-PlatPat風検索フォーム / 結果一覧 / レコード詳細（特許・商標・意匠）/ 検索履歴 | 3-3 | 記入中 |
 | [ui/novel_screens.md](ui/novel_screens.md) | SC-STORY-01, SC-STORY-02 | ノベルパート本体・選択肢オーバーレイ・テキスト送り・バックログ | 3-4 | スタブ |
 | [ui/phase_transitions.md](ui/phase_transitions.md) | 全画面横断（特に SC-STORY-03） | フェーズ1〜3C 各段階のUI差分・自律行動オーバーレイ演出 | 3-5 | スタブ |
 | [ui/component_tree.md](ui/component_tree.md) | 全コンポーネント横断 | Reactコンポーネントツリー・props・状態の正本 | 3-6 | スタブ |
@@ -187,4 +187,5 @@ flowchart LR
 |------|---------|
 | 2026-04-11 | §1 画面一覧を記入（画面ID命名規則・全画面リスト・全体画面遷移図・エピソード内画面遷移図・§2以降との対応）。Task 3-1（[design_roadmap.md](design_roadmap.md#phase-3-ui仕様書)）の成果物。 |
 | 2026-04-11 | ハブ文書化リファクタ。§2〜§6 旧テンプレートを削除し、`docs/ui/` 配下に10サブ文書スタブ（search_screens / novel_screens / phase_transitions / component_tree / responsive_a11y / investigation_board / hypothesis_panel / cross_reference_view / rebuttal_phase / investigation_report）を新設。「文書構造」セクションを追加し、500行ルール・サブ文書一覧・未割当画面の注記を明文化。§1.5 を「サブ文書への索引」に改題。免責表示を §2 に繰り上げ。 |
+| 2026-04-11 | Task 3-3 成果物として [ui/search_screens.md](ui/search_screens.md) が初版記入完了したことに伴い、サブ文書一覧のステータスを「スタブ」→「記入中」に更新 |
 | 2026-04-11 | フェーズ 3 ロードマップ改定に伴い、サブ文書一覧表の先頭に `ui/design_system.md`（Task 3-2 UI全体方針・デザインシステム）行を追加し、既存10サブ文書の対応タスク番号を 3-2〜3-11 → 3-3〜3-12 に繰り下げ。§1.5 サブ文書索引にも `design_system.md` を追記。未割当画面の注記内のタスク範囲表記も更新。 |
