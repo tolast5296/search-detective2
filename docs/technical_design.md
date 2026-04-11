@@ -1,6 +1,8 @@
 # 技術設計書
 
 > **ステータス: テンプレート（未記入）** — 実装開始前に詳細を記入する。現時点ではセクション構成のみ定義。
+> **文書構造方針:** 単一ファイル運用。記入完了後に CLAUDE.md「設計書サイズ管理ルール」の500行上限に到達した場合、[ui_spec.md](ui_spec.md) 同様のハブ+サブ文書化（`docs/tech/` 配下への分割）へ移行する条件付き方針。
+> **記入優先順序** は [game_evaluation_results_202604110741.md §8.3 課題1](evaluation/game_evaluation_results_202604110741.md) の改善提案に従い、(a) ゲーム進行状態スキーマ (b) セーブファイルJSONスキーマ＋スロット方針 (c) IPCチャンネル一覧 (d) React状態管理方式 の4項目を [design_roadmap.md フェーズ 4](design_roadmap.md#フェーズ-4-技術設計書) の 4-min-early / 4-min-core 段階で優先記入する。
 > 関連仕様: [game_design_spec.md セクション3.1](game_design_spec.md#31-コアメカニクスj-platpat風検索)（コアメカニクス）、[3.2](game_design_spec.md#32-検索フィールド構成)（検索フィールド構成）、[3.3](game_design_spec.md#33-ゲームフロー3フェーズ構成)（ゲームフロー）
 
 ## 1. アーキテクチャ概要

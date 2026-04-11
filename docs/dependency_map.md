@@ -60,6 +60,16 @@
 | records/ep5_records.md | foreshadowing_management.md | セクション4（レコードA〜D） | 発見チェーンの対応 |
 | records/ 全ファイル | search_database_spec.md | セクション2（マスタ一覧） | 索引テーブルの同期 |
 
+### 1.7 実装スコープ方針（MVP/Extended）からの依存
+
+| 変更元セクション | 影響先ファイル | 影響先セクション | 依存の種類 |
+|---------------|-------------|---------------|----------|
+| design_roadmap.md 実装スコープ方針 | game_design_spec.md | §3.5.1〜3.5.7 の [MVP]/[Extended] タグ | スコープ分類整合 |
+| design_roadmap.md 実装スコープ方針 | game_design_spec.md | §7 #33 備考 | スコープ定義の正本 |
+| game_design_spec.md §3.5 [MVP]/[Extended] タグ | design_roadmap.md | 実装スコープ方針スコープ分類表 | 双方向整合 |
+| game_design_spec.md §7 #33 | design_roadmap.md | 実装スコープ方針 / フェーズ 4 タスク段階分類 | ステータス連動 |
+| game_evaluation_results_202604110741.md §8.3 課題3 | design_roadmap.md / game_design_spec.md | 実装スコープ方針 / §7 #33 / §3.5 冒頭 | 典拠参照 |
+
 ---
 
 ## 2. 変更シナリオ別チェックリスト
@@ -139,6 +149,15 @@
 4. 時系列の妥当性 → 参加レコードの `filingDate` がサブストーリーの物語順序と整合するか確認
 5. foreshadowing_management.md → B-xx/D-xxと重なるレコードがある場合は伏線体系との整合を確認
 
+### 2.11 実装スコープ（MVP/Extended）を変更した場合
+
+1. design_roadmap.md 実装スコープ方針セクションのスコープ分類表を更新
+2. game_design_spec.md §3.5.1〜3.5.7 の該当サブセクション見出しの `[MVP]` / `[Extended]` タグを更新
+3. game_design_spec.md §7 #33 備考を更新（ステータスが「確定」の場合はユーザー承認が必要）
+4. design_roadmap.md フェーズ 4 のタスク段階分類（4-min-early / 4-min-core / 4-full）に影響があるか確認
+5. 該当する `docs/ui/` サブ文書（例: §3.5.5 探偵評価 ↔ ui/investigation_report.md、§3.5.3 ビジュアル対比 ↔ ui/cross_reference_view.md）のスコープ記述と整合を確認
+6. `bash scripts/check_cross_references.sh` を実行して相互参照の整合性を確認
+
 ---
 
 ## 3. 自動チェックと手動チェックの区分
@@ -180,3 +199,4 @@
 | 2026-04-06 | セクション3.4参照にgame_design_spec.mdへの明示的リンクを追加 | — |
 | 2026-04-08 | game_design_spec.mdセクション4の番号整理に伴い、旧4.4〜4.6/4.7→4.4、旧4.7.1〜4.7.5→4.4.1〜4.4.5に参照を更新 | — |
 | 2026-04-08 | search_database_spec.md・records/の依存関係を追加（セクション1.5-1.6）。変更シナリオ2.8〜2.10（レコード・データモデル・サブストーリー）を追加。自動/手動チェック項目にレコード関連を追加 | — |
+| 2026-04-11 | [game_evaluation_results_202604110741.md §8.3 課題3](evaluation/game_evaluation_results_202604110741.md) の改善提案（MVP/Extended 2段階実装）反映に伴い、§1.7「実装スコープ方針（MVP/Extended）からの依存」を追加（design_roadmap.md 実装スコープ方針 ↔ game_design_spec.md §3.5/§7 #33 の双方向依存）。§2.11「実装スコープ（MVP/Extended）を変更した場合」チェックリストを追加 | game_design_spec.md #33 |
