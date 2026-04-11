@@ -2,7 +2,7 @@
 
 > [ui_spec.md](../ui_spec.md) のサブ文書。
 > 担当範囲: SC-SEARCH-01〜06（[親文書 §1.2 全画面リスト](../ui_spec.md#12-全画面リスト) 参照）
-> 対応タスク: 3-2（[design_roadmap.md](../design_roadmap.md#phase-3-ui仕様書)）
+> 対応タスク: 3-3（[design_roadmap.md](../design_roadmap.md#フェーズ-3-ui仕様書)）
 > ステータス: 未記入（スタブ）
 
 ## 関連仕様

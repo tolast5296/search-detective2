@@ -59,7 +59,7 @@ extract_tracker() {
 # 引数: Phase番号
 extract_phase_milestones() {
   local phase_num="$1"
-  extract_tracker | sed -n "/^### Phase ${phase_num}:/,/^###/p" | sed '$d' | grep '^\- \[' || true
+  extract_tracker | sed -n "/^### フェーズ ${phase_num}:/,/^###/p" | sed '$d' | grep '^\- \[' || true
 }
 
 # === 進捗カウント ===

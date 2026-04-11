@@ -20,18 +20,19 @@ ui_spec.md はUI仕様の **ハブ文書** として、画面の全体俯瞰（�
 
 | サブ文書 | 担当画面ID（§1.2 全画面リスト 参照） | 内容 | 対応タスク | ステータス |
 |---------|------------------------------------|------|-----------|----------|
-| [ui/search_screens.md](ui/search_screens.md) | SC-SEARCH-01〜06 | J-PlatPat風検索フォーム / 結果一覧 / レコード詳細（特許・商標・意匠）/ 検索履歴 | 3-2 | スタブ |
-| [ui/novel_screens.md](ui/novel_screens.md) | SC-STORY-01, SC-STORY-02 | ノベルパート本体・選択肢オーバーレイ・テキスト送り・バックログ | 3-3 | スタブ |
-| [ui/phase_transitions.md](ui/phase_transitions.md) | 全画面横断（特に SC-STORY-03） | フェーズ1〜3C 各段階のUI差分・自律行動オーバーレイ演出 | 3-4 | スタブ |
-| [ui/component_tree.md](ui/component_tree.md) | 全コンポーネント横断 | Reactコンポーネントツリー・props・状態の正本 | 3-5 | スタブ |
-| [ui/responsive_a11y.md](ui/responsive_a11y.md) | 全画面共通 | 解像度・キーボード・スクリーンリーダー・コントラスト等 | 3-6 | スタブ |
-| [ui/investigation_board.md](ui/investigation_board.md) | SC-REASON-01 | 調査ボード（事実カード・空間配置・接続線・フェーズ3A読み取り専用） | 3-7 | スタブ |
-| [ui/hypothesis_panel.md](ui/hypothesis_panel.md) | SC-REASON-02 | 仮説カード・消去法操作・ロック解放 | 3-8 | スタブ |
-| [ui/cross_reference_view.md](ui/cross_reference_view.md) | SC-REASON-03〜05 | 照合ビュー3モード（テキスト・ビジュアル・タイムライン） | 3-9 | スタブ |
-| [ui/rebuttal_phase.md](ui/rebuttal_phase.md) | SC-REASON-06 | 反論フェーズ・矛盾選択・証拠提示・ヒント連動 | 3-10 | スタブ |
-| [ui/investigation_report.md](ui/investigation_report.md) | SC-RESULT-01 | 調査レポート・4軸評価・ランク・見逃し手がかり | 3-11 | スタブ |
+| [ui/design_system.md](ui/design_system.md) | 全画面共通 | UI全体方針・デザインシステム（デザイントークン・共通レイアウト骨格・共通コンポーネント・状態表現・インタラクション方針・アニメーション方針・テキスト表示ルール・J-PlatPat整合規則） | 3-2 | スタブ |
+| [ui/search_screens.md](ui/search_screens.md) | SC-SEARCH-01〜06 | J-PlatPat風検索フォーム / 結果一覧 / レコード詳細（特許・商標・意匠）/ 検索履歴 | 3-3 | スタブ |
+| [ui/novel_screens.md](ui/novel_screens.md) | SC-STORY-01, SC-STORY-02 | ノベルパート本体・選択肢オーバーレイ・テキスト送り・バックログ | 3-4 | スタブ |
+| [ui/phase_transitions.md](ui/phase_transitions.md) | 全画面横断（特に SC-STORY-03） | フェーズ1〜3C 各段階のUI差分・自律行動オーバーレイ演出 | 3-5 | スタブ |
+| [ui/component_tree.md](ui/component_tree.md) | 全コンポーネント横断 | Reactコンポーネントツリー・props・状態の正本 | 3-6 | スタブ |
+| [ui/responsive_a11y.md](ui/responsive_a11y.md) | 全画面共通 | 解像度・キーボード・スクリーンリーダー・コントラスト等 | 3-7 | スタブ |
+| [ui/investigation_board.md](ui/investigation_board.md) | SC-REASON-01 | 調査ボード（事実カード・空間配置・接続線・フェーズ3A読み取り専用） | 3-8 | スタブ |
+| [ui/hypothesis_panel.md](ui/hypothesis_panel.md) | SC-REASON-02 | 仮説カード・消去法操作・ロック解放 | 3-9 | スタブ |
+| [ui/cross_reference_view.md](ui/cross_reference_view.md) | SC-REASON-03〜05 | 照合ビュー3モード（テキスト・ビジュアル・タイムライン） | 3-10 | スタブ |
+| [ui/rebuttal_phase.md](ui/rebuttal_phase.md) | SC-REASON-06 | 反論フェーズ・矛盾選択・証拠提示・ヒント連動 | 3-11 | スタブ |
+| [ui/investigation_report.md](ui/investigation_report.md) | SC-RESULT-01 | 調査レポート・4軸評価・ランク・見逃し手がかり | 3-12 | スタブ |
 
-> **未割当の画面:** SC-META-01〜05（タイトル・設定・エピソード選択・セーブ/ロード・事件簿）と SC-STORY-04（エンディング）には現時点でロードマップ上の対応タスクがない（Task 3-2〜3-11 のいずれにも属さない）。詳細設計が必要になった段階で `design_roadmap.md` にタスクを追加し、`ui/meta_screens.md` 等の新規サブ文書を本表に追記する。
+> **未割当の画面:** SC-META-01〜05（タイトル・設定・エピソード選択・セーブ/ロード・事件簿）と SC-STORY-04（エンディング）には現時点でロードマップ上の対応タスクがない（Task 3-2〜3-12 のいずれにも属さない）。詳細設計が必要になった段階で `design_roadmap.md` にタスクを追加し、`ui/meta_screens.md` 等の新規サブ文書を本表に追記する。
 
 ### ステータス凡例
 
@@ -168,6 +169,7 @@ flowchart LR
 
 各画面IDの詳細仕様の所在は冒頭「文書構造 → サブ文書一覧」表を参照。共通要素は以下の通り：
 
+- **UI全体方針・デザインシステム**（全画面共通）→ [ui/design_system.md](ui/design_system.md)
 - 推理メカニクス（SC-REASON-XX, SC-RESULT-01）の詳細 → [ui/investigation_board.md](ui/investigation_board.md) ほか各メカニクス文書
 - 検索画面群（SC-SEARCH-XX）の詳細 → [ui/search_screens.md](ui/search_screens.md)
 - ノベル・選択肢（SC-STORY-01, 02）の詳細 → [ui/novel_screens.md](ui/novel_screens.md)
@@ -185,3 +187,4 @@ flowchart LR
 |------|---------|
 | 2026-04-11 | §1 画面一覧を記入（画面ID命名規則・全画面リスト・全体画面遷移図・エピソード内画面遷移図・§2以降との対応）。Task 3-1（[design_roadmap.md](design_roadmap.md#phase-3-ui仕様書)）の成果物。 |
 | 2026-04-11 | ハブ文書化リファクタ。§2〜§6 旧テンプレートを削除し、`docs/ui/` 配下に10サブ文書スタブ（search_screens / novel_screens / phase_transitions / component_tree / responsive_a11y / investigation_board / hypothesis_panel / cross_reference_view / rebuttal_phase / investigation_report）を新設。「文書構造」セクションを追加し、500行ルール・サブ文書一覧・未割当画面の注記を明文化。§1.5 を「サブ文書への索引」に改題。免責表示を §2 に繰り上げ。 |
+| 2026-04-11 | フェーズ 3 ロードマップ改定に伴い、サブ文書一覧表の先頭に `ui/design_system.md`（Task 3-2 UI全体方針・デザインシステム）行を追加し、既存10サブ文書の対応タスク番号を 3-2〜3-11 → 3-3〜3-12 に繰り下げ。§1.5 サブ文書索引にも `design_system.md` を追記。未割当画面の注記内のタスク範囲表記も更新。 |
