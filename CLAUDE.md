@@ -97,7 +97,7 @@ scripts/
 - ドキュメント横断の情報収集には `scripts/` 配下の抽出スクリプトを使い、ファイル全体の読み込みを避けること
 
 ## 用語
-- プロジェクト固有用語（おっふ、法域、TSUKUMO、九十九堂等）は `docs/glossary.md` の定義と表記ルールに従うこと
+- プロジェクト固有用語（おっふ、法域、TSUKUMO、九十九屋等）は `docs/glossary.md` の定義と表記ルールに従うこと
 
 ## 技術スタック
 - Electron + React + TypeScript（ESM）
