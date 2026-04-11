@@ -1,8 +1,45 @@
 # UI詳細仕様書
 
-> **ステータス: §1 記入済み（§2 以降テンプレート）** — §1 画面一覧・遷移図が確定。§2〜§6 は Task 3-2 以降で記入する（タスク番号は [design_roadmap.md](design_roadmap.md#phase-3-ui仕様書) 参照）。
+> **ステータス: ハブ文書（§1 画面一覧 記入済み・サブ文書スタブ準備済）** — 詳細仕様は [docs/ui/](ui/) 配下のサブ文書に分割管理する。
 > UI設計の基本方針は [game_design_spec.md セクション6](game_design_spec.md#6-ui設計方針) を参照。
 > 関連仕様: [game_design_spec.md セクション3.1](game_design_spec.md#31-コアメカニクスj-platpat風検索)（J-PlatPat風検索）、[3.3](game_design_spec.md#33-ゲームフロー3フェーズ構成)（フェーズ構成）、[3.5](game_design_spec.md#35-インタラクティブ推理メカニクス)（推理メカニクス）
+
+## 文書構造
+
+ui_spec.md はUI仕様の **ハブ文書** として、画面の全体俯瞰（§1 画面一覧・遷移図）と各サブ文書への導線のみを保持する。詳細仕様は `docs/ui/` 配下のサブ文書に分割する。
+
+### 分割方針
+
+- **1ファイル500行を上限目安**（[CLAUDE.md「設計書サイズ管理ルール」](../CLAUDE.md) 準拠）。超えた場合は更にサブ文書を分割する。
+- ハブ（ui_spec.md）には画面一覧・遷移図と免責表示のみを保持し、画面・メカニクスごとの詳細はハブに書かない。
+- 各サブ文書は **1つの画面群または1つの推理メカニクス** に対応する。共通要素（コンポーネントツリー・レスポンシブ・a11y）は専用サブ文書に集約し、複数文書で重複させない。
+- サブ文書から親文書への参照は `../ui_spec.md#アンカー` 形式の相対パス、サブ文書同士の参照は同じ `docs/ui/` 配下のファイル名で相対参照する。アンカーは GFM の自動生成規則を使用すること。
+- サブ文書を新設・改名した場合は本表と [CLAUDE.md](../CLAUDE.md) のドキュメントマップを必ず同時更新する。
+
+### サブ文書一覧
+
+| サブ文書 | 担当画面ID（§1.2 全画面リスト 参照） | 内容 | 対応タスク | ステータス |
+|---------|------------------------------------|------|-----------|----------|
+| [ui/search_screens.md](ui/search_screens.md) | SC-SEARCH-01〜06 | J-PlatPat風検索フォーム / 結果一覧 / レコード詳細（特許・商標・意匠）/ 検索履歴 | 3-2 | スタブ |
+| [ui/novel_screens.md](ui/novel_screens.md) | SC-STORY-01, SC-STORY-02 | ノベルパート本体・選択肢オーバーレイ・テキスト送り・バックログ | 3-3 | スタブ |
+| [ui/phase_transitions.md](ui/phase_transitions.md) | 全画面横断（特に SC-STORY-03） | フェーズ1〜3C 各段階のUI差分・自律行動オーバーレイ演出 | 3-4 | スタブ |
+| [ui/component_tree.md](ui/component_tree.md) | 全コンポーネント横断 | Reactコンポーネントツリー・props・状態の正本 | 3-5 | スタブ |
+| [ui/responsive_a11y.md](ui/responsive_a11y.md) | 全画面共通 | 解像度・キーボード・スクリーンリーダー・コントラスト等 | 3-6 | スタブ |
+| [ui/investigation_board.md](ui/investigation_board.md) | SC-REASON-01 | 調査ボード（事実カード・空間配置・接続線・フェーズ3A読み取り専用） | 3-7 | スタブ |
+| [ui/hypothesis_panel.md](ui/hypothesis_panel.md) | SC-REASON-02 | 仮説カード・消去法操作・ロック解放 | 3-8 | スタブ |
+| [ui/cross_reference_view.md](ui/cross_reference_view.md) | SC-REASON-03〜05 | 照合ビュー3モード（テキスト・ビジュアル・タイムライン） | 3-9 | スタブ |
+| [ui/rebuttal_phase.md](ui/rebuttal_phase.md) | SC-REASON-06 | 反論フェーズ・矛盾選択・証拠提示・ヒント連動 | 3-10 | スタブ |
+| [ui/investigation_report.md](ui/investigation_report.md) | SC-RESULT-01 | 調査レポート・4軸評価・ランク・見逃し手がかり | 3-11 | スタブ |
+
+> **未割当の画面:** SC-META-01〜05（タイトル・設定・エピソード選択・セーブ/ロード・事件簿）と SC-STORY-04（エンディング）には現時点でロードマップ上の対応タスクがない（Task 3-2〜3-11 のいずれにも属さない）。詳細設計が必要になった段階で `design_roadmap.md` にタスクを追加し、`ui/meta_screens.md` 等の新規サブ文書を本表に追記する。
+
+### ステータス凡例
+
+- **未着手** — 対応するスタブ未作成
+- **スタブ** — ファイルは存在し見出し・記入ガイドのみ。本文未記入
+- **記入中** — 一部記入済み
+- **記入済み** — 全項目埋まり、レビュー待ち
+- **確定** — レビュー完了、変更時は別途承認が必要
 
 ## 1. 画面一覧
 
@@ -45,11 +82,11 @@
 | SC-REASON-06 | 反論フェーズ | NPC の主張表示、矛盾箇所のハイライト選択、調査ボードから証拠を提示（証拠セットトレイ対応） | 各話クライマックス | `RebuttalView`, `EvidenceSetTray`, `ClaimHighlight` | [セクション3.5.4](game_design_spec.md#354-反論フェーズ--証拠突きつけrebuttal-phase) |
 | SC-RESULT-01 | 調査レポート | 4軸評価（徹底度・推理力・効率性・好奇心）、総合ランク、見逃した手がかりリスト | エピソード終了時 | `InvestigationReport`, `RankBadge`, `MissedCluesList` | [セクション3.5.5](game_design_spec.md#355-探偵評価--調査レポートinvestigation-report) |
 
-> **注:** 「関連コンポーネント」列は命名の暫定案であり、§5 コンポーネント設計で正式に確定する。
+> **注:** 「関連コンポーネント」列は命名の暫定案であり、[ui/component_tree.md](ui/component_tree.md) で正式に確定する。
 
 ### 1.3 全体画面遷移図
 
-ゲーム開始からエンディングまでの主動線。詳細な分岐・UI変化は §4 フェーズ別UI変化で扱う。
+ゲーム開始からエンディングまでの主動線。詳細な分岐・UI変化は [ui/phase_transitions.md](ui/phase_transitions.md) で扱う。
 
 ```mermaid
 flowchart TD
@@ -124,85 +161,21 @@ flowchart LR
 **注記:**
 - SC-REASON-01 調査ボードは画面右に常設されるため、厳密には「遷移先」ではなく「常駐パネル」。上図では情報供給の関係を示すためノードとして描いている。
 - 検索→詳細→ピン留めのループはエピソード中何度も繰り返される。
-- フェーズ3A ではプレイヤー操作が無効化され、SC-STORY-03 オーバーレイの下で FORM → RESULTS → DETAIL → BOARD が自動進行する（詳細は §4.4）。
+- フェーズ3A ではプレイヤー操作が無効化され、SC-STORY-03 オーバーレイの下で FORM → RESULTS → DETAIL → BOARD が自動進行する（詳細は [ui/phase_transitions.md](ui/phase_transitions.md) §4）。
 - フェーズ2.5 では NOVEL に SC-STORY-02 選択肢オーバーレイが重畳される。
 
-### 1.5 §2 以降との対応
+### 1.5 サブ文書への索引
 
-| ui_spec.md セクション | 対象画面ID | 対応タスク |
-|----------------------|-----------|---------------|
-| §2 J-PlatPat風検索画面 | SC-SEARCH-01〜06 | 3-2 |
-| §3 ノベルパート画面 | SC-STORY-01, SC-STORY-02 | 3-3 |
-| §4 フェーズ別UI変化 | 全画面のフェーズ別差分、特に SC-STORY-03 | 3-4 |
-| §5 コンポーネント設計 | 全コンポーネントのツリー・props | 3-5 |
-| §6 レスポンシブ・a11y | 全画面共通 | 3-6 |
-| §7 調査ボードUI | SC-REASON-01 | 3-7 |
-| §8 仮説パネルUI | SC-REASON-02 | 3-8 |
-| §9 照合ビューUI | SC-REASON-03〜05 | 3-9 |
-| §10 反論フェーズUI | SC-REASON-06 | 3-10 |
-| §11 調査レポートUI | SC-RESULT-01 | 3-11 |
+各画面IDの詳細仕様の所在は冒頭「文書構造 → サブ文書一覧」表を参照。共通要素は以下の通り：
 
-## 2. J-PlatPat風検索画面
+- 推理メカニクス（SC-REASON-XX, SC-RESULT-01）の詳細 → [ui/investigation_board.md](ui/investigation_board.md) ほか各メカニクス文書
+- 検索画面群（SC-SEARCH-XX）の詳細 → [ui/search_screens.md](ui/search_screens.md)
+- ノベル・選択肢（SC-STORY-01, 02）の詳細 → [ui/novel_screens.md](ui/novel_screens.md)
+- フェーズごとのUI差分 → [ui/phase_transitions.md](ui/phase_transitions.md)
+- コンポーネント実装方針 → [ui/component_tree.md](ui/component_tree.md)
+- レスポンシブ・a11y → [ui/responsive_a11y.md](ui/responsive_a11y.md)
 
-<!--
-記入ガイド:
-- J-PlatPat風検索画面の全体レイアウト（ワイヤーフレーム）
-- サブセクション2.1〜2.4に各コンポーネントの詳細を記入
-- 参照: game_design_spec.md セクション3.1（J-PlatPat風検索）、セクション6（UI方針）
-- ゲーム内テキストはsrc/renderer/data/配下のJSONから読み込む（CLAUDE.md参照）
--->
-
-### 2.1 検索フォーム
-
-### 2.2 検索結果一覧
-
-### 2.3 レコード詳細表示
-
-### 2.4 タブ構成（書誌事項・クレーム・明細書・経過情報）
-
-## 3. ノベルパート画面
-
-<!--
-記入ガイド:
-- テキスト表示エリア、キャラクター立ち絵表示、選択肢UIのレイアウト
-- テキスト送り・バックログ・スキップ等の操作仕様
-- 参照: asset_list.md セクション1（キャラクター画像）— 表示する画像アセット
--->
-
-## 4. フェーズ別UI変化
-
-<!--
-記入ガイド:
-- 各フェーズ（4.1〜4.6）で変化するUI要素を記載
-- 検索フォームの活性/非活性、表示されるボタン、ナビゲーション制御等
-- 参照: game_design_spec.md セクション3.3（フェーズ構成）
--->
-
-### 4.1 フェーズ1（指示型検索）
-
-### 4.2 フェーズ2（自由検索）
-
-### 4.3 フェーズ2.5（正体発覚・選択）
-
-### 4.4 フェーズ3A（自律行動）
-
-### 4.5 フェーズ3B（最終検索）
-
-### 4.6 フェーズ3C（エンディング）
-
-## 5. コンポーネント設計
-
-<!--
-記入ガイド:
-- 主要Reactコンポーネントのツリー構造を記載
-- 各コンポーネントの責務、props、状態を定義
-- 関数コンポーネント + hooksで設計（CLAUDE.md「コードスタイル」参照）
-- パスエイリアス（@renderer/等）を使用（CLAUDE.md参照）
--->
-
-## 6. レスポンシブ・アクセシビリティ
-
-## 7. 免責表示
+## 2. 免責表示
 
 「本作は特許庁および独立行政法人工業所有権情報・研修館（INPIT）とは一切関係のないフィクションです」
 
@@ -211,3 +184,4 @@ flowchart LR
 | 日付 | 変更内容 |
 |------|---------|
 | 2026-04-11 | §1 画面一覧を記入（画面ID命名規則・全画面リスト・全体画面遷移図・エピソード内画面遷移図・§2以降との対応）。Task 3-1（[design_roadmap.md](design_roadmap.md#phase-3-ui仕様書)）の成果物。 |
+| 2026-04-11 | ハブ文書化リファクタ。§2〜§6 旧テンプレートを削除し、`docs/ui/` 配下に10サブ文書スタブ（search_screens / novel_screens / phase_transitions / component_tree / responsive_a11y / investigation_board / hypothesis_panel / cross_reference_view / rebuttal_phase / investigation_report）を新設。「文書構造」セクションを追加し、500行ルール・サブ文書一覧・未割当画面の注記を明文化。§1.5 を「サブ文書への索引」に改題。免責表示を §2 に繰り上げ。 |
