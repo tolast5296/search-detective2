@@ -32,7 +32,18 @@ docs/
 │   ├── ep4_records.md           — 第4話レコード詳細（意匠）
 │   ├── ep5_records.md           — 第5話レコード詳細（全法域収束）
 │   └── cross_episode_records.md — 横断レコード（ノイズB-xx / 暗の誘導D-xx）
-├── ui_spec.md                   — UI詳細仕様書（テンプレート）
+├── ui_spec.md                   — UI詳細仕様書（ハブ文書、§1 画面一覧記入済み）
+├── ui/
+│   ├── search_screens.md        — 検索画面群（SC-SEARCH-01〜06）スタブ
+│   ├── novel_screens.md         — ノベルパート画面（SC-STORY-01, 02）スタブ
+│   ├── phase_transitions.md    — フェーズ別UI変化スタブ
+│   ├── component_tree.md        — Reactコンポーネント設計スタブ
+│   ├── responsive_a11y.md       — レスポンシブ・a11yスタブ
+│   ├── investigation_board.md   — 調査ボードUI（SC-REASON-01）スタブ
+│   ├── hypothesis_panel.md      — 仮説パネルUI（SC-REASON-02）スタブ
+│   ├── cross_reference_view.md  — 照合ビューUI（SC-REASON-03〜05）スタブ
+│   ├── rebuttal_phase.md        — 反論フェーズUI（SC-REASON-06）スタブ
+│   └── investigation_report.md  — 調査レポートUI（SC-RESULT-01）スタブ
 └── asset_list.md                — アセット管理表（テンプレート）
 scripts/
 ├── check_foreshadowing.sh       — 伏線整合性チェック
