@@ -124,9 +124,12 @@ scripts/
   - `docs:` — ドキュメント変更
 - 1行目は変更内容の要約（50文字以内目安）
 - 必要に応じて空行を挟んで補足説明を記載
-- Issue対応の場合は `refs #番号` または `closes #番号` を含めること
+- Issue対応の場合、コミットメッセージに `refs #番号` を含めること
+  - `refs #番号` — Issueへの参照リンクを作成（自動クローズしない）。コミットメッセージではこちらを使用
+  - コミットメッセージの `closes` はSquash merge運用では機能しないため使わない
+  - Issueの自動クローズは**PR本文の `Closes #番号`** で行う（次節「PRレビュー・マージルール」参照）
 - 例:
-  - `feat: Zustandストア基盤を実装`
+  - `feat: Zustandストア基盤を実装（refs #10）`
   - `fix: 検索フィルタリングのバグを修正（refs #12）`
   - `chore: husky + lint-stagedを導入`
 
@@ -134,10 +137,15 @@ scripts/
 - mainブランチへの直接pushは禁止（ブランチ保護）
 - PRマージ要件: CI全ステップ通過 + 1名以上の承認
 - マージ方法: Squash merge（1 PR = 1コミットでmainに入る）
+- **PR本文に `Closes #番号` を必ず記載すること**（CIで自動チェックされる）
+  - Squash merge時、GitHubはPR本文の `Closes #番号` / `Fixes #番号` を検出してIssueを自動クローズする
+  - コミットメッセージ内の `closes` はSquash mergeでは機能しないため、必ずPR本文に書くこと
+  - 複数Issueを閉じる場合は `Closes #42` / `Closes #43` のように1行ずつ記載
 - Squash時のコミットメッセージはPRタイトルを使用すること
 - PRタイトルもコミットメッセージ規約に準拠すること（例: `feat: 検索フィルタを実装`）
 - レビュー観点:
   - 受け入れ条件の充足
+  - PR本文に `Closes #番号` が記載されているか
   - 層間依存ルール違反がないか（ESLintで自動検出されない規約含む）
   - IPC境界のセキュリティ（contextIsolation維持）
   - pure function原則の遵守（logic/に副作用がないか）

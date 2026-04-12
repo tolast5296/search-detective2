@@ -5,8 +5,31 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, edited, synchronize, reopened]
 
 jobs:
+  check-issue-link:
+    name: Issue紐付けチェック
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: PR本文にCloses/Fixes #番号が含まれているか確認
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if [ -z "$PR_BODY" ]; then
+            echo "::error::PR本文が空です。Closes #<Issue番号> を記載してください。"
+            exit 1
+          fi
+          if echo "$PR_BODY" | grep -qPi '(closes|fixes)\s+#[0-9]+'; then
+            echo "✅ Issue紐付けを確認しました"
+          else
+            echo "::error::PR本文に 'Closes #番号' または 'Fixes #番号' が見つかりません。"
+            echo "::error::Squash merge時にIssueを自動クローズするため、PR本文（description）に記載が必要です。"
+            echo "::error::例: Closes #42"
+            exit 1
+          fi
+
   ci:
     runs-on: ubuntu-latest
 
