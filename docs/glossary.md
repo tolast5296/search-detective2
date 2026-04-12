@@ -66,7 +66,7 @@
 |---------|------|---------|
 | B-xx | 明の誘導（検索ノイズ）。B-01〜B-05 | foreshadowing_management.md セクション1 |
 | D-xx | 暗の誘導（能動的検索）。D-01〜D-05 | foreshadowing_management.md セクション2 |
-| #xx | 未決定事項の管理番号。#1〜#24 | game_design_spec.md セクション7 |
+| #xx | 未決定事項の管理番号。#1〜#33 | game_design_spec.md セクション7 |
 
 ---
 

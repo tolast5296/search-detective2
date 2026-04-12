@@ -141,6 +141,10 @@ for dep_num in "${DEPRECATED_ITEMS[@]}"; do
         if echo "$line_content" | grep -qP '^\| \d{4}-\d{2}-\d{2}' 2>/dev/null; then
           continue
         fi
+        # Van Dine等の外部ルール参照はスキップ（#Nが未決定事項ではない文脈）
+        if echo "$line_content" | grep -qiP 'Van Dine|Knox|Fair Play' 2>/dev/null; then
+          continue
+        fi
         ng "#${dep_num}（${ITEM_STATUS[$dep_num]}）が ${ref_file}:${line_num} で参照されています"
         check_b_ng=$((check_b_ng + 1))
       done <<< "$matches"

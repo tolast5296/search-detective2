@@ -94,7 +94,7 @@ stateDiagram-v2
 
 ### 1.4 ヒントシステム
 
-- **「相棒」モード固定**（MVP）: パテ太郎の独り言が60秒無操作で発動（[game_design_spec.md §3.5.7](../game_design_spec.md#357-ヒント段階システムgraduated-hint-system-mvp-固定--extended-3モード選択)）
+- **「相棒」モード固定**（MVP）: パテ太郎の独り言が60秒無操作で発動（[game_design_spec.md §3.5.7](../game_design_spec.md#357-ヒント段階システムgraduated-hint-system-mvp-相棒モード固定--extended-3モード選択)）
 - 独り言は画面下部のトースト形式で表示。`--duration-slow`（400ms）でフェードイン、5秒表示後フェードアウト
 
 ## 2. フェーズ2（気づき）
