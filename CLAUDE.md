@@ -26,7 +26,8 @@ docs/
 │   ├── game_evaluation_guide.md         — 【作品全体】ゲーム評価手順書（MDA+PLAY+ミステリー固有軸、180点）
 │   ├── game_evaluation_template.md      — 【作品全体】ゲーム評価報告書テンプレート
 │   ├── game_evaluation_results_202604110741.md — 【作品全体】ゲーム評価結果（2026-04-11実施、158/180点・判定A）
-│   └── document_management_evaluation.md — 文書管理方法の評価レポート
+│   ├── document_management_evaluation.md — 文書管理方法の評価レポート（第1回、2026-04-04/05実施）
+│   └── document_management_evaluation_v2.md — 文書管理方法の評価レポート（第2回、2026-04-12実施、4.5/5.0）
 ├── technical_design.md          — 技術設計書（ハブ文書、§4状態管理・§6セーブ/ロード記入済み）
 ├── tech/
 │   ├── state_management.md      — 状態管理（§4.0 方式選定: Zustand採用、§4.1-4.3 スキーマ詳細 記入済み）
