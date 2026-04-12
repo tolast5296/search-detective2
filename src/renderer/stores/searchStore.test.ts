@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { useSearchStore } from './searchStore'
+import { createEp1Records } from './searchStore.fixtures'
 
 describe('searchStore', () => {
   beforeEach(() => {
@@ -42,6 +43,10 @@ describe('searchStore', () => {
     it('validationErrors が空配列で初期化される', () => {
       expect(useSearchStore.getState().validationErrors).toEqual([])
     })
+
+    it('allRecords が空配列で初期化される', () => {
+      expect(useSearchStore.getState().allRecords).toEqual([])
+    })
   })
 
   describe('setSearchForm', () => {
@@ -50,7 +55,6 @@ describe('searchStore', () => {
 
       const { searchForm } = useSearchStore.getState()
       expect(searchForm.keyword).toBe('特許')
-      // 他のフィールドはそのまま
       expect(searchForm.recordType).toBe('all')
       expect(searchForm.applicant).toBe('')
     })
@@ -82,7 +86,6 @@ describe('searchStore', () => {
 
   describe('clearResults', () => {
     it('検索結果をクリアし、ページ情報をリセットする', () => {
-      // 事前に結果を設定
       useSearchStore.setState({
         results: [
           {
@@ -118,6 +121,82 @@ describe('searchStore', () => {
       useSearchStore.getState().clearResults()
 
       expect(useSearchStore.getState().searchForm.keyword).toBe('商標')
+    })
+  })
+
+  describe('setRecords', () => {
+    it('allRecords にレコードプールを設定できる', () => {
+      const records = createEp1Records()
+      useSearchStore.getState().setRecords(records)
+
+      expect(useSearchStore.getState().allRecords).toHaveLength(4)
+      expect(useSearchStore.getState().allRecords[0].managementId).toBe('R-TM1-01')
+    })
+  })
+
+  describe('selectRecord', () => {
+    beforeEach(() => {
+      useSearchStore.getState().setRecords(createEp1Records())
+    })
+
+    it('存在するIDを指定した場合に selectedRecord が正しい型で返る', () => {
+      useSearchStore.getState().selectRecord('R-TM1-01')
+
+      const state = useSearchStore.getState()
+      expect(state.selectedRecordId).toBe('R-TM1-01')
+      expect(state.selectedRecord).not.toBeNull()
+      expect(state.selectedRecord!.type).toBe('trademark')
+      expect(state.selectedRecord!.managementId).toBe('R-TM1-01')
+    })
+
+    it('存在しないIDを指定した場合に null が返る', () => {
+      useSearchStore.getState().selectRecord('R-NONEXIST')
+
+      const state = useSearchStore.getState()
+      expect(state.selectedRecordId).toBeNull()
+      expect(state.selectedRecord).toBeNull()
+    })
+
+    it('新レコード選択時に activeTab が bibliography にリセットされる', () => {
+      useSearchStore.setState({ activeTab: 'claims' })
+      useSearchStore.getState().selectRecord('R-TM1-02')
+
+      expect(useSearchStore.getState().activeTab).toBe('bibliography')
+    })
+  })
+
+  describe('setActiveTab', () => {
+    it('activeTab を更新できる', () => {
+      useSearchStore.getState().setActiveTab('claims')
+      expect(useSearchStore.getState().activeTab).toBe('claims')
+    })
+  })
+
+  describe('setSortOrder', () => {
+    it('ソート順を変更し結果が再ソートされる', () => {
+      useSearchStore.getState().setRecords(createEp1Records())
+      useSearchStore.getState().setSearchForm({ keyword: 'つくも' })
+      useSearchStore.getState().submitSearch()
+
+      const defaultResults = useSearchStore.getState().results
+      expect(defaultResults[0].filingDate).toBe('2024-04-15')
+
+      useSearchStore.getState().setSortOrder('filingDateAsc')
+      const ascResults = useSearchStore.getState().results
+      expect(ascResults[0].filingDate).toBe('2017-11-08')
+      expect(useSearchStore.getState().sortOrder).toBe('filingDateAsc')
+    })
+  })
+
+  describe('toggleHistoryPanel', () => {
+    it('isHistoryPanelOpen をトグルする', () => {
+      expect(useSearchStore.getState().isHistoryPanelOpen).toBe(false)
+
+      useSearchStore.getState().toggleHistoryPanel()
+      expect(useSearchStore.getState().isHistoryPanelOpen).toBe(true)
+
+      useSearchStore.getState().toggleHistoryPanel()
+      expect(useSearchStore.getState().isHistoryPanelOpen).toBe(false)
     })
   })
 
