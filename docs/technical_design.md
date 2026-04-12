@@ -1,82 +1,83 @@
 # 技術設計書
 
-> **ステータス: テンプレート（未記入）** — 実装開始前に詳細を記入する。現時点ではセクション構成のみ定義。
-> **文書構造方針:** 単一ファイル運用。記入完了後に CLAUDE.md「設計書サイズ管理ルール」の500行上限に到達した場合、[ui_spec.md](ui_spec.md) 同様のハブ+サブ文書化（`docs/tech/` 配下への分割）へ移行する条件付き方針。
+> **ステータス: ハブ文書（§4.0 方式選定 記入済み）** — 詳細仕様は [docs/tech/](tech/) 配下のサブ文書に分割管理する。
 > **記入優先順序** は [game_evaluation_results_202604110741.md §8.3 課題1](evaluation/game_evaluation_results_202604110741.md) の改善提案に従い、(a) ゲーム進行状態スキーマ (b) セーブファイルJSONスキーマ＋スロット方針 (c) IPCチャンネル一覧 (d) React状態管理方式 の4項目を [design_roadmap.md フェーズ 4](design_roadmap.md#フェーズ-4-技術設計書) の 4-min-early / 4-min-core 段階で優先記入する。
 > 関連仕様: [game_design_spec.md セクション3.1](game_design_spec.md#31-コアメカニクスj-platpat風検索)（コアメカニクス）、[3.2](game_design_spec.md#32-検索フィールド構成)（検索フィールド構成）、[3.3](game_design_spec.md#33-ゲームフロー3フェーズ構成)（ゲームフロー）
 
+## 文書構造
+
+[ui_spec.md](ui_spec.md) と同様の **ハブ+サブ文書** 構成を採用する。ハブにはセクション概要と各サブ文書への導線のみを保持し、詳細はサブ文書に記載する。
+
+### 分割方針
+
+- **1ファイル500行を上限目安**（[CLAUDE.md「設計書サイズ管理ルール」](../CLAUDE.md) 準拠）
+- ハブ（technical_design.md）にはセクション見出し・概要・サブ文書リンクのみを保持し、詳細はハブに書かない
+- 各サブ文書は **1つの技術領域** に対応する。記入ガイド付きのスタブはタスク着手時にサブ文書へ移行する
+- サブ文書を新設・改名した場合は本表と [CLAUDE.md](../CLAUDE.md) のドキュメントマップを必ず同時更新する
+
+### サブ文書一覧
+
+| サブ文書 | 対象セクション | 内容 | 対応タスク | ステータス |
+|---------|--------------|------|-----------|----------|
+| [tech/state_management.md](tech/state_management.md) | §4 | 状態管理方式選定・ストア分割方針・連携パターン・状態スキーマ | 4-3a ✓, 4-3b | §4.0 記入済み |
+| tech/architecture.md | §1-2 | アーキテクチャ概要・プロセス構成（3層構造図） | 4-1 | 未着手 |
+| tech/ipc_design.md | §3 | IPCチャンネル一覧・preload API インターフェース | 4-2 | 未着手 |
+| tech/data_flow.md | §5 | データフローシーケンス図 | 4-4 | 未着手 |
+| tech/save_load.md | §6 | セーブ/ロード設計・JSONスキーマ・スロット方針 | 4-5 | 未着手 |
+| tech/build_deploy.md | §7 | electron-vite設定・Steam向けパッケージング | 4-6 | 未着手 |
+
+> **「未着手」のサブ文書** はまだファイルが存在しない。該当タスク着手時にサブ文書を作成し、ハブの記入ガイドをサブ文書へ移動すること。
+
+
 ## 1. アーキテクチャ概要
+
+→ 詳細: tech/architecture.md（Task 4-1 で作成）
 
 <!--
 記入ガイド:
 - Electron + React + TypeScript（ESM）の全体構成図を記載
 - メインプロセス / レンダラー / preload の3層構造を図示
 - 参照: CLAUDE.md「プロジェクト構造」セクション
-- 形式: Mermaidダイアグラムまたはテキストベースの構成図
-
-記入例:
-  メインプロセス (src/main/)
-    ├── IPC Handler
-    └── セーブデータ管理
-  レンダラー (src/renderer/)
-    ├── React App
-    └── ゲーム状態管理
-  preload (src/preload/)
-    └── IPC ブリッジ
 -->
 
 ## 2. プロセス構成
 
+→ 詳細: tech/architecture.md（Task 4-1 で作成。§1と同一サブ文書）
+
 <!--
 記入ガイド:
-- 各プロセスの責務を具体的に記載。サブセクション2.1〜2.4に詳細を分けて記入
-- 2.1: Node.js API利用、ファイルI/O、セーブデータ管理
-- 2.2: Reactアプリ、UI描画、ゲームロジック（pure function）
-- 2.3: IPC橋渡しのみ。contextIsolation: true / nodeIntegration: false を前提に設計
-- 2.4: プロセス間で共有する型定義（interface、enum等）
+- 2.1 メインプロセス（src/main/）: Node.js API利用、ファイルI/O、セーブデータ管理
+- 2.2 レンダラープロセス（src/renderer/）: Reactアプリ、UI描画、ゲームロジック
+- 2.3 preloadスクリプト（src/preload/）: IPC橋渡しのみ。contextIsolation: true前提
+- 2.4 共有型定義（src/common/）: プロセス間共有のinterface、enum等
 - 参照: CLAUDE.md「Electronセキュリティ」「プロジェクト構造」
 -->
 
-### 2.1 メインプロセス（src/main/）
-
-### 2.2 レンダラープロセス（src/renderer/）
-
-### 2.3 preloadスクリプト（src/preload/）
-
-### 2.4 共有型定義（src/common/）
-
 ## 3. IPC設計
+
+→ 詳細: tech/ipc_design.md（Task 4-2 で作成）
 
 <!--
 記入ガイド:
 - IPCチャンネル名の一覧表（チャンネル名 / 方向 / リクエスト型 / レスポンス型）
 - preloadに定義するAPI一覧
 - 参照: CLAUDE.md「Electronセキュリティ」— 新しいIPC通信はpreloadにチャンネル定義を追加
-
-記入例:
-  | チャンネル名       | 方向          | リクエスト型    | レスポンス型     |
-  |-------------------|--------------|---------------|----------------|
-  | save:write        | renderer→main | SaveData      | { success }    |
-  | save:read         | renderer→main | { slotId }    | SaveData       |
 -->
 
 ## 4. 状態管理
 
-<!--
-記入ガイド:
-- React側の状態管理方式（Context / useReducer / 外部ライブラリ等）を記載
-- サブセクション4.1〜4.3に分けて、ゲーム進行・検索・UIの各状態を定義
-- 参照: game_design_spec.md セクション3.3（フェーズ構成）— フェーズ遷移に伴う状態変化
-- 参照: CLAUDE.md「ゲーム状態管理」— セーブデータはメインプロセスで管理
--->
+→ 詳細: **[tech/state_management.md](tech/state_management.md)**
 
-### 4.1 ゲーム進行状態
+React 状態管理方式として **Zustand v5.x** を採用。3ストア構成（gameStore / searchStore / uiStore）で状態を分割管理する。方式選定の比較表・選定理由・使用パターンはサブ文書を参照。
 
-### 4.2 検索状態
-
-### 4.3 UI状態
+- §4.0 方式選定（Task 4-3a）: **記入済み**
+- §4.1 ゲーム進行状態（Task 4-3b）: スキーマ詳細待ち
+- §4.2 検索状態（Task 4-3b）: スキーマ詳細待ち
+- §4.3 UI状態（Task 4-3b）: スキーマ詳細待ち
 
 ## 5. データフロー
+
+→ 詳細: tech/data_flow.md（Task 4-4 で作成）
 
 <!--
 記入ガイド:
@@ -86,15 +87,20 @@
 
 ## 6. セーブ/ロード設計
 
+→ 詳細: tech/save_load.md（Task 4-5 で作成）
+
 <!--
 記入ガイド:
 - セーブファイルの形式（JSON等）、スキーマ定義、バージョニング方針
 - セーブスロット数、オートセーブの有無
 - スキーマ変更時のマイグレーション方針
 - 参照: CLAUDE.md「ゲーム状態管理」— 読み書きはメインプロセスのみ
+- 注: state_management.md §4.0.5 にセーブ/ロード連携パターンの概要あり
 -->
 
 ## 7. ビルド・デプロイ
+
+→ 詳細: tech/build_deploy.md（Task 4-6 で作成）
 
 <!--
 記入ガイド:
@@ -102,3 +108,12 @@
 - Steam向けビルド・パッケージング手順
 - 参照: CLAUDE.md「開発コマンド」「技術スタック」
 -->
+
+---
+
+## 変更履歴
+
+| 日付 | 変更内容 |
+|------|---------|
+| 2026-04-12 | §4.0 方式選定を追加（Task 4-3a）。React 状態管理方式として Zustand を採用 |
+| 2026-04-12 | ハブ+サブ文書構造に移行。§4 を [tech/state_management.md](tech/state_management.md) に分離。記入ガイドはハブに保持し、タスク着手時にサブ文書へ移動する方針 |
