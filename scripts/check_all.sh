@@ -34,6 +34,7 @@ CHECKS=(
   "scripts/check_record_fields.sh|レコードフィールド|full"
   "scripts/check_undecided_consistency.sh|未決定事項|full"
   "scripts/check_scope_sync.sh|スコープ同期|full"
+  "scripts/check_code.sh --quick|コード品質|quick"
 )
 
 # --- 実行 ---
