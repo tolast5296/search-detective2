@@ -111,7 +111,7 @@ dependency_map.md が文書間依存マトリクス（7セクション）と変�
 | ui/design_system.md | 905行 | +405行 | 要検討（デザイントークン分離） |
 | brand_concept.md | 758行 | +258行 | 要検討（ビジュアル/マーケ分離） |
 | episodes/episode5.md | 656行 | +156行 | 許容（最終話の複雑性による） |
-| ui/novel_screens.md | 649行 | +149行 | 許容（Phase別演出が多い） |
+| ui/novel_screens.md | 649行 | +149行 | 許容（フェーズ別演出が多い） |
 | ui/phase_transitions.md | 587行 | +87行 | 許容（僅少超過） |
 | ui/search_screens.md | 587行 | +87行 | 許容（僅少超過） |
 
@@ -150,7 +150,7 @@ glossary.md（37項目）の導入で用語の初出箇所検索が大幅改善�
 
 伏線管理は49/49 PASS で完全。records/ 6ファイル（27レコード）、tech/ 3ファイル、ui/ 11ファイルの追加により設計書の充実度は大幅に向上。未決定事項は33項目中93%が「確定」または「方向性決定」。
 
-**減点要因**: ui_spec.md のサブ文書一覧で7ファイルが「スタブ」表記だが、実態は192〜649行の記入済み。ハブ文書のメタデータが実態に追いついていない。search_database_spec.md §5.2 の未実装チェックスクリプト3本（check_record_ids.sh 等）もレコード記入完了後の計画遅延。
+**減点要因**: ~~ui_spec.md のサブ文書一覧で7ファイルが「スタブ」表記だが、実態は192〜649行の記入済み。~~ → 本レポートに基づき修正済み。~~search_database_spec.md §5.2 の未実装チェックスクリプト3本~~ → 本レポートに基づき実装済み（check_record_ids.sh / check_record_references.sh / check_substories.sh）。tech/ 配下の未着手3ファイル（architecture.md / data_flow.md / build_deploy.md）もmainマージにより追加済み。
 
 ### 3.5 E: スケーラビリティ（前回 4.0 → 今回 3.5）
 
@@ -293,4 +293,5 @@ evaluation_guide.md（話単位・180点）と game_evaluation_guide.md（作品
 | 日付 | 内容 |
 |------|------|
 | 2026-04-12 | 第2回評価レポート作成。前回（2026-04-04/05）との比較評価を実施 |
+| 2026-04-12 | レポートに基づく改善実施後の補正: ui_spec.md ステータス修正済み、check_glossary_terms.sh コードブロック除外追加（NG 52→0）、check_cross_references.sh 性能最適化（41→9秒）、レコードチェックスクリプト3本実装済み、tech/ 3ファイル追加済み（mainマージ） |
 

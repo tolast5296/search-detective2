@@ -63,6 +63,9 @@ scripts/
 ├── check_cross_references.sh    — 相互参照（リンク・セクション番号）チェック
 ├── check_glossary_terms.sh      — 用語表記チェック（ファイル指定 or 全件）
 ├── check_glossary_compliance.sh — 用語表記一括チェック（全ドキュメント）
+├── check_record_ids.sh          — レコード管理ID一意性・形式・マスタ整合チェック
+├── check_record_references.sh   — レコード間参照の存在確認
+├── check_substories.sh          — サブストーリー参加レコードのSS-ID整合チェック
 ├── get_episode_context.sh       — エピソード関連情報の一括抽出
 ├── get_change_checklist.sh      — 変更シナリオ別チェックリスト抽出
 ├── get_undecided_status.sh      — 未決定事項ステータス抽出
