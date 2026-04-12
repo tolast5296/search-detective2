@@ -1,0 +1,53 @@
+{
+  "searchForm": {
+    "recordTypeLabel": "種別",
+    "recordTypes": {
+      "all": "全種別",
+      "patent": "特許・実用新案",
+      "trademark": "商標",
+      "design": "意匠"
+    },
+    "applicantLabel": "出願人／権利者",
+    "applicantPlaceholder": "例: 山瀬 彩",
+    "keywordLabel": "キーワード",
+    "keywordPlaceholder": "例: 対話型 エージェント",
+    "classificationCodeLabel": "分類コード",
+    "classificationCodePlaceholder": "例: G06Q／30／07-06",
+    "dateRangeLabel": "日付範囲",
+    "dateRangeFrom": "開始日",
+    "dateRangeTo": "終了日",
+    "dateRangeSeparator": "〜",
+    "statusLabel": "状態",
+    "statusOptions": {
+      "all": "全て",
+      "examining": "審査中",
+      "registered": "登録",
+      "rejected": "拒絶",
+      "expired": "消滅",
+      "withdrawn": "取り下げ",
+      "noRenewal": "更新なし"
+    },
+    "searchButton": "検索",
+    "clearButton": "クリア",
+    "emptyFieldsTooltip": "少なくとも1フィールドを入力してください",
+    "dateRangeError": "開始日は終了日より前の日付にしてください"
+  },
+  "resultList": {
+    "hitCountLabel": "ヒット件数",
+    "hitCountUnit": "件",
+    "sortLabel": "ソート",
+    "sortOptions": {
+      "filingDate": "出願日 ↓",
+      "filingDateAsc": "出願日 ↑",
+      "registrationDate": "登録日 ↓"
+    },
+    "emptyMessage": "該当する記録はありません",
+    "emptySuggestion": "検索条件を変更してください",
+    "selectRecord": "レコードを選択してください"
+  },
+  "badge": {
+    "patent": "特許",
+    "trademark": "商標",
+    "design": "意匠"
+  }
+}
