@@ -52,15 +52,34 @@ for file in "${FILES[@]}"; do
     continue
   fi
 
+  # glossary.md自体はスキップ（定義のため非推奨表記が含まれる）
+  if [[ "$file" == *"glossary.md" ]]; then
+    ok "${file}: 非推奨表記なし"
+    continue
+  fi
+
   file_has_issue=false
+
+  # コードブロック（```〜```）内の行番号を事前計算
+  declare -A CODE_BLOCK_LINES
+  in_code_block=false
+  line_idx=0
+  while IFS= read -r line || [ -n "$line" ]; do
+    line_idx=$((line_idx + 1))
+    if [[ "$line" =~ ^\`\`\` ]]; then
+      if [ "$in_code_block" = true ]; then
+        in_code_block=false
+      else
+        in_code_block=true
+      fi
+      CODE_BLOCK_LINES[$line_idx]=1
+    elif [ "$in_code_block" = true ]; then
+      CODE_BLOCK_LINES[$line_idx]=1
+    fi
+  done < "$file"
 
   for term in "${!TERM_MAP[@]}"; do
     recommended="${TERM_MAP[$term]}"
-
-    # glossary.md自体はスキップ（定義のため非推奨表記が含まれる）
-    if [[ "$file" == *"glossary.md" ]]; then
-      continue
-    fi
 
     matches=$(grep -n "$term" "$file" 2>/dev/null || true)
     if [ -n "$matches" ]; then
@@ -68,13 +87,36 @@ for file in "${FILES[@]}"; do
         line_num="${match%%:*}"
         line_content="${match#*:}"
 
-        # game_design_spec.md L80 の「どんでん返し」は既知（glossaryの備考に記載）
-        # ただし報告はする（修正予定のため）
+        # コードブロック内の行はスキップ
+        if [ -n "${CODE_BLOCK_LINES[$line_num]+_}" ]; then
+          continue
+        fi
+
+        # インラインコード（`...`）内のマッチはスキップ
+        # 行からインラインコードを除去してから再チェック
+        stripped=$(echo "$line_content" | sed 's/`[^`]*`//g')
+        if ! echo "$stripped" | grep -q "$term" 2>/dev/null; then
+          continue
+        fi
+
+        # 「Phase」の場合: 以下のコンテキストをスキップ
+        if [ "$term" = "Phase" ]; then
+          # 1. コード識別子: Phase直後に英大文字or数字 (PhaseState, Phase25ChoiceFrame等)
+          # 2. フェーズ番号表記: Phase + スペース + 数字 (Phase 1, Phase 2.5, Phase 3B等)
+          # 3. テーブルセル内のコード変数: phase / subPhase 等（小文字始まり含む）
+          cleaned=$(echo "$stripped" | sed -E 's/Phase[A-Za-z0-9_]+//g; s/Phase [0-9][A-Za-z0-9._-]*//g; s/\bphase\b//gi; s/\bsubPhase\b//gi')
+          if ! echo "$cleaned" | grep -q "Phase" 2>/dev/null; then
+            continue
+          fi
+        fi
+
         ng "${file}:${line_num}: 「${term}」→推奨表記「${recommended}」: ${line_content}"
         file_has_issue=true
       done <<< "$matches"
     fi
   done
+
+  unset CODE_BLOCK_LINES
 
   if [ "$file_has_issue" = false ]; then
     ok "${file}: 非推奨表記なし"

@@ -27,7 +27,8 @@ docs/
 │   ├── game_evaluation_template.md      — 【作品全体】ゲーム評価報告書テンプレート
 │   ├── game_evaluation_results_202604110741.md — 【作品全体】ゲーム評価結果（2026-04-11実施、158/180点・判定A）
 │   ├── game_evaluation_results_202604120930.md — 【作品全体】ゲーム評価結果（2026-04-12実施、172/180点・判定S）
-│   └── document_management_evaluation.md — 文書管理方法の評価レポート
+│   ├── document_management_evaluation.md — 文書管理方法の評価レポート（第1回、2026-04-04/05実施）
+│   └── document_management_evaluation_v2.md — 文書管理方法の評価レポート（第2回、2026-04-12実施、4.5/5.0）
 ├── technical_design.md          — 技術設計書（ハブ文書、全セクション記入済み）
 ├── tech/
 │   ├── architecture.md          — アーキテクチャ概要（3層構成・ディレクトリ構造・IPC境界図）
@@ -63,6 +64,9 @@ scripts/
 ├── check_cross_references.sh    — 相互参照（リンク・セクション番号）チェック
 ├── check_glossary_terms.sh      — 用語表記チェック（ファイル指定 or 全件）
 ├── check_glossary_compliance.sh — 用語表記一括チェック（全ドキュメント）
+├── check_record_ids.sh          — レコード管理ID一意性・形式・マスタ整合チェック
+├── check_record_references.sh   — レコード間参照の存在確認
+├── check_substories.sh          — サブストーリー参加レコードのSS-ID整合チェック
 ├── get_episode_context.sh       — エピソード関連情報の一括抽出
 ├── get_change_checklist.sh      — 変更シナリオ別チェックリスト抽出
 ├── get_undecided_status.sh      — 未決定事項ステータス抽出
