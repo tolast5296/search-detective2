@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 用語表記チェックスクリプト
 # 指定ファイル（または全ドキュメント）内の非推奨表記を検出する。
-# glossary.md セクション4「表記揺れ対応表」を基準にチェック。
+# glossary.md セクション4「表記揺れ対応表」からパターンを動的に抽出してチェック。
 #
 # 使い方:
 #   bash scripts/check_glossary_terms.sh <ファイル>   — 指定ファイルをチェック
@@ -17,35 +17,117 @@ GLOSSARY="${DOCS_DIR}/glossary.md"
 
 OK_COUNT=0
 NG_COUNT=0
+WARN_COUNT=0
 
-ng() { echo "[NG]  $1"; NG_COUNT=$((NG_COUNT + 1)); }
-ok() { echo "[OK]  $1"; OK_COUNT=$((OK_COUNT + 1)); }
+ng()   { echo "[NG]  $1"; NG_COUNT=$((NG_COUNT + 1)); }
+ok()   { echo "[OK]  $1"; OK_COUNT=$((OK_COUNT + 1)); }
+warn() { echo "[注意] $1"; WARN_COUNT=$((WARN_COUNT + 1)); }
 
-# glossary.md セクション4 から非推奨表記を抽出
+if [ ! -f "$GLOSSARY" ]; then
+  echo "[NG] glossary.md が見つかりません: ${GLOSSARY}"
+  exit 1
+fi
+
+# --- glossary.md セクション4 から表記揺れ対応表を動的に抽出 ---
 # 形式: | 推奨表記 | 非推奨表記 | 備考 |
-# 非推奨表記には「、」区切りで複数ある場合がある
+# 非推奨表記は「、」区切りで複数の場合あり
+# 備考に「許容」「文脈」を含む or 非推奨表記に（補足）がある → 文脈依存（[注意]レベル）
 
-declare -A TERM_MAP
-# 手動定義（glossary.mdの表記揺れ対応表に基づく）
-# キー=非推奨表記の検索パターン、値=推奨表記
-TERM_MAP["どんでん返し"]="おっふ"
-TERM_MAP["オチ"]="おっふ"
-TERM_MAP["Phase"]="フェーズ"
+declare -A TERM_MAP           # 非推奨表記→推奨表記（[NG]レベル）
+declare -A CONTEXT_TERM_MAP   # 文脈依存の非推奨表記→推奨表記（[注意]レベル）
 
-# 「ツクモ」は文脈依存（検索キーワード文脈での使用は許容）なので除外
-# 「分野」もIP文脈限定なので自動チェック困難 → 除外
+in_section4=false
+while IFS= read -r line; do
+  if [[ "$line" =~ ^"## 4." ]]; then
+    in_section4=true
+    continue
+  fi
+  if [ "$in_section4" = true ] && [[ "$line" =~ ^"##" ]]; then
+    break
+  fi
+  # テーブル行を処理（ヘッダー行とセパレータ行を除外）
+  if [ "$in_section4" = true ] && [[ "$line" == \|* ]] && [[ "$line" != *"---"* ]] && [[ "$line" != *"推奨表記"* ]]; then
+    recommended=$(echo "$line" | awk -F'|' '{gsub(/^ +| +$/,"",$2); print $2}')
+    non_rec_raw=$(echo "$line" | awk -F'|' '{gsub(/^ +| +$/,"",$3); print $3}')
+    notes=$(echo "$line" | awk -F'|' '{gsub(/^ +| +$/,"",$4); print $4}')
 
-# チェック対象ファイルの決定
+    # 文脈依存かどうか判定
+    is_context=false
+    if [[ "$notes" == *"許容"* ]] || [[ "$notes" == *"文脈"* ]] || [[ "$non_rec_raw" == *"（"* ]]; then
+      is_context=true
+    fi
+
+    # 「、」で分割して各非推奨パターンを登録
+    while IFS= read -r raw_term; do
+      [ -z "$raw_term" ] && continue
+      # 括弧内の補足を除去して検索パターンを抽出
+      search_term=$(echo "$raw_term" | sed 's/（[^）]*）//g' | sed 's/^ *//;s/ *$//')
+      [ -z "$search_term" ] && continue
+
+      if [ "$is_context" = true ]; then
+        CONTEXT_TERM_MAP["$search_term"]="$recommended"
+      else
+        TERM_MAP["$search_term"]="$recommended"
+      fi
+    done < <(printf '%s' "$non_rec_raw" | awk -v RS='、' '{gsub(/^ +| +$/,""); if(length>0) print}')
+  fi
+done < "$GLOSSARY"
+
+# --- チェック対象ファイルの決定 ---
 if [ $# -ge 1 ]; then
   FILES=("$@")
 else
-  # docs/ 配下の全mdファイル（glossary.md自体は除外）
   mapfile -t FILES < <(find "$DOCS_DIR" -name "*.md" ! -name "glossary.md" | sort)
 fi
 
 echo "=== 用語表記チェック ==="
 echo ""
 
+# --- 用語チェック関数 ---
+# check_term <file> <term> <recommended> <severity>
+# severity: "ng" | "warn"
+# CODE_BLOCK_LINES はグローバル連想配列として参照
+# 戻り値: 0=問題検出あり, 1=問題なし
+check_term() {
+  local file="$1" term="$2" recommended="$3" severity="$4"
+  local found=false
+
+  local matches
+  matches=$(grep -n "$term" "$file" 2>/dev/null || true)
+  [ -z "$matches" ] && return 1
+
+  while IFS= read -r match; do
+    local line_num="${match%%:*}"
+    local line_content="${match#*:}"
+
+    # コードブロック内はスキップ
+    [ -n "${CODE_BLOCK_LINES[$line_num]+_}" ] && continue
+
+    # インラインコード除去後に再チェック
+    local stripped
+    stripped=$(echo "$line_content" | sed 's/`[^`]*`//g')
+    echo "$stripped" | grep -q "$term" 2>/dev/null || continue
+
+    # 「Phase」固有のスキップルール
+    if [ "$term" = "Phase" ]; then
+      local cleaned
+      cleaned=$(echo "$stripped" | sed -E 's/Phase[A-Za-z0-9_]+//g; s/Phase [0-9][A-Za-z0-9._-]*//g; s/\bphase\b//gi; s/\bsubPhase\b//gi')
+      echo "$cleaned" | grep -q "Phase" 2>/dev/null || continue
+    fi
+
+    if [ "$severity" = "ng" ]; then
+      ng "${file}:${line_num}: 「${term}」→推奨表記「${recommended}」: ${line_content}"
+    else
+      # 文脈依存パターンは個別出力せずカウントのみ（ノイズ抑制）
+      WARN_COUNT=$((WARN_COUNT + 1))
+    fi
+    found=true
+  done <<< "$matches"
+
+  [ "$found" = true ] && return 0 || return 1
+}
+
+# --- 各ファイルのチェック ---
 for file in "${FILES[@]}"; do
   if [ ! -f "$file" ]; then
     ng "${file}: ファイルが見つかりません"
@@ -78,42 +160,16 @@ for file in "${FILES[@]}"; do
     fi
   done < "$file"
 
+  # [NG]レベル: 明確な非推奨表記
   for term in "${!TERM_MAP[@]}"; do
-    recommended="${TERM_MAP[$term]}"
-
-    matches=$(grep -n "$term" "$file" 2>/dev/null || true)
-    if [ -n "$matches" ]; then
-      while IFS= read -r match; do
-        line_num="${match%%:*}"
-        line_content="${match#*:}"
-
-        # コードブロック内の行はスキップ
-        if [ -n "${CODE_BLOCK_LINES[$line_num]+_}" ]; then
-          continue
-        fi
-
-        # インラインコード（`...`）内のマッチはスキップ
-        # 行からインラインコードを除去してから再チェック
-        stripped=$(echo "$line_content" | sed 's/`[^`]*`//g')
-        if ! echo "$stripped" | grep -q "$term" 2>/dev/null; then
-          continue
-        fi
-
-        # 「Phase」の場合: 以下のコンテキストをスキップ
-        if [ "$term" = "Phase" ]; then
-          # 1. コード識別子: Phase直後に英大文字or数字 (PhaseState, Phase25ChoiceFrame等)
-          # 2. フェーズ番号表記: Phase + スペース + 数字 (Phase 1, Phase 2.5, Phase 3B等)
-          # 3. テーブルセル内のコード変数: phase / subPhase 等（小文字始まり含む）
-          cleaned=$(echo "$stripped" | sed -E 's/Phase[A-Za-z0-9_]+//g; s/Phase [0-9][A-Za-z0-9._-]*//g; s/\bphase\b//gi; s/\bsubPhase\b//gi')
-          if ! echo "$cleaned" | grep -q "Phase" 2>/dev/null; then
-            continue
-          fi
-        fi
-
-        ng "${file}:${line_num}: 「${term}」→推奨表記「${recommended}」: ${line_content}"
-        file_has_issue=true
-      done <<< "$matches"
+    if check_term "$file" "$term" "${TERM_MAP[$term]}" "ng"; then
+      file_has_issue=true
     fi
+  done
+
+  # [注意]レベル: 文脈依存の非推奨表記（カウントのみ、file_has_issueは変更しない）
+  for term in "${!CONTEXT_TERM_MAP[@]}"; do
+    check_term "$file" "$term" "${CONTEXT_TERM_MAP[$term]}" "warn" || true
   done
 
   unset CODE_BLOCK_LINES
@@ -131,6 +187,9 @@ echo "========================================"
 echo "結果: ${OK_COUNT}/${TOTAL} チェック通過"
 if [ "$NG_COUNT" -gt 0 ]; then
   echo "  表記揺れ: ${NG_COUNT} 件"
+fi
+if [ "$WARN_COUNT" -gt 0 ]; then
+  echo "  文脈依存の注意: ${WARN_COUNT} 件"
 fi
 echo "========================================"
 

@@ -162,17 +162,22 @@
 
 ## 3. 自動チェックと手動チェックの区分
 
-### 自動チェック対象（`scripts/check_foreshadowing.sh`）
+### 自動チェック対象（`bash scripts/check_all.sh` で一括実行可能）
 
-| チェック内容 | 対応するリスク |
-|------------|-------------|
-| B-xx IDがepisodeファイルに参照されているか | ノイズ設計の参照漏れ |
-| 各話のスキルキーワードがepisodeファイルに含まれるか | スキル教育の実装漏れ |
-| セクション番号参照が有効か | 参照切れ |
-| レコードA〜Dの前提スキルが定義されているか | 発見チェーンの前提崩れ |
-| 管理ID（R-xx）がrecords/内で一意か | レコードIDの重複 |
-| レコード間参照（references）の参照先が存在するか | 参照切れ |
-| サブストーリー参加レコードのSS-IDがsearch_database_spec.mdに定義されているか | SS定義漏れ |
+| チェック内容 | スクリプト | 対応するリスク |
+|------------|----------|-------------|
+| B-xx IDがepisodeファイルに参照されているか | check_foreshadowing.sh | ノイズ設計の参照漏れ |
+| 各話のスキルキーワードがepisodeファイルに含まれるか | check_foreshadowing.sh | スキル教育の実装漏れ |
+| セクション番号参照が有効か | check_cross_references.sh | 参照切れ |
+| GFMアンカー参照（#anchor-id）が有効か | check_anchor_references.sh | 見出し変更による参照切れ |
+| glossary.md §4 の表記揺れパターンに違反がないか | check_glossary_terms.sh | 用語表記の不統一 |
+| 管理ID（R-xx）がrecords/内で一意か | check_record_ids.sh | レコードIDの重複 |
+| レコード間参照（references）の参照先が存在するか | check_record_references.sh | 参照切れ |
+| サブストーリー参加レコードのSS-IDが定義されているか | check_substories.sh | SS定義漏れ |
+| レコードの種別・役割・伏線IDの整合性 | check_record_fields.sh | フィールド値の不整合 |
+| レコードA〜Dの前提スキルが定義されているか | check_foreshadowing.sh | 発見チェーンの前提崩れ |
+| §7 未決定事項のステータスと文書内容の整合 | check_undecided_consistency.sh | ステータス管理の乖離 |
+| MVP/Extendedスコープタグの3方向整合 | check_scope_sync.sh | スコープ分類の矛盾 |
 
 ### 手動チェックが必要な項目
 
@@ -199,4 +204,5 @@
 | 2026-04-06 | セクション3.4参照にgame_design_spec.mdへの明示的リンクを追加 | — |
 | 2026-04-08 | game_design_spec.mdセクション4の番号整理に伴い、旧4.4〜4.6/4.7→4.4、旧4.7.1〜4.7.5→4.4.1〜4.4.5に参照を更新 | — |
 | 2026-04-08 | search_database_spec.md・records/の依存関係を追加（セクション1.5-1.6）。変更シナリオ2.8〜2.10（レコード・データモデル・サブストーリー）を追加。自動/手動チェック項目にレコード関連を追加 | — |
+| 2026-04-12 | §3 自動チェック対象テーブルを更新。新規スクリプト5本（check_anchor_references.sh / check_undecided_consistency.sh / check_record_fields.sh / check_scope_sync.sh / check_all.sh）を反映 | — |
 | 2026-04-11 | [game_evaluation_results_202604110741.md §8.3 課題3](evaluation/game_evaluation_results_202604110741.md) の改善提案（MVP/Extended 2段階実装）反映に伴い、§1.7「実装スコープ方針（MVP/Extended）からの依存」を追加（design_roadmap.md 実装スコープ方針 ↔ game_design_spec.md §3.5/§7 #33 の双方向依存）。§2.11「実装スコープ（MVP/Extended）を変更した場合」チェックリストを追加 | game_design_spec.md #33 |
