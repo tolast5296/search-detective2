@@ -1,9 +1,7 @@
 /// <reference types="vite/client" />
 
-import type { PreloadApi } from '../preload/api'
-
 declare global {
   interface Window {
-    api: PreloadApi
+    api: import('@common/ipc-types').PreloadAPI
   }
 }
