@@ -23,7 +23,7 @@ ui_spec.md はUI仕様の **ハブ文書** として、画面の全体俯瞰（�
 | [ui/design_system.md](ui/design_system.md) | 全画面共通 | UI全体方針・デザインシステム（デザイントークン・共通レイアウト骨格・共通コンポーネント・状態表現・インタラクション方針・アニメーション方針・テキスト表示ルール・J-PlatPat整合規則） | 3-2 | 記入済み |
 | [ui/search_screens.md](ui/search_screens.md) | SC-SEARCH-01〜06 | J-PlatPat風検索フォーム / 結果一覧 / レコード詳細（特許・商標・意匠）/ 検索履歴 | 3-3 | 記入済み |
 | [ui/novel_screens.md](ui/novel_screens.md) | SC-STORY-01, SC-STORY-02 | ノベルパート本体・選択肢オーバーレイ・テキスト送り・バックログ | 3-4 | スタブ |
-| [ui/phase_transitions.md](ui/phase_transitions.md) | 全画面横断（特に SC-STORY-03） | フェーズ1〜3C 各段階のUI差分・自律行動オーバーレイ演出 | 3-5 | スタブ |
+| [ui/phase_transitions.md](ui/phase_transitions.md) | 全画面横断（特に SC-STORY-03） | フェーズ1〜3C 各段階のUI差分・自律行動オーバーレイ演出 | 3-5 | 記入済み |
 | [ui/component_tree.md](ui/component_tree.md) | 全コンポーネント横断 | Reactコンポーネントツリー・props・状態の正本 | 3-6 | スタブ |
 | [ui/responsive_a11y.md](ui/responsive_a11y.md) | 全画面共通 | 解像度・キーボード・スクリーンリーダー・コントラスト等 | 3-7 | スタブ |
 | [ui/investigation_board.md](ui/investigation_board.md) | SC-REASON-01 | 調査ボード（事実カード・空間配置・接続線・フェーズ3A読み取り専用） | 3-8 | 記入済み |
