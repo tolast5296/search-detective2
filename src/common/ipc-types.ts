@@ -1,5 +1,7 @@
-/** IPC チャンネル名定数 */
-export const IpcChannels = {
+import type { BaseRecord } from './types/records'
+
+/** IPC チャンネル名定数（ipc_design.md §6.3） */
+export const IPC_CHANNELS = {
   // セーブ/ロード
   SAVE_WRITE: 'save:write',
   SAVE_READ: 'save:read',
@@ -15,7 +17,10 @@ export const IpcChannels = {
   EVENT_SAVE_LOADED: 'event:save-loaded',
 } as const
 
-/** IPC 応答の共通ラッパー型 */
+/** IPC チャンネル名の合成型（ipc_design.md §6.3） */
+export type IPCChannel = (typeof IPC_CHANNELS)[keyof typeof IPC_CHANNELS]
+
+/** IPC 応答の共通ラッパー型（ipc_design.md §5） */
 export type IPCResult<T> = { success: true; data: T } | { success: false; error: IPCError }
 
 export interface IPCError {
@@ -31,3 +36,100 @@ export type IPCErrorCode =
   | 'EPISODE_NOT_FOUND'
   | 'INVALID_REQUEST'
   | 'UNKNOWN'
+
+// ===== セーブ/ロード型（ipc_design.md §5） =====
+
+export interface SaveWriteRequest {
+  slotId: number
+  data: SaveData
+}
+
+export interface SaveReadRequest {
+  slotId: number
+}
+
+export interface SaveDeleteRequest {
+  slotId: number
+}
+
+export interface SaveData {
+  version: number
+  game: Record<string, unknown>
+  search: Record<string, unknown>
+  meta: SaveMeta
+}
+
+export interface SaveMeta {
+  episodeNumber: number
+  savedAt: string
+  playTime: number
+}
+
+/** セーブスロットメタデータ（save_load.md §2.2） */
+export interface SaveSlotMeta {
+  slotId: number
+  isEmpty: boolean
+  savedAt?: string
+  episode?: number
+  phase?: number
+  subPhase?: string | null
+  playTimeSeconds?: number
+  isEnding?: boolean
+}
+
+// ===== エピソード型（ipc_design.md §5） =====
+
+export interface EpisodeLoadRequest {
+  episodeNumber: number
+}
+
+export interface EpisodeData {
+  episodeNumber: number
+  title: string
+  records: BaseRecord[]
+  script: EpisodeScript
+  searchHints: SearchHint[]
+}
+
+/** ノベルパートのシーン（詳細は ui/novel_screens.md で定義、M2で実装） */
+export interface Scene {
+  id: string
+}
+
+export interface EpisodeScript {
+  scenes: Scene[]
+}
+
+export interface SearchHint {
+  triggerId: string
+  hintText: string
+  phase: number
+}
+
+export interface EpisodeProgressRequest {
+  episodeNumber: number
+  action: 'read' | 'write'
+  progress?: EpisodeProgress
+}
+
+export interface EpisodeProgress {
+  episodeNumber: number
+  phase: number
+  subPhase: string | null
+  completedAt?: string
+}
+
+// ===== Preload API（ipc_design.md §6） =====
+
+export interface PreloadAPI {
+  saveWrite(slotId: number, data: SaveData): Promise<IPCResult<void>>
+  saveRead(slotId: number): Promise<IPCResult<SaveData>>
+  saveList(): Promise<IPCResult<SaveSlotMeta[]>>
+  saveDelete(slotId: number): Promise<IPCResult<void>>
+  episodeLoad(episodeNumber: number): Promise<IPCResult<EpisodeData>>
+  episodeProgress(request: EpisodeProgressRequest): Promise<IPCResult<EpisodeProgress>>
+  getVersion(): Promise<IPCResult<string>>
+  quit(): void
+  onSaveLoaded(callback: (data: SaveData) => void): void
+  removeAllListeners(): void
+}

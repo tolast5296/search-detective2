@@ -1,1 +1,1 @@
-export { IpcChannels } from '@common/ipc-types'
+export { IPC_CHANNELS } from '@common/ipc-types'
