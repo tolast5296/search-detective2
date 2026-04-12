@@ -7,8 +7,8 @@
 
 ## 関連仕様
 
-- [game_design_spec.md セクション3.5.4](../game_design_spec.md#354-反論フェーズ--証拠突きつけrebuttal-phase) — 反論フェーズ設計（正本）
-- [game_design_spec.md セクション3.5.7](../game_design_spec.md#357-ヒント段階システムgraduated-hint-system) — ヒント段階システム
+- [game_design_spec.md セクション3.5.4](../game_design_spec.md#354-反論フェーズ--証拠突きつけ-mvp) — 反論フェーズ設計（正本）
+- [game_design_spec.md セクション3.5.7](../game_design_spec.md#357-ヒント段階システムgraduated-hint-system-mvp-相棒モード固定--extended-3モード選択) — ヒント段階システム
 - [design_system.md](design_system.md) — デザイントークン・共通コンポーネント
 - [design_system.md §1.1](design_system.md#11-カラートークン) — 事実カードの色分け
 - [design_system.md §6.4](design_system.md#64-調査ボード仮説パネルの演出) — アニメーション仕様
@@ -193,7 +193,7 @@ stateDiagram-v2
 | トレイ容量 | 1 枚 | 最大 4 枚 |
 | 操作 | 1 枚ドロップ → 「突きつけ」 | 複数枚を順次ドロップ → 「突きつけ」で一括提示 |
 | 判定 | 単一証拠で正誤判定 | 証拠セット全体で正誤判定（組み合わせが重要） |
-| 導入 | MVPスコープ | MVPスコープ（[game_design_spec.md §3.5.4](../game_design_spec.md#354-反論フェーズ--証拠突きつけrebuttal-phase) `[MVP]` に含む） |
+| 導入 | MVPスコープ | MVPスコープ（[game_design_spec.md §3.5.4](../game_design_spec.md#354-反論フェーズ--証拠突きつけ-mvp) `[MVP]` に含む） |
 
 ### 2.5 「提示」ボタン（ドラッグ代替）
 
@@ -238,7 +238,7 @@ stateDiagram-v2
 
 ### 3.3 協働構造の演出
 
-[game_design_spec.md §3.5.4](../game_design_spec.md#354-反論フェーズ--証拠突きつけrebuttal-phase)「プレイヤーが突破口を開く → パテ太郎が論理を展開する → おっふ演出」の UI 表現。
+[game_design_spec.md §3.5.4](../game_design_spec.md#354-反論フェーズ--証拠突きつけ-mvp)「プレイヤーが突破口を開く → パテ太郎が論理を展開する → おっふ演出」の UI 表現。
 
 | フェーズ | 主体 | 画面表現 |
 |---------|------|---------|
@@ -263,7 +263,7 @@ stateDiagram-v2
 
 ### 4.1 誤答判定フロー
 
-ゲームオーバーはない（[game_design_spec.md §3.5.4](../game_design_spec.md#354-反論フェーズ--証拠突きつけrebuttal-phase)）。誤答回数を内部カウントし、段階的にヒントを強化する。
+ゲームオーバーはない（[game_design_spec.md §3.5.4](../game_design_spec.md#354-反論フェーズ--証拠突きつけ-mvp)）。誤答回数を内部カウントし、段階的にヒントを強化する。
 
 | 誤答回数 | フィードバック | 視覚演出 |
 |---------|-------------|---------|
@@ -297,7 +297,7 @@ stateDiagram-v2
 
 ### 5.1 モード別挙動差（反論フェーズ内）
 
-[game_design_spec.md §3.5.7](../game_design_spec.md#357-ヒント段階システムgraduated-hint-system) で定義された3モードの、反論フェーズ内での具体的挙動差。
+[game_design_spec.md §3.5.7](../game_design_spec.md#357-ヒント段階システムgraduated-hint-system-mvp-相棒モード固定--extended-3モード選択) で定義された3モードの、反論フェーズ内での具体的挙動差。
 
 | 挙動 | 自力捜査 | 相棒（MVP固定） | 指導 |
 |------|---------|---------------|------|

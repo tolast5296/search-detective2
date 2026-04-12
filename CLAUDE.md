@@ -69,6 +69,11 @@ scripts/
 ├── check_record_ids.sh          — レコード管理ID一意性・形式・マスタ整合チェック
 ├── check_record_references.sh   — レコード間参照の存在確認
 ├── check_substories.sh          — サブストーリー参加レコードのSS-ID整合チェック
+├── check_anchor_references.sh   — GFMアンカー参照の有効性チェック
+├── check_undecided_consistency.sh — 未決定事項ステータス整合チェック
+├── check_record_fields.sh       — レコードフィールド形式チェック
+├── check_scope_sync.sh          — MVP/Extendedスコープ同期チェック
+├── check_all.sh                 — 全チェック一括実行（--quick / --verbose）
 ├── get_episode_context.sh       — エピソード関連情報の一括抽出
 ├── get_change_checklist.sh      — 変更シナリオ別チェックリスト抽出
 ├── get_undecided_status.sh      — 未決定事項ステータス抽出
@@ -87,6 +92,7 @@ scripts/
 
 ### ロードマップ進捗
 - セッション開始時に `bash scripts/get_roadmap_progress.sh` を実行し、次の作業を特定すること
+- セッション開始時に `bash scripts/check_all.sh --quick` を実行し、設計書の整合性を確認すること
 - 設計書の進捗管理は `docs/design_roadmap.md` の進捗トラッカーで行う
 - マイルストーン達成時はチェックボックスを更新してコミットすること
 - 完了済みPhaseの成果物を修正する場合は `bash scripts/get_roadmap_progress.sh --rework <Phase番号>` で影響範囲を確認し、影響を受けるマイルストーンをuncheckedに戻すこと

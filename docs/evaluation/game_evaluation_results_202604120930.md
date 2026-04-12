@@ -9,7 +9,7 @@
 - **機械的検証**:
   - [x] check_foreshadowing.sh — 49/49 PASS
   - [x] check_cross_references.sh — 1121/1123 PASS（注意2件: 技術文書の文脈不一致、エラーなし）
-  - [x] check_glossary_compliance.sh — 39/103 PASS（64件: コード内技術識別子のPhase表記、散文の表記揺れではない）
+  - [x] check_glossary_compliance.sh — 39/103 PASS（64件: コード内技術識別子のフェーズ表記、散文の表記揺れではない）
 
 > **注記**: 本書は作品全体のゲームデザイン評価である。話単位の物語評価は [evaluation_results_202604071300.md](evaluation_results_202604071300.md) を参照。
 

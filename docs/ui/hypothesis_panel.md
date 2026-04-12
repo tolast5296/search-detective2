@@ -7,7 +7,7 @@
 
 ## 関連仕様
 
-- [game_design_spec.md セクション3.5.2](../game_design_spec.md#352-仮説カード--消去法パネルhypothesis-elimination-panel) — 消去法パネル設計（正本）
+- [game_design_spec.md セクション3.5.2](../game_design_spec.md#352-仮説カード--消去法パネルhypothesis-elimination-panel-mvp) — 消去法パネル設計（正本）
 - [design_system.md](design_system.md) — デザイントークン・共通コンポーネント
 - [design_system.md §3.4](design_system.md#34-カード) — HypothesisCard 基本仕様
 - [design_system.md §6.4](design_system.md#64-調査ボード仮説パネルの演出) — アニメーション仕様
@@ -162,7 +162,7 @@
 
 ### 3.3 誤ペアリング時の挙動
 
-ペナルティなし（[game_design_spec.md §3.5.2](../game_design_spec.md#352-仮説カード--消去法パネルhypothesis-elimination-panel)）。
+ペナルティなし（[game_design_spec.md §3.5.2](../game_design_spec.md#352-仮説カード--消去法パネルhypothesis-elimination-panel-mvp)）。
 
 | 要素 | 仕様 |
 |------|------|
@@ -229,7 +229,7 @@
 
 ### 5.1 残存仮説の拡大演出
 
-[game_design_spec.md §3.5.2](../game_design_spec.md#352-仮説カード--消去法パネルhypothesis-elimination-panel)「消去が進むと残存仮説カードが拡大→緊張感」の実装。
+[game_design_spec.md §3.5.2](../game_design_spec.md#352-仮説カード--消去法パネルhypothesis-elimination-panel-mvp)「消去が進むと残存仮説カードが拡大→緊張感」の実装。
 
 | 残存カード数 | カードスケール | カード幅（実効） | 備考 |
 |------------|-------------|---------------|------|
@@ -271,11 +271,11 @@
 
 ### 6.1 自動消去モード
 
-[phase_transitions.md §4](phase_transitions.md#4-フェーズ3a自律行動--sc-story-03) のフェーズ3A仕様と連動。パテ太郎の自律行動として仮説カードが自動で消去されていく（[game_design_spec.md §3.5.2](../game_design_spec.md#352-仮説カード--消去法パネルhypothesis-elimination-panel)「カードが自動で消去されていく→パテ太郎の自律行動の体験」）。
+[phase_transitions.md §4](phase_transitions.md#4-フェーズ3a自律行動--sc-story-03) のフェーズ3A仕様と連動。パテ太郎の自律行動として仮説カードが自動で消去されていく（[game_design_spec.md §3.5.2](../game_design_spec.md#352-仮説カード--消去法パネルhypothesis-elimination-panel-mvp)「カードが自動で消去されていく→パテ太郎の自律行動の体験」）。
 
 | 要素 | 仕様 |
 |------|------|
-| トリガー | フェーズ3A移行（[phase_transitions.md §4.1](phase_transitions.md#41-フェーズ25→3a-遷移演出)） |
+| トリガー | フェーズ3A移行（[phase_transitions.md §4.1](phase_transitions.md#41-フェーズ253a-遷移演出)） |
 | 操作 | プレイヤー操作は `disabled`。画面クリック/Enter/Space でステップ進行のみ |
 | 消去間隔 | `--duration-slow`（400ms）間隔で連続再生（[design_system.md §6.4](design_system.md#64-調査ボード仮説パネルの演出)） |
 | 消去アニメーション | §3.2 と同一（赤× → スライド）。自動で発火される |

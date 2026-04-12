@@ -12,7 +12,7 @@
 - [game_design_spec.md セクション3.5.3](../game_design_spec.md#353-照合ビュー--対比テーブルcross-reference-view-mvp-テキスト対比--extended-ビジュアルタイムライン対比) — 照合ビュー（照合結果カード供給元）
 - [game_design_spec.md セクション3.5.4](../game_design_spec.md#354-反論フェーズ--証拠突きつけ-mvp) — 反論フェーズ（証拠提示先）
 - [ui/design_system.md](design_system.md) — デザイントークン・共通コンポーネント・アニメーション・解像度対応
-- [ui/design_system.md §1.1 事実カードの色分け](design_system.md#事実カードの色分けgame_design_specmd-351) — 7色分類の CSS 変数定義
+- [ui/design_system.md §1.1 事実カードの色分け](design_system.md#事実カードの色分けgamedesignspecmd-351) — 7色分類の CSS 変数定義
 - [ui/design_system.md §2.2 画面占有比率（検索パート）](design_system.md#22-画面占有比率検索パート) — 右30〜40%常設の根拠
 - [ui/design_system.md §6.4 調査ボード・仮説パネルの演出](design_system.md#64-調査ボード仮説パネルの演出) — アニメーション仕様
 - [ui/search_screens.md §4.0.4 ピン留めボタン](search_screens.md#404-ピン留めボタンの仕様) — ピン留め操作の送信元定義
@@ -142,7 +142,7 @@
 
 ### 2.2 7色分類の視覚仕様
 
-[design_system.md §1.1 事実カードの色分け](design_system.md#事実カードの色分けgame_design_specmd-351) の CSS 変数を使用する。
+[design_system.md §1.1 事実カードの色分け](design_system.md#事実カードの色分けgamedesignspecmd-351) の CSS 変数を使用する。
 
 | 色分類 | CSS変数 | 色帯・ラベル色 | カテゴリラベルテキスト | 対象フィールド例 |
 |--------|---------|-------------|-------------------|-------------|

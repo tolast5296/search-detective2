@@ -61,10 +61,10 @@ ui_spec.md はUI仕様の **ハブ文書** として、画面の全体俯瞰（�
 | 画面ID | 画面名 | 概要 | 主な利用フェーズ | 関連コンポーネント（暫定） | 根拠 |
 |--------|--------|------|------------------|----------------------------|------|
 | SC-META-01 | タイトル画面 | ゲーム起動直後のトップ。「はじめから / つづきから / 事件簿 / 設定 / 終了」メニュー | メニュー | `TitleScreen` | 標準構成 |
-| SC-META-02 | 設定画面 | 音量・テキスト速度・ヒントモード・フォント・言語等 | メニュー/全フェーズ | `SettingsPanel`, `HintModeSelector` | [セクション3.5.7](game_design_spec.md#357-ヒント段階システムgraduated-hint-system) |
+| SC-META-02 | 設定画面 | 音量・テキスト速度・ヒントモード・フォント・言語等 | メニュー/全フェーズ | `SettingsPanel`, `HintModeSelector` | [セクション3.5.7](game_design_spec.md#357-ヒント段階システムgraduated-hint-system-mvp-相棒モード固定--extended-3モード選択) |
 | SC-META-03 | エピソード選択画面 | 解放済みエピソードのリストと進捗表示、事件簿への導線 | メニュー | `EpisodeSelect` | [セクション4.4](game_design_spec.md#44-エピソード構成案) |
 | SC-META-04 | セーブ/ロード画面 | セーブスロット一覧、メタデータ（話数・フェーズ・日時） | メニュー/全フェーズ | `SaveLoadScreen`, `SaveSlotCard` | CLAUDE.md「ゲーム状態管理」 |
-| SC-META-05 | 事件簿 | 発見済みサブストーリー（SS-01〜04）・暗の誘導（D-01〜05）のタイムライン表示、未発見は「???」 | メニュー | `CaseArchive` | [セクション3.5.6](game_design_spec.md#356-自由捜査--サブストーリー発見free-investigation) |
+| SC-META-05 | 事件簿 | 発見済みサブストーリー（SS-01〜04）・暗の誘導（D-01〜05）のタイムライン表示、未発見は「???」 | メニュー | `CaseArchive` | [セクション3.5.6](game_design_spec.md#356-自由捜査--サブストーリー発見free-investigation-extended) |
 | SC-STORY-01 | ノベルパート画面 | 依頼人との会話・キャラ立ち絵・テキスト送り・バックログ・スキップ | フェーズ1, 2, 3B, 3C | `NovelView`, `DialogueBox`, `CharacterPortrait`, `Backlog` | episodes/episode1-5.md |
 | SC-STORY-02 | 選択肢オーバーレイ | ノベル内の分岐選択肢UI（通常の選択肢・フェーズ2.5 の着替え選択） | 分岐時 / フェーズ2.5 | `ChoiceOverlay` | [セクション3.3](game_design_spec.md#33-ゲームフロー3フェーズ構成) フェーズ2.5 |
 | SC-STORY-03 | フェーズ3A 自律行動オーバーレイ | 依頼テキスト・ナビゲーション消去、検索画面のみ、パテ太郎の自律クリック演出（3ステップ）| フェーズ3A | `AutopilotOverlay`, `AutoClickIndicator` | [セクション3.3](game_design_spec.md#33-ゲームフロー3フェーズ構成) フェーズ3A, [セクション6.2](game_design_spec.md#62-フェーズ3のui演出) |
@@ -75,13 +75,13 @@ ui_spec.md はUI仕様の **ハブ文書** として、画面の全体俯瞰（�
 | SC-SEARCH-04 | レコード詳細（商標） | 書誌事項 / 指定商品・区分（ニース分類）/ 経過情報 のタブ構成 | 第1話中心、全話 | `RecordDetail`, `TrademarkTabs` | records/ep1_records.md |
 | SC-SEARCH-05 | レコード詳細（意匠） | 書誌事項 / 意匠画像 / 意匠分類 / 経過情報 のタブ構成 | 第4話中心、全話 | `RecordDetail`, `DesignTabs`, `DesignImageViewer` | records/ep4_records.md |
 | SC-SEARCH-06 | 検索履歴パネル | 過去の検索式をリスト表示し、再実行・編集可能 | フェーズ1, 2, 3B | `SearchHistory` | [ui-jpplatpat.md](../.claude/skills/ui-jpplatpat.md) |
-| SC-REASON-01 | 調査ボード | 画面右30〜40%の常設ワークスペース。事実カードの空間配置と接続線で推理マップを構築 | 全フェーズ常設（3Aで読み取り専用） | `InvestigationBoard`, `FactCard`, `ConnectionLine` | [セクション3.5.1](game_design_spec.md#351-調査ボードinvestigation-board) |
-| SC-REASON-02 | 仮説パネル | 画面下部に水平表示される仮説カード群と消去法UI | クライマックス前後 | `HypothesisPanel`, `HypothesisCard`, `EliminationStack` | [セクション3.5.2](game_design_spec.md#352-仮説カード--消去法パネルhypothesis-elimination-panel) |
-| SC-REASON-03 | 照合ビュー（テキスト対比） | 左右分割でクレーム要件・指定商品・名義等をフィールド対比、○/×/△判定 | 第1〜3話、第5話の該当場面 | `CrossReferenceView`, `TextCompareTable` | [セクション3.5.3](game_design_spec.md#353-照合ビュー--対比テーブルcross-reference-view) |
-| SC-REASON-04 | 照合ビュー（ビジュアル対比） | 画像を左右に並べ、透過スライダー・丸囲みツールで類似点指摘 | 第4話 | `CrossReferenceView`, `ImageCompare`, `AnnotationTool` | [セクション3.5.3](game_design_spec.md#353-照合ビュー--対比テーブルcross-reference-view) |
-| SC-REASON-05 | 照合ビュー（タイムライン対比） | 日付を時系列に並べ、矢印で因果関係を描画 | 第1話、第3話 | `CrossReferenceView`, `TimelineCompare` | [セクション3.5.3](game_design_spec.md#353-照合ビュー--対比テーブルcross-reference-view) |
-| SC-REASON-06 | 反論フェーズ | NPC の主張表示、矛盾箇所のハイライト選択、調査ボードから証拠を提示（証拠セットトレイ対応） | 各話クライマックス | `RebuttalView`, `EvidenceSetTray`, `ClaimHighlight` | [セクション3.5.4](game_design_spec.md#354-反論フェーズ--証拠突きつけrebuttal-phase) |
-| SC-RESULT-01 | 調査レポート | 4軸評価（徹底度・推理力・効率性・好奇心）、総合ランク、見逃した手がかりリスト | エピソード終了時 | `InvestigationReport`, `RankBadge`, `MissedCluesList` | [セクション3.5.5](game_design_spec.md#355-探偵評価--調査レポートinvestigation-report) |
+| SC-REASON-01 | 調査ボード | 画面右30〜40%の常設ワークスペース。事実カードの空間配置と接続線で推理マップを構築 | 全フェーズ常設（3Aで読み取り専用） | `InvestigationBoard`, `FactCard`, `ConnectionLine` | [セクション3.5.1](game_design_spec.md#351-調査ボードinvestigation-board-mvp) |
+| SC-REASON-02 | 仮説パネル | 画面下部に水平表示される仮説カード群と消去法UI | クライマックス前後 | `HypothesisPanel`, `HypothesisCard`, `EliminationStack` | [セクション3.5.2](game_design_spec.md#352-仮説カード--消去法パネルhypothesis-elimination-panel-mvp) |
+| SC-REASON-03 | 照合ビュー（テキスト対比） | 左右分割でクレーム要件・指定商品・名義等をフィールド対比、○/×/△判定 | 第1〜3話、第5話の該当場面 | `CrossReferenceView`, `TextCompareTable` | [セクション3.5.3](game_design_spec.md#353-照合ビュー--対比テーブルcross-reference-view-mvp-テキスト対比--extended-ビジュアルタイムライン対比) |
+| SC-REASON-04 | 照合ビュー（ビジュアル対比） | 画像を左右に並べ、透過スライダー・丸囲みツールで類似点指摘 | 第4話 | `CrossReferenceView`, `ImageCompare`, `AnnotationTool` | [セクション3.5.3](game_design_spec.md#353-照合ビュー--対比テーブルcross-reference-view-mvp-テキスト対比--extended-ビジュアルタイムライン対比) |
+| SC-REASON-05 | 照合ビュー（タイムライン対比） | 日付を時系列に並べ、矢印で因果関係を描画 | 第1話、第3話 | `CrossReferenceView`, `TimelineCompare` | [セクション3.5.3](game_design_spec.md#353-照合ビュー--対比テーブルcross-reference-view-mvp-テキスト対比--extended-ビジュアルタイムライン対比) |
+| SC-REASON-06 | 反論フェーズ | NPC の主張表示、矛盾箇所のハイライト選択、調査ボードから証拠を提示（証拠セットトレイ対応） | 各話クライマックス | `RebuttalView`, `EvidenceSetTray`, `ClaimHighlight` | [セクション3.5.4](game_design_spec.md#354-反論フェーズ--証拠突きつけ-mvp) |
+| SC-RESULT-01 | 調査レポート | 4軸評価（徹底度・推理力・効率性・好奇心）、総合ランク、見逃した手がかりリスト | エピソード終了時 | `InvestigationReport`, `RankBadge`, `MissedCluesList` | [セクション3.5.5](game_design_spec.md#355-探偵評価--調査レポートinvestigation-report-extended) |
 
 > **注:** 「関連コンポーネント」列は命名の暫定案であり、[ui/component_tree.md](ui/component_tree.md) で正式に確定する。
 
@@ -185,7 +185,7 @@ flowchart LR
 
 | 日付 | 変更内容 |
 |------|---------|
-| 2026-04-11 | §1 画面一覧を記入（画面ID命名規則・全画面リスト・全体画面遷移図・エピソード内画面遷移図・§2以降との対応）。Task 3-1（[design_roadmap.md](design_roadmap.md#phase-3-ui仕様書)）の成果物。 |
+| 2026-04-11 | §1 画面一覧を記入（画面ID命名規則・全画面リスト・全体画面遷移図・エピソード内画面遷移図・§2以降との対応）。Task 3-1（[design_roadmap.md](design_roadmap.md#フェーズ-3-ui仕様書)）の成果物。 |
 | 2026-04-11 | ハブ文書化リファクタ。§2〜§6 旧テンプレートを削除し、`docs/ui/` 配下に10サブ文書スタブ（search_screens / novel_screens / phase_transitions / component_tree / responsive_a11y / investigation_board / hypothesis_panel / cross_reference_view / rebuttal_phase / investigation_report）を新設。「文書構造」セクションを追加し、500行ルール・サブ文書一覧・未割当画面の注記を明文化。§1.5 を「サブ文書への索引」に改題。免責表示を §2 に繰り上げ。 |
 | 2026-04-11 | Task 3-3 成果物として [ui/search_screens.md](ui/search_screens.md) が初版記入完了したことに伴い、サブ文書一覧のステータスを「スタブ」→「記入中」に更新 |
 | 2026-04-11 | フェーズ 3 ロードマップ改定に伴い、サブ文書一覧表の先頭に `ui/design_system.md`（Task 3-2 UI全体方針・デザインシステム）行を追加し、既存10サブ文書の対応タスク番号を 3-2〜3-11 → 3-3〜3-12 に繰り下げ。§1.5 サブ文書索引にも `design_system.md` を追記。未割当画面の注記内のタスク範囲表記も更新。 |

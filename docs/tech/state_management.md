@@ -111,7 +111,7 @@ main                          preload (IPC)              renderer
 ```
 
 - **uiStore はセーブ対象外**: ローディング状態・アイドルタイマー等の transient な状態はセーブに含めない。ロード時はデフォルト値で初期化される
-- **バージョニング**: セーブデータに `version` フィールドを含め、スキーマ変更時のマイグレーションに対応する（セーブスキーマ詳細は [§6 セーブ/ロード設計](#6-セーブロード設計) Task 4-5 で定義）
+- **バージョニング**: セーブデータに `version` フィールドを含め、スキーマ変更時のマイグレーションに対応する（セーブスキーマ詳細は [save_load.md](save_load.md) Task 4-5 で定義）
 
 **コード概要:**
 
@@ -124,7 +124,7 @@ Zustand の `getState()` / `setState()` はコンポーネント外から呼び�
 
 **パターン例:** IPC コールバック内から `useGameStore.setState(saveData.game)` で直接復元。コンポーネント内では `useGameStore((s) => s.investigationBoard.factCards)` のようにセレクタで必要な値のみ購読し、再レンダリングを最適化する。
 
-- IPC チャンネル名の具体的定義は [§3 IPC設計](#3-ipc設計) Task 4-2 で定義する
+- IPC チャンネル名の具体的定義は [ipc_design.md](ipc_design.md) Task 4-2 で定義する
 - preload の `window.api` インターフェースも Task 4-2 で定義する
 
 
@@ -405,7 +405,7 @@ interface SearchState {
 
 ### 4.3 UI状態
 
-> 参照: [design_system.md §4](../ui/design_system.md)（状態表現ルール）、[phase_transitions.md §0](../ui/phase_transitions.md#0-コンポーネント状態マトリクス)（コンポーネント状態マトリクス）
+> 参照: [design_system.md §4](../ui/design_system.md)（状態表現ルール）、[phase_transitions.md §0.1](../ui/phase_transitions.md#01-コンポーネント状態マトリクス)（コンポーネント状態マトリクス）
 
 uiStore はローディング・エラー・覗き込み演出等の一時的な表示制御を管理する。**セーブ対象外**（transient state）。ロード時はデフォルト値で初期化され、gameStore の phase 変更に連動して自動更新される。
 

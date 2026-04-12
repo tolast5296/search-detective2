@@ -3,7 +3,7 @@
 > 対応エピソード: [episodes/episode5.md](../episodes/episode5.md)
 > データモデル: [search_database_spec.md セクション1](../search_database_spec.md#1-データモデル)
 > サブストーリー定義: [search_database_spec.md セクション4](../search_database_spec.md#4-サブストーリー管理)
-> 発見チェーン: [foreshadowing_management.md セクション4](../foreshadowing_management.md#4-第5話の発見チェーンレコードadと前話伏線の対応)
+> 発見チェーン: [foreshadowing_management.md セクション4](../foreshadowing_management.md#4-第5話内部の伏線チェーンレコードad)
 
 ## 1. レコード一覧（全レコードマスタ）
 
@@ -321,8 +321,8 @@
 ## 3. 照合ビュー対比行定義
 
 > 第5話の照合ビューは**テキスト対比（クレーム構成要件対比）**を主軸とし、フェーズ3A（クレーム分解・本質特定）とフェーズ3B（先行技術による進歩性否定）で異なる対比を使用する。第2話〜第4話で習得した全スキルの統合演習となる。
-> 参照: [game_design_spec.md セクション3.5.3](../game_design_spec.md#353-照合ビュー--対比テーブルcross-reference-view)
-> 発見チェーン: [foreshadowing_management.md セクション4](../foreshadowing_management.md#4-第5話の発見チェーンレコードadと前話伏線の対応)
+> 参照: [game_design_spec.md セクション3.5.3](../game_design_spec.md#353-照合ビュー--対比テーブルcross-reference-view-mvp-テキスト対比--extended-ビジュアルタイムライン対比)
+> 発見チェーン: [foreshadowing_management.md セクション4](../foreshadowing_management.md#4-第5話内部の伏線チェーンレコードad)
 
 ### 3.1 テキスト対比①（フェーズ3A）: TSUKUMO特許のクレーム分解と本質部分特定
 
@@ -383,7 +383,7 @@
 
 ### 3.5 ピン留め対象フィールド（事実カード抽出源）
 
-> レコード詳細の各フィールドに📌ボタンを配置し、プレイヤーが事実カードとして調査ボードに抽出できる。色分類は [game_design_spec.md セクション3.5.1](../game_design_spec.md#351-調査ボードinvestigation-board) 参照。第5話では過去話の全レコードもピン留め可能であり、前話のピン設計が引き継がれる。
+> レコード詳細の各フィールドに📌ボタンを配置し、プレイヤーが事実カードとして調査ボードに抽出できる。色分類は [game_design_spec.md セクション3.5.1](../game_design_spec.md#351-調査ボードinvestigation-board-mvp) 参照。第5話では過去話の全レコードもピン留め可能であり、前話のピン設計が引き継がれる。
 
 | レコード | ピン留め対象フィールド | 色分類 | 主な用途 |
 |---------|------------------|-------|---------|

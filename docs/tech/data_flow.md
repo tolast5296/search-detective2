@@ -18,9 +18,9 @@
 |------|-------|------|
 | Player | プレイヤー | ユーザー操作 |
 | UI | React コンポーネント | 画面表示・イベント発火 |
-| gStore | gameStore | ゲーム進行状態（[state_management.md §4.1](state_management.md#41-gamestoreゲーム進行状態)） |
-| sStore | searchStore | 検索状態（[state_management.md §4.2](state_management.md#42-searchstore検索状態)） |
-| uStore | uiStore | UI 状態（[state_management.md §4.3](state_management.md#43-uistoreui状態)） |
+| gStore | gameStore | ゲーム進行状態（[state_management.md §4.1](state_management.md#41-ゲーム進行状態)） |
+| sStore | searchStore | 検索状態（[state_management.md §4.2](state_management.md#42-検索状態)） |
+| uStore | uiStore | UI 状態（[state_management.md §4.3](state_management.md#43-ui状態)） |
 | Logic | ゲームロジック | pure function（`src/renderer/logic/`） |
 | Pre | preload | IPC 橋渡し（`window.api`） |
 | Main | メインプロセス | ファイル I/O・IPC ハンドラー |
@@ -290,7 +290,7 @@ sequenceDiagram
     Note right of uStore: isPlayerControlActive: true<br/>boardMode: 'editable'<br/>新たな謎の提示
 ```
 
-フェーズ列挙型とUI状態の派生ロジックの詳細は [state_management.md §4.1.1](state_management.md#411-フェーズ管理) を参照。
+フェーズ列挙型とUI状態の派生ロジックの詳細は [state_management.md §4.1.1](state_management.md#411-フェーズ遷移の状態遷移表) を参照。
 
 ---
 
