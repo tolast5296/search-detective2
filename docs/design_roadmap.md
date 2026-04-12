@@ -40,10 +40,10 @@
 - [ ] フェーズ 3 完了時点で [game_evaluation_guide.md](evaluation/game_evaluation_guide.md) による中間再評価を実施し、PLAY-Usability (US-1〜4) スコアの伸びを確認
 
 ### フェーズ 4: 技術設計書
-- [x] React 状態管理方式が決定（4-min-early、フェーズ 3-2 完了後に並行着手可）
-- [x] 全IPCチャンネルが定義され、preload APIのインターフェースが明確（4-min-core）
-- [ ] 状態管理スキーマが決定し、状態遷移図が完成（4-min-core）
-- [ ] セーブデータのスキーマが定義されている（4-min-core）
+- [x] React 状態管理方式が決定（4-min-early、フェーズ 3-2 完了後に並行着手可）✓ 完了
+- [x] 全IPCチャンネルが定義され、preload APIのインターフェースが明確（4-min-core）✓ 完了
+- [x] 状態管理スキーマが決定し、状態遷移図が完成（4-min-core）✓ 完了
+- [x] セーブデータのスキーマが定義されている（4-min-core）✓ 完了
 - [ ] データフローのシーケンス図が全主要操作について記載されている（4-full）
 - [ ] フェーズ 4-min-core 完了時点で [game_evaluation_guide.md](evaluation/game_evaluation_guide.md) による再評価を実施し、M-5 状態管理スコアの回復を確認。総合 S判定（162点以上）到達を目標
 
