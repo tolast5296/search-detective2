@@ -1,0 +1,44 @@
+name: バグ報告
+description: バグの修正タスク
+labels: ['type:bug']
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: バグの説明
+      description: 何が問題か、期待動作と実際の動作
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 再現手順
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待される動作
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: 受け入れ条件
+      description: テスト可能な修正完了条件
+      placeholder: |
+        - [ ] 再現テストが先に書かれている
+        - [ ] バグが修正されている
+        - [ ] `pnpm lint` がエラー0で通過する
+        - [ ] `pnpm test` が全件パスする
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: 依存関係
+      description: このIssueの前提となるIssue、またはこのIssueに依存するIssue
