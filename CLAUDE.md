@@ -30,7 +30,10 @@ docs/
 │   ├── game_evaluation_results_202604110741.md — 【作品全体】ゲーム評価結果（2026-04-11実施、158/180点・判定A）
 │   ├── game_evaluation_results_202604120930.md — 【作品全体】ゲーム評価結果（2026-04-12実施、172/180点・判定S）
 │   ├── document_management_evaluation.md — 文書管理方法の評価レポート（第1回、2026-04-04/05実施）
-│   └── document_management_evaluation_v2.md — 文書管理方法の評価レポート（第2回、2026-04-12実施、4.5/5.0）
+│   ├── document_management_evaluation_v2.md — 文書管理方法の評価レポート（第2回、2026-04-12実施、4.5/5.0）
+│   ├── evaluation_results_202604091155.md   — 全エピソード評価結果（2026-04-09実施）
+│   ├── implementation_readiness_evaluation.md — 実装フェーズ移行準備評価（第1回、判定B）
+│   └── implementation_readiness_evaluation_v2.md — 実装フェーズ移行準備評価（第2回、判定A）
 ├── technical_design.md          — 技術設計書（ハブ文書、全セクション記入済み）
 ├── tech/
 │   ├── architecture.md          — アーキテクチャ概要（3層構成・ディレクトリ構造・IPC境界図）
@@ -101,6 +104,15 @@ scripts/
 
 ## 言語
 - ドキュメント、コミットメッセージ、PR、レビューコメントはすべて日本語で記述すること
+
+## コミットメッセージ
+- 日本語で記述すること（上記「言語」ルールに準拠）
+- 1行目は変更内容の要約（50文字以内目安）
+- 必要に応じて空行を挟んで補足説明を記載
+- Issue対応の場合は `refs #番号` または `closes #番号` を含めること
+- 例:
+  - `Zustandストア基盤を実装`
+  - `検索フィルタリングのバグを修正（refs #12）`
 
 ## ドキュメント編集ルール
 - エピソードファイル（episodes/*.md）は各ファイル独立の番号体系（## 1〜## 9 + 変更履歴）を使用すること。game_design_spec.md との対応はファイル冒頭の参照リンクで示す
