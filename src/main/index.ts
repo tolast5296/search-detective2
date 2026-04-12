@@ -1,6 +1,6 @@
-import { app, BrowserWindow, ipcMain } from 'electron'
+import { app, BrowserWindow } from 'electron'
 import { join } from 'path'
-import { IPC_CHANNELS } from '@common/ipc-types'
+import { registerIPCHandlers } from './ipc/handlers'
 
 function createWindow(): void {
   const mainWindow = new BrowserWindow({
@@ -25,7 +25,7 @@ function createWindow(): void {
   }
 }
 
-ipcMain.handle(IPC_CHANNELS.APP_GET_VERSION, () => app.getVersion())
+registerIPCHandlers()
 
 app.whenReady().then(createWindow)
 
