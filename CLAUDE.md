@@ -26,6 +26,7 @@ docs/
 │   ├── game_evaluation_guide.md         — 【作品全体】ゲーム評価手順書（MDA+PLAY+ミステリー固有軸、180点）
 │   ├── game_evaluation_template.md      — 【作品全体】ゲーム評価報告書テンプレート
 │   ├── game_evaluation_results_202604110741.md — 【作品全体】ゲーム評価結果（2026-04-11実施、158/180点・判定A）
+│   ├── game_evaluation_results_202604120930.md — 【作品全体】ゲーム評価結果（2026-04-12実施、172/180点・判定S）
 │   └── document_management_evaluation.md — 文書管理方法の評価レポート
 ├── technical_design.md          — 技術設計書（ハブ文書、全セクション記入済み）
 ├── tech/
