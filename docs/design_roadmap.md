@@ -37,7 +37,7 @@
 - [x] フェーズ遷移に伴うUI変化が全パターン定義されている
 - [x] コンポーネントツリーが定義され、各コンポーネントのpropsが明確
 - [x] 推理メカニクスの全UIコンポーネントが定義されている
-- [ ] フェーズ 3 完了時点で [game_evaluation_guide.md](evaluation/game_evaluation_guide.md) による中間再評価を実施し、PLAY-Usability (US-1〜4) スコアの伸びを確認
+- [x] フェーズ 3 完了時点で [game_evaluation_guide.md](evaluation/game_evaluation_guide.md) による中間再評価を実施し、PLAY-Usability (US-1〜4) スコアの伸びを確認 ✓ 完了（US: 12→18/20, [評価結果](evaluation/game_evaluation_results_202604120930.md)）
 
 ### フェーズ 4: 技術設計書
 - [x] React 状態管理方式が決定（4-min-early、フェーズ 3-2 完了後に並行着手可）✓ 完了
@@ -45,7 +45,7 @@
 - [x] 状態管理スキーマが決定し、状態遷移図が完成（4-min-core）✓ 完了
 - [x] セーブデータのスキーマが定義されている（4-min-core）✓ 完了
 - [x] データフローのシーケンス図が全主要操作について記載されている（4-full）✓ 完了
-- [ ] フェーズ 4-min-core 完了時点で [game_evaluation_guide.md](evaluation/game_evaluation_guide.md) による再評価を実施し、M-5 状態管理スコアの回復を確認。総合 S判定（162点以上）到達を目標
+- [x] フェーズ 4-min-core 完了時点で [game_evaluation_guide.md](evaluation/game_evaluation_guide.md) による再評価を実施し、M-5 状態管理スコアの回復を確認。総合 S判定（162点以上）到達を目標 ✓ 完了（M-5: 2→5/5, 総合172/180 S判定達成, [評価結果](evaluation/game_evaluation_results_202604120930.md)）
 
 ### フェーズ 5: アセット管理表
 - [x] 全アセットにID・ファイル名規約・仕様（サイズ/形式/用途）が定義されている
@@ -60,8 +60,8 @@
 | 物語・ゲーム設計（game_design_spec / episodes） | 100% | **フェーズ 1完了**。全話確定、Ep5フェーズ3A演出・先行技術・パテントトロール名すべて設計済み |
 | 伏線・用語・依存関係 | 100% | foreshadowing_management / glossary / dependency_map 全て確定 |
 | レコードデータ（records/） | 5% | 管理体系のみ確定。実レコードデータなし |
-| UI仕様（ui_spec） | 95% | 全画面ワイヤーフレーム・フェーズ遷移・推理メカニクスUI・コンポーネント設計・レスポンシブa11y完了。中間再評価（最終マイルストーン）のみ残 |
-| 技術設計（technical_design） | 65% | 4-min-core完了（状態管理Zustand採用・スキーマ詳細・IPC設計・セーブ/ロード）。4-full（アーキテクチャ詳細・データフロー・ビルド）未着手 |
+| UI仕様（ui_spec） | 100% | **フェーズ 3完了**。全画面ワイヤーフレーム・フェーズ遷移・推理メカニクスUI・コンポーネント設計・レスポンシブa11y完了。中間再評価済み（US: 12→18/20） |
+| 技術設計（technical_design） | 100% | **フェーズ 4完了**。4-min-core（Zustand・スキーマ・IPC・セーブ/ロード）＋4-full（アーキテクチャ・データフロー・ビルド）全記入済み。再評価済み（M-5: 2→5/5） |
 | アセット管理（asset_list） | 100% | **フェーズ 5完了**。UI素材22種・背景8種・BGM9種・SE20種・フォント6種を定義。component_tree.md にアセットID参照マップ追加 |
 
 ### 依存関係
@@ -265,7 +265,7 @@ UI 詳細設計の前提として、作品全体のブランドコンセプト�
 - [x] フェーズ遷移に伴うUI変化が全パターン定義されている
 - [x] コンポーネントツリーが定義され、各コンポーネントのpropsが明確
 - [x] インタラクティブ推理メカニクスの全UIコンポーネント（調査ボード・仮説パネル・照合ビュー・反論フェーズ・調査レポート）が定義されている
-- [ ] フェーズ 3 完了時点で [game_evaluation_guide.md](evaluation/game_evaluation_guide.md) による中間再評価を実施し、PLAY-Usability (US-1〜4) スコアの伸びを確認（[game_evaluation_results_202604110741.md §9](evaluation/game_evaluation_results_202604110741.md) の次回再評価日に相当）
+- [x] フェーズ 3 完了時点で [game_evaluation_guide.md](evaluation/game_evaluation_guide.md) による中間再評価を実施し、PLAY-Usability (US-1〜4) スコアの伸びを確認（[game_evaluation_results_202604110741.md §9](evaluation/game_evaluation_results_202604110741.md) の次回再評価日に相当）✓ 完了（[評価結果](evaluation/game_evaluation_results_202604120930.md)）
 
 ---
 
@@ -318,7 +318,7 @@ Electron + React + TypeScript の具体的なアーキテクチャを定義す�
 - [x] 状態管理スキーマが決定し、状態遷移図が完成（4-min-core）✓ 完了
 - [x] セーブデータのスキーマが定義されている（4-min-core）✓ 完了
 - [x] データフローのシーケンス図が全主要操作について記載されている（4-full）✓ 完了
-- [ ] フェーズ 4-min-core 完了時点で [game_evaluation_guide.md](evaluation/game_evaluation_guide.md) による再評価を実施し、M-5 状態管理スコアの回復を確認。総合 S判定（162点以上）到達を目標（[game_evaluation_results_202604110741.md §9](evaluation/game_evaluation_results_202604110741.md) の次回再評価日に相当）
+- [x] フェーズ 4-min-core 完了時点で [game_evaluation_guide.md](evaluation/game_evaluation_guide.md) による再評価を実施し、M-5 状態管理スコアの回復を確認。総合 S判定（162点以上）到達を目標（[game_evaluation_results_202604110741.md §9](evaluation/game_evaluation_results_202604110741.md) の次回再評価日に相当）✓ 完了（[評価結果](evaluation/game_evaluation_results_202604120930.md)）
 
 ---
 
