@@ -1,0 +1,99 @@
+{
+  "episodeNumber": 1,
+  "title": "看板娘の名前",
+  "records": [
+    {
+      "managementId": "R-TM1-01",
+      "displayId": "商願2024-048215",
+      "type": "trademark",
+      "title": "九十九屋",
+      "applicant": "山瀬 彩（個人）",
+      "filingDate": "2024-04-15",
+      "status": "審査中",
+      "episode": 1,
+      "role": "main",
+      "substories": [],
+      "searchableKeywords": [
+        "つくも",
+        "九十九屋",
+        "九十九",
+        "山瀬",
+        "菓子",
+        "和菓子",
+        "洋菓子",
+        "パン"
+      ],
+      "references": [],
+      "markText": "九十九屋",
+      "niceClassification": [30],
+      "designatedGoods": "和生菓子、半生菓子、干菓子、餅菓子、まんじゅう、どら焼き、大福餅、羊羹、煎餅、焼菓子、洋菓子、パン"
+    },
+    {
+      "managementId": "R-TM1-02",
+      "displayId": "登録第6890123号",
+      "type": "trademark",
+      "title": "九十九里の風",
+      "applicant": "九十九里観光協会",
+      "filingDate": "2019-06-20",
+      "registrationDate": "2020-04-08",
+      "status": "登録",
+      "episode": 1,
+      "role": "filler",
+      "substories": [],
+      "searchableKeywords": ["つくも", "九十九", "九十九里"],
+      "references": [],
+      "markText": "九十九里の風",
+      "niceClassification": [43],
+      "designatedGoods": "飲食物の提供、宿泊施設の提供"
+    },
+    {
+      "managementId": "R-TM1-03",
+      "displayId": "登録第6345678号",
+      "type": "trademark",
+      "title": "つくも堂",
+      "applicant": "有限会社つくも堂",
+      "filingDate": "2017-11-08",
+      "registrationDate": "2019-01-15",
+      "status": "登録",
+      "episode": 1,
+      "role": "filler",
+      "substories": [],
+      "searchableKeywords": ["つくも", "つくも堂"],
+      "references": [],
+      "markText": "つくも堂",
+      "niceClassification": [16],
+      "designatedGoods": "書籍、雑誌、印刷物"
+    },
+    {
+      "managementId": "R-TMX-01",
+      "displayId": "登録第6501234号",
+      "type": "trademark",
+      "title": "TSUKUMO",
+      "applicant": "ツクモテクノロジーズ株式会社",
+      "filingDate": "2020-03-15",
+      "registrationDate": "2020-12-22",
+      "status": "登録",
+      "episode": 1,
+      "role": "noise",
+      "noiseId": "B-01",
+      "substories": ["SS-01"],
+      "searchableKeywords": [
+        "つくも",
+        "ツクモ",
+        "TSUKUMO",
+        "ツクモテクノロジーズ",
+        "AI",
+        "エージェント",
+        "人工知能"
+      ],
+      "references": [],
+      "markText": "TSUKUMO",
+      "niceClassification": [9, 42],
+      "designatedGoods": "第9類：人工知能を利用したコンピュータソフトウェア、AIエージェントプログラム、タスク実行支援ソフトウェア／第42類：人工知能を利用した情報処理サービス、AIエージェントの設計・開発・提供、ソフトウェアの設計・開発"
+    }
+  ],
+  "script": {
+    "scenes": []
+  },
+  "searchHints": []
+}

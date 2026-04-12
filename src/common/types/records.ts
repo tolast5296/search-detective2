@@ -17,7 +17,7 @@ export interface BaseRecord {
   registrationDate?: string
   status: string
   episode: number
-  role: 'main' | 'noise' | 'dark'
+  role: 'main' | 'noise' | 'dark' | 'filler'
   noiseId?: string
   discoveryChainId?: string
   substories: string[]
