@@ -33,6 +33,12 @@ export interface HintDisplay {
 /** おっふ演出ステージ（state_management.md §4.3） */
 export type OffuStage = 'O1' | 'O2' | 'O3' | null
 
+/** トースト通知（save_load.md §3.3） */
+export interface ToastState {
+  message: string
+  isVisible: boolean
+}
+
 /** uiStore 全体型（state_management.md §4.3） */
 export interface UIState {
   isLoading: boolean
@@ -45,4 +51,5 @@ export interface UIState {
   frameShadow: 'normal' | 'strong'
   transitionState: 'idle' | 'transitioning'
   offuStage: OffuStage
+  toast: ToastState
 }

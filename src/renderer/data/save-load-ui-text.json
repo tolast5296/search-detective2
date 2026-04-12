@@ -1,0 +1,31 @@
+{
+  "screen": {
+    "title": "セーブ / ロード",
+    "tabSave": "セーブ",
+    "tabLoad": "ロード",
+    "closeButton": "閉じる"
+  },
+  "slot": {
+    "autoSaveLabel": "オートセーブ",
+    "manualSlotLabel": "スロット",
+    "emptySlot": "空きスロット",
+    "episodePrefix": "第",
+    "episodeSuffix": "話",
+    "phaseLabel": "フェーズ",
+    "playTimeLabel": "プレイ時間",
+    "saveDisabledTooltip": "現在のフェーズではセーブできません"
+  },
+  "confirm": {
+    "overwriteTitle": "上書き確認",
+    "overwriteMessage": "既存のセーブデータを上書きしますか？",
+    "confirmButton": "上書きする",
+    "cancelButton": "キャンセル"
+  },
+  "toast": {
+    "saveSuccess": "セーブしました",
+    "loadSuccess": "ロードしました",
+    "autoSaveSuccess": "オートセーブ完了",
+    "saveError": "セーブに失敗しました",
+    "loadError": "ロードに失敗しました"
+  }
+}
