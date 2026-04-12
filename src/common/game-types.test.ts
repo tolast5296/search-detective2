@@ -15,6 +15,7 @@ import type {
   RebuttalState,
   EvaluationMetrics,
   HintMode,
+  NovelState,
   GameState,
 } from './game-types'
 
@@ -36,6 +37,7 @@ describe('game-types export の検証', () => {
       | RebuttalState
       | EvaluationMetrics
       | HintMode
+      | NovelState
       | GameState
       | undefined = undefined
     expect(_check).toBeUndefined()

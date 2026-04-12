@@ -1,9 +1,10 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { useGameStore } from './gameStore'
+import { useGameStore, _resetLoadedScenes } from './gameStore'
 import type { PhaseState } from '@common/game-types'
 
 describe('gameStore', () => {
   beforeEach(() => {
+    _resetLoadedScenes()
     useGameStore.setState(useGameStore.getInitialState(), true)
   })
 
@@ -56,6 +57,14 @@ describe('gameStore', () => {
 
     it('hintMode が partner で初期化される', () => {
       expect(useGameStore.getState().hintMode).toBe('partner')
+    })
+
+    it('novel が null/0/false/空配列で初期化される', () => {
+      const { novel } = useGameStore.getState()
+      expect(novel.currentSceneId).toBeNull()
+      expect(novel.currentLineIndex).toBe(0)
+      expect(novel.isAutoMode).toBe(false)
+      expect(novel.dialogueHistory).toEqual([])
     })
   })
 
@@ -116,6 +125,9 @@ describe('gameStore', () => {
       expect(state.investigationBoard.factCards).toEqual([])
       expect(state.hypotheses.hypotheses).toEqual([])
       expect(state.crossReference.activeSession).toBeNull()
+      expect(state.novel.currentSceneId).toBeNull()
+      expect(state.novel.currentLineIndex).toBe(0)
+      expect(state.novel.dialogueHistory).toEqual([])
       expect(state.activeRebuttal).toBeNull()
       expect(state.evaluation).toBeNull()
     })
