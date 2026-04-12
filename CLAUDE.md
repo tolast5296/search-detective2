@@ -27,10 +27,14 @@ docs/
 │   ├── game_evaluation_template.md      — 【作品全体】ゲーム評価報告書テンプレート
 │   ├── game_evaluation_results_202604110741.md — 【作品全体】ゲーム評価結果（2026-04-11実施、158/180点・判定A）
 │   └── document_management_evaluation.md — 文書管理方法の評価レポート
-├── technical_design.md          — 技術設計書（ハブ文書、§4状態管理・§6セーブ/ロード記入済み）
+├── technical_design.md          — 技術設計書（ハブ文書、全セクション記入済み）
 ├── tech/
+│   ├── architecture.md          — アーキテクチャ概要（3層構成・ディレクトリ構造・IPC境界図）
+│   ├── ipc_design.md            — IPC設計（全8チャンネル定義・Preload API・型定義）
 │   ├── state_management.md      — 状態管理（§4.0 方式選定: Zustand採用、§4.1-4.3 スキーマ詳細 記入済み）
-│   └── save_load.md             — セーブ/ロード設計（SaveDataスキーマ・スロット方針・マイグレーション・IPCチャンネル）
+│   ├── save_load.md             — セーブ/ロード設計（SaveDataスキーマ・スロット方針・マイグレーション・IPCチャンネル）
+│   ├── data_flow.md             — データフロー（全主要操作のシーケンス図）
+│   └── build_deploy.md          — ビルド・デプロイ設計（electron-vite・パスエイリアス・Steam）
 ├── search_database_spec.md      — 検索データベース設計書（ハブ文書）[文書体系管理 確定]
 ├── records/
 │   ├── ep1_records.md           — 第1話レコード詳細（商標）
