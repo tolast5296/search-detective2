@@ -71,8 +71,8 @@
 | トリガー設定 | ✅ 完備 | push（main）・pull_request（main）で自動実行 |
 | Node.js環境 | ✅ 完備 | Node.js 22・pnpm 10・キャッシュ有効化 |
 | eslint.config.js | ✅ 完備 | TypeScript ESLint・React Hooks ルールを設定 |
-| .prettierrc.json | ✅ 完備 | コードフォーマット設定（推測） |
-| .prettierignore | ✅ 完備 | フォーマット除外設定（推測） |
+| .prettierrc.json | ✅ 完備 | コードフォーマット設定（semi:false、singleQuote:true、printWidth:100） |
+| .prettierignore | ✅ 完備 | フォーマット除外設定（out/・dist/・node_modules/・docs/ 等を除外） |
 
 **評価**: [`testing_guide.md`](../testing_guide.md) §4.3 の CI 方針に完全準拠している。型チェック（`pnpm typecheck`）が追加されており、設計書の要件を上回る品質ゲートが構築されている。
 
@@ -126,8 +126,8 @@ coverage/
 | ファイル | 状態 | 内容 |
 |---------|------|------|
 | .github/ISSUE_TEMPLATE/feature.yml | ✅ 完備 | 概要・背景・設計参照・受け入れ条件・依存関係・技術メモの6セクション |
-| .github/ISSUE_TEMPLATE/bug.yml | ✅ 推測 | バグ修正用テンプレート（未確認だが存在） |
-| .github/ISSUE_TEMPLATE/config.yml | ✅ 推測 | テンプレート選択画面の設定（未確認だが存在） |
+| .github/ISSUE_TEMPLATE/bug.yml | ✅ 完備 | バグ報告テンプレート（日本語、自動ラベルtype:bug、再現手順・受け入れ条件を含む） |
+| .github/ISSUE_TEMPLATE/config.yml | ✅ 完備 | テンプレート選択画面の設定（blank_issues_enabled: false） |
 
 **評価**: feature.yml の内容が [`issue_management.md`](../issue_management.md) §2.2 のテンプレート構造に完全準拠している。命名規約（`[スコープ] コンポーネント: 要約`）の説明も冒頭に記載されており、実用性が高い。
 
@@ -285,7 +285,7 @@ Closes #
 | 要領セクション | 実装状況 | 検証結果 |
 |-------------|---------|---------|
 | [`testing_guide.md`](../testing_guide.md) §2.1 単体テスト | ✅ 準備完了 | Vitest が package.json に含まれている |
-| [`testing_guide.md`](../testing_guide.md) §3.4 テストファイル配置 | ✅ 準備完了 | vitest.config.ts が存在（推測） |
+| [`testing_guide.md`](../testing_guide.md) §3.4 テストファイル配置 | ✅ 準備完了 | vitest.config.ts が存在（jsdom環境・globals有効・v8カバレッジ・パスエイリアス設定済み） |
 | [`testing_guide.md`](../testing_guide.md) §4.3 CI パイプライン | ✅ 完全準拠 | .github/workflows/ci.yml が要領通り |
 | [`testing_guide.md`](../testing_guide.md) §6 カバレッジ目標 | ✅ 準備完了 | @vitest/coverage-v8 が package.json に含まれている |
 
@@ -402,3 +402,4 @@ Closes #
 | 日付 | 変更内容 |
 |------|---------|
 | 2026-04-12 | 初版作成。前回評価（implementation_readiness_evaluation.md）の指摘事項が全て解消されたことを確認し、実装着手可能と判定 |
+| 2026-04-12 | 「推測」表記5箇所を実在確認済みの内容に基づき正確な記述に更新 |
