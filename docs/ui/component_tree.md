@@ -356,9 +356,71 @@ interface SceneData {
 }
 ```
 
+## 6. アセットID参照マップ
+
+> コンポーネントが必要とするアセットの追跡表。アセット仕様の正本は [asset_list.md](../asset_list.md)。
+
+### 6.1 コンポーネント → アセットID対応表
+
+| コンポーネント | 使用アセットID | 備考 |
+|--------------|--------------|------|
+| `Header` > `Logo` | UI-16 | 九十九屋ロゴ |
+| `Header` > `SystemMenu` | UI-20 | 設定/セーブ/ロード 3種 |
+| `SearchForm` | UI-01 | 検索アイコン（送信ボタン） |
+| `ResultList` | UI-18 | ソート切替 |
+| `RecordDetail` > `TabBar` | UI-03, UI-04 | 展開/折りたたみ、タブ 4種 |
+| `RecordContent` | UI-02 | ピン留め |
+| `RecordCard` | UI-10 | 法域アイコン |
+| `HistoryPanel` | UI-19 | 履歴アイコン |
+| `InvestigationBoard` > `BoardHeader` | UI-03 | 折りたたみ |
+| `InvestigationBoard` > `ToolBar` | UI-17 | 整列/自動配置 |
+| `FactCard` | UI-22 | カード分類 7色アイコン |
+| `ConnectionLine` | SE-20 | 音声のみ（視覚は SVG 線） |
+| `HypothesisPanel` > `EliminationOverlay` | SE-06 | 音声のみ（視覚は CSS） |
+| `CrossReferenceView` > `JudgmentIcon` | UI-11 | ○/×/△ 判定 |
+| `RebuttalView` > `SuccessAnimation` | SE-08 | 音声のみ（視覚は CSS） |
+| `NovelOverlay` > `DialogueBox` | UI-15, SE-12 | ▼ テキスト送り + 送り音 |
+| `NovelOverlay` > `CharacterSprite` | CH-01, CH-02, CH-03 | キャラクター立ち絵 |
+| `NovelOverlay` > `ChoiceOverlay` | SE-13 | 選択肢決定音 |
+| `NovelOverlay` > `NovelControls` | SE-15 | ノベル開始音 |
+| `InvestigationReport` > `AxisEvaluation` | UI-12 | ★/☆ 星アイコン |
+| `InvestigationReport` > `RankDisplay` | UI-13, UI-14, SE-19 | 朱印 + 名探偵バッジ + 押下音 |
+| `TitleScreen` | BG-01, UI-13, BGM-01 | タイトル背景 + 朱印 + BGM |
+| `OffuTransition` | UI-21, SE-09, SE-10, SE-11 | 演出素材 + おっふ音 3段階 |
+| `PeekingEffects` > `VoiceWaveform` | UI-09, SE-14 | マイクON + 検知音 |
+| `ColorToneFilter` | — | CSS のみ（画像アセットなし） |
+| `Toast` | UI-06, UI-07, UI-08 | 警告/成功/情報アイコン |
+| `Modal` | UI-05 | 閉じるアイコン |
+| `SaveLoadModal` | SE-16 | セーブ/ロード確認音 |
+| `Button` / `IconButton` | SE-17 | UI 汎用操作音 |
+
+### 6.2 背景画像の使用箇所
+
+| 画面/フェーズ | アセットID |
+|-------------|-----------|
+| `TitleScreen` | BG-01 |
+| 第1話ノベルパート | BG-02 |
+| 第2話ノベルパート | BG-03 |
+| 第3話ノベルパート | BG-04 |
+| 第4話ノベルパート | BG-05 |
+| 第5話ノベルパート | BG-06 |
+| フェーズ3C 真エンド | BG-07 |
+| フェーズ3C 偽エンド | BG-08 |
+
+### 6.3 フォント使用マップ
+
+| コンポーネント群 | アセットID |
+|---------------|-----------|
+| タイトル・見出し・`DialogueBox` | FT-01 |
+| UI テキスト全般（`Button` / `TextInput` / `Select` 等） | FT-02 |
+| 分類コード表示（`RecordContent`） | FT-03 |
+| 欧文 UI | FT-04, FT-06 |
+| 欧文見出し | FT-05 |
+
 ## 変更履歴
 
 | 日付 | 変更内容 |
 |------|---------|
 | 2026-04-11 | 初版（スタブ）作成。ui_spec.md 分割に伴う新設 |
 | 2026-04-12 | 全セクション記入。全画面コンポーネントツリー・共通コンポーネント・画面別コンポーネント・型定義方針・テキスト取り扱いを設計 |
+| 2026-04-12 | §6 アセットID参照マップを追加（asset_list.md §2〜§7 完成に伴う追跡性確保） |
