@@ -43,6 +43,7 @@ export interface ResultItem {
   title: string
   applicant: string
   filingDate: string
+  registrationDate?: string
   status: string
 }
 
