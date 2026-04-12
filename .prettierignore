@@ -1,0 +1,10 @@
+out/
+dist/
+release/
+node_modules/
+coverage/
+pnpm-lock.yaml
+docs/
+*.md
+.claude/
+scripts/

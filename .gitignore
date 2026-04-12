@@ -1,0 +1,30 @@
+# 依存関係
+node_modules/
+.pnpm-store/
+
+# ビルド成果物
+out/
+dist/
+release/
+*.tsbuildinfo
+
+# 環境設定
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# テストカバレッジ
+coverage/
+
+# Electronパッケージ
+*.asar
