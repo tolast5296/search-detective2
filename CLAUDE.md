@@ -109,6 +109,12 @@ scripts/
 - ラベルは `scope:*`（必須・排他）、`type:*`（必須・排他）、`comp:*`（必須・複数可）を付与すること
 - Issue間の依存関係は本文の「依存関係」セクションで `Blocked by` / `Blocks` を明示すること
 - ブランチ名は `feat/issue-{番号}-{slug}` 形式とする
+- **Issue着手前の排他チェック（必須）**: 以下のいずれかに該当するIssueには着手しないこと
+  - `status:in-progress` または `status:review` ラベルが付いている
+  - リンクされたオープンなPRが存在する
+  - `feat/issue-{番号}-*` ブランチがリモートに存在する
+- 着手時は `status:in-progress` を付与してから作業を開始すること
+- PR作成後、`status:in-progress` → `status:review` へのラベル遷移を確認すること（GitHub Actionsで自動化）
 
 ## 言語
 - ドキュメント、コミットメッセージ、PR、レビューコメントはすべて日本語で記述すること

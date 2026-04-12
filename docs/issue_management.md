@@ -134,7 +134,9 @@
 |--------|------|
 | `status:blocked` | 依存Issueの完了待ち |
 | `status:in-progress` | AIセッションが実装中（並列セッション間の排他制御用） |
-| `status:review` | レビュー中 |
+| `status:review` | PR作成済み・レビュー中（このラベルがある間は他セッションの着手禁止） |
+
+> **排他制御の原則**: `status:in-progress` と `status:review` はいずれも「このIssueは作業中」を示す。どちらかが付いているIssueには他のセッションが着手してはならない。
 
 ## 5. マイルストーン構成
 
@@ -194,6 +196,21 @@ Open → In Progress → Review → Closed
       ※ 受け入れ条件を全て満たしたらClose
 ```
 
+#### ラベル遷移ルール
+
+各遷移時に **必ず** 以下のラベル操作を行うこと。ラベルのない空白期間を作らない。
+
+| 遷移 | ラベル操作 | トリガー |
+|------|-----------|---------|
+| Open → In Progress | `status:in-progress` を付与 | AIセッションがIssueに着手 |
+| In Progress → Review | `status:in-progress` を外し `status:review` を付与 | PR作成時（GitHub Actionsで自動化） |
+| Review → In Progress | `status:review` を外し `status:in-progress` を付与 | レビュー差し戻しで再実装が必要な場合 |
+| Review → Closed | `status:review` を外す（任意） | PRマージによるIssue自動クローズ |
+| Open → Blocked | `status:blocked` を付与 | 依存Issueが未完了と判明 |
+| Blocked → Open | `status:blocked` を外す | 依存Issueが全てクローズ |
+
+> **重要**: `status:in-progress` を単に外してはならない。必ず `status:review` へ遷移させること。ラベルの空白期間があると他セッションが重複着手する原因になる。
+
 ### 7.0 PRとIssueの紐付けルール（自動クローズ）
 
 本プロジェクトはSquash mergeを採用しているため、Issueの自動クローズに関して以下のGitHub仕様に従う。
@@ -216,14 +233,21 @@ Open → In Progress → Review → Closed
 
 ### 7.1 AIセッションでの作業手順
 
-1. **Issue確認**: 受け入れ条件と設計参照を読む
-2. **設計書読み込み**: 「設計参照」に列挙されたファイル・セクションを読む
-3. **実装**: 受け入れ条件を1つずつ満たすように実装する
-4. **検証**: `pnpm lint` / `pnpm test` / 手動確認で受け入れ条件を検証する
-5. **コミット・プッシュ**: ブランチ名は `feat/issue-{番号}-{slug}` 形式
-6. **PR作成**:
+0. **着手前チェック（排他制御）**: 以下を **すべて** 確認し、1つでも該当したら着手しない
+   - `status:in-progress` ラベルが付いていないこと（他セッションが実装中）
+   - `status:review` ラベルが付いていないこと（PR作成済み・レビュー中）
+   - 対象IssueにリンクされたオープンなPRが存在しないこと（GitHub MCP で確認）
+   - 対象Issueの `feat/issue-{番号}-*` ブランチがリモートに存在しないこと
+1. **ラベル付与**: `status:in-progress` を付与して作業を宣言する
+2. **Issue確認**: 受け入れ条件と設計参照を読む
+3. **設計書読み込み**: 「設計参照」に列挙されたファイル・セクションを読む
+4. **実装**: 受け入れ条件を1つずつ満たすように実装する
+5. **検証**: `pnpm lint` / `pnpm test` / 手動確認で受け入れ条件を検証する
+6. **コミット・プッシュ**: ブランチ名は `feat/issue-{番号}-{slug}` 形式
+7. **PR作成**:
    - PR本文の「関連Issue」セクションに **`Closes #<Issue番号>`** を必ず記載する（CIで自動チェックされる）
    - 受け入れ条件のチェックリストをPR本文にコピーし、各項目の達成状況を記載する
+   - PR作成後、`status:in-progress` → `status:review` のラベル遷移を確認する（GitHub Actionsで自動化されるが、失敗時は手動で行う）
 
 ## 8. 進捗の可視化
 
@@ -242,6 +266,7 @@ Open → In Progress → Review → Closed
 
 | 日付 | 変更内容 |
 |------|---------|
+| 2026-04-12 | §4.4 排他制御の原則を追記。§7 ラベル遷移ルール表を新設。§7.1 ステップ0「着手前チェック」とステップ1「ラベル付与」を追加、PR作成時のラベル遷移確認を追加 |
 | 2026-04-12 | §7.0 PRとIssueの紐付けルール（自動クローズ）を新設。§7.1 ステップ6にCloses #番号の必須記載を追加 |
 | 2026-04-12 | §6.2 完了時チェックを修正: 複数ブロッカーがある場合、全ブロッカーがクローズ済みの場合のみ `status:blocked` を外す旨を明記 |
 | 2026-04-12 | §4.4 に `status:in-progress` ラベルを追加（並列セッション間の排他制御用） |
