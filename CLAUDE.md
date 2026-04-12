@@ -10,6 +10,7 @@ docs/
 ├── glossary.md                  — 用語集（正式用語・表記揺れ対応表）
 ├── dependency_map.md            — 文書間依存関係マップ
 ├── design_roadmap.md            — 設計書充実ロードマップ
+├── issue_management.md          — GitHub Issue管理要領（実装フェーズのタスク管理規約）
 ├── 仕様書.md                    — 文書案内インデックス（非正本）
 ├── brand_concept.md             — ブランドコンセプト（ビジュアル × マーケティング統合・ハブ文書）[Phase 3 Task 3-0 確定]
 ├── episodes/
@@ -88,6 +89,14 @@ scripts/
 - 設計書の進捗管理は `docs/design_roadmap.md` の進捗トラッカーで行う
 - マイルストーン達成時はチェックボックスを更新してコミットすること
 - 完了済みPhaseの成果物を修正する場合は `bash scripts/get_roadmap_progress.sh --rework <Phase番号>` で影響範囲を確認し、影響を受けるマイルストーンをuncheckedに戻すこと
+
+### GitHub Issue 運用（実装フェーズ）
+- 実装タスクはGitHub Issueで管理する。詳細は `docs/issue_management.md` を参照
+- 詳細設計書は作成しない。代わりにIssueの受け入れ条件で完成状態を定義する
+- Issue作成時は必ず「設計参照」セクションに関連する設計書のパスとセクション番号を記載すること
+- ラベルは `scope:*`（必須・排他）、`type:*`（必須・排他）、`comp:*`（必須・複数可）を付与すること
+- Issue間の依存関係は本文の「依存関係」セクションで `Blocked by` / `Blocks` を明示すること
+- ブランチ名は `feat/issue-{番号}-{slug}` 形式とする
 
 ## 言語
 - ドキュメント、コミットメッセージ、PR、レビューコメントはすべて日本語で記述すること
