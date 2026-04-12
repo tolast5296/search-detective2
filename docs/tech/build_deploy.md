@@ -205,7 +205,7 @@ Steam 配布時は `steamworks.js`（Steamworks SDK の Node.js バインディ�
 |---------|---------|------|
 | Steam 初期化 | `src/main/index.ts` | `app.ready` 後に `steamworks.init()` |
 | 実績（Achievement） | `src/main/steam/` | エピソードクリア・S ランク達成時にアンロック |
-| クラウドセーブ | `src/main/save/` | Steam Cloud API でセーブファイルを同期（[save_load.md §4](save_load.md#4-クラウドセーブ方針) 参照） |
+| クラウドセーブ | `src/main/save/` | Steam Cloud API でセーブファイルを同期（[save_load.md §4](save_load.md#4-バージョニングマイグレーション) 参照） |
 
 > **注記:** Steamworks 連携は Extended スコープ（[design_roadmap.md](../design_roadmap.md)「実装スコープ方針」参照）。MVP では Steam なしのスタンドアロン配布を優先する。
 

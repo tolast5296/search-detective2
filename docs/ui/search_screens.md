@@ -304,7 +304,7 @@
 
 [game_design_spec.md §3.5.1](../game_design_spec.md#351-調査ボードinvestigation-board-mvp) の事実カード抽出機能の UI 実装。
 
-- 見た目: カスタム SVG（[design_system.md §7](design_system.md#7-アイコン-イラストシステム) の原則に従い、絵文字ではなく SVG を使用。ただし本書では可読性のため 📌 で例示）
+- 見た目: カスタム SVG（[design_system.md §7](design_system.md#7-アイコンイラストシステム) の原則に従い、絵文字ではなく SVG を使用。ただし本書では可読性のため 📌 で例示）
 - サイズ: 32px 正方形（`IconButton`、高さ 40px タップ領域確保は [design_system.md §3.1](design_system.md#31-ボタン) 準拠で内側パディングによる）
 - 配置: 各フィールド行の右端、値列の末尾に inline
 - 状態:

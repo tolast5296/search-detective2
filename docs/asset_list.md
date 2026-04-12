@@ -31,7 +31,7 @@
 | UI-11 | 判定アイコン（3種セット） | ○/×/△。照合ビュー `JudgmentIcon` 用 | 未着手 |
 | UI-12 | 星アイコン（2種セット） | ★/☆。調査レポート `AxisEvaluation` 用。24px | 未着手 |
 | UI-13 | 朱印マーク | Sランク演出・タイトル画面。64×64px、`--color-accent-shu`。[investigation_report.md §3.3](ui/investigation_report.md#33-sランク隠し演出-extended) 参照 | 未着手 |
-| UI-14 | 名探偵バッジ | Sランク自力達成。40px径。[investigation_report.md §5.2](ui/investigation_report.md#52-名探偵バ��ジの仕様) 参照 | 未着手 |
+| UI-14 | 名探偵バッジ | Sランク自力達成。40px径。[investigation_report.md §5.2](ui/investigation_report.md#52-名探偵バッジの仕様) 参照 | 未着手 |
 | UI-15 | ▼ テキスト送りアイコン | ノベルパート `DialogueBox` テキスト送り表示 | 未着手 |
 | UI-16 | 九十九屋ロゴ | `Header` > `Logo`。[design_system.md §9](ui/design_system.md#9-j-platpat風uiとブランドの整合規則) 参照 | 未着手 |
 | UI-17 | 整列/自動配置アイコン（2種セット） | 調査ボード `ToolBar` | 未着手 |
@@ -39,7 +39,7 @@
 | UI-19 | 履歴アイコン | `HistoryPanel` 開閉 | 未着手 |
 | UI-20 | 設定/セーブ/ロードアイコン（3種セット） | `SystemMenu` | 未着手 |
 | UI-21 | おっふフラッシュ演出素材 | `OffuTransition` O1〜O3 段階。SVGオーバーレイ。[design_system.md §6.3](ui/design_system.md#63-おっふ演出段階化) 参照 | 未着手 |
-| UI-22 | カード分類アイコン（7色セット） | `FactCard` 7分類（日付/人物/分類/請求/状態/引用/関係）。[design_system.md §1.1](ui/design_system.md#事実カードの色分けgame_design_specmd-351) 参照 | 未着手 |
+| UI-22 | カード分類アイコン（7色セット） | `FactCard` 7分類（日付/人物/分類/請求/状態/引用/関係）。[design_system.md §1.1](ui/design_system.md#事実カードの色分けgamedesignspecmd-351) 参照 | 未着手 |
 
 ## 3. 背景画像
 

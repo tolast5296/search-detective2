@@ -219,7 +219,7 @@ evaluation_results_YYYYMMDDHHmm.md
 
 1. 対象エピソードの設計書（`docs/episodes/episodeN.md`）を通読する
 2. 以下の関連文書の該当箇所を参照する
-   - [game_design_spec.md セクション4](../game_design_spec.md#4-エピソード設計): 当該エピソードの設計要件
+   - [game_design_spec.md セクション4](../game_design_spec.md#4-ストーリー構造): 当該エピソードの設計要件
    - [foreshadowing_management.md](../foreshadowing_management.md): B-xx/D-xx/スキル対応表
    - [glossary.md](../glossary.md): 用語の正確性確認
 
@@ -272,7 +272,7 @@ bash scripts/check_foreshadowing.sh
 |---|---------|------|--------|
 | X-1 | おっふのバリエーション | 5話それぞれのおっふが異なる転換パターンを持っているか。パターンが重複していないか | [foreshadowing_management.md §6](../foreshadowing_management.md#6-エピソード間のテーマ的対称構造) |
 | X-2 | テーマ的対称性 | 各話のおっふが第5話で反転する設計になっているか | 同上 |
-| X-3 | 難易度曲線 | Ep1（チュートリアル）→Ep5（クライマックス）へ段階的に難易度が上昇しているか | [game_design_spec.md §4](../game_design_spec.md#4-エピソード設計) |
+| X-3 | 難易度曲線 | Ep1（チュートリアル）→Ep5（クライマックス）へ段階的に難易度が上昇しているか | [game_design_spec.md §4](../game_design_spec.md#4-ストーリー構造) |
 | X-4 | 法域カバレッジ | 商標→特許基礎→特許応用→意匠→総合 の流れが適切か。各法域の扱いに偏りがないか | 同上 |
 | X-5 | スキル統合 | 第1〜4話で教えた全スキルが第5話で活用されるか。未使用スキルがないか | [foreshadowing_management.md §3-§4](../foreshadowing_management.md#3-検索スキルの伏線各話で教え第5話で活用) |
 | X-6 | ノイズエスカレーション | B-01〜B-05の混入強度が全体を通して段階的に上昇しているか | [foreshadowing_management.md §1](../foreshadowing_management.md#1-明の誘導検索ノイズとしての伏線) |

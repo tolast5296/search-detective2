@@ -185,7 +185,7 @@ flowchart LR
 
 | 日付 | 変更内容 |
 |------|---------|
-| 2026-04-11 | §1 画面一覧を記入（画面ID命名規則・全画面リスト・全体画面遷移図・エピソード内画面遷移図・§2以降との対応）。Task 3-1（[design_roadmap.md](design_roadmap.md#phase-3-ui仕様書)）の成果物。 |
+| 2026-04-11 | §1 画面一覧を記入（画面ID命名規則・全画面リスト・全体画面遷移図・エピソード内画面遷移図・§2以降との対応）。Task 3-1（[design_roadmap.md](design_roadmap.md#フェーズ-3-ui仕様書)）の成果物。 |
 | 2026-04-11 | ハブ文書化リファクタ。§2〜§6 旧テンプレートを削除し、`docs/ui/` 配下に10サブ文書スタブ（search_screens / novel_screens / phase_transitions / component_tree / responsive_a11y / investigation_board / hypothesis_panel / cross_reference_view / rebuttal_phase / investigation_report）を新設。「文書構造」セクションを追加し、500行ルール・サブ文書一覧・未割当画面の注記を明文化。§1.5 を「サブ文書への索引」に改題。免責表示を §2 に繰り上げ。 |
 | 2026-04-11 | Task 3-3 成果物として [ui/search_screens.md](ui/search_screens.md) が初版記入完了したことに伴い、サブ文書一覧のステータスを「スタブ」→「記入中」に更新 |
 | 2026-04-11 | フェーズ 3 ロードマップ改定に伴い、サブ文書一覧表の先頭に `ui/design_system.md`（Task 3-2 UI全体方針・デザインシステム）行を追加し、既存10サブ文書の対応タスク番号を 3-2〜3-11 → 3-3〜3-12 に繰り下げ。§1.5 サブ文書索引にも `design_system.md` を追記。未割当画面の注記内のタスク範囲表記も更新。 |

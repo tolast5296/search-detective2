@@ -71,21 +71,20 @@ for entry in "${CHECKS[@]}"; do
     continue
   fi
 
-  # 実行
+  # 実行（exit codeを保持）
   if [ "$VERBOSE" = true ]; then
     echo "────────────────────────────────────────"
     echo "  ${name} (${script})"
     echo "────────────────────────────────────────"
-    output=$(bash "$script" 2>&1) || true
+    output=$(bash "$script" 2>&1) && script_exit=0 || script_exit=$?
     echo "$output"
     echo ""
   else
-    output=$(bash "$script" 2>&1) || true
+    output=$(bash "$script" 2>&1) && script_exit=0 || script_exit=$?
   fi
 
-  # 結果解析: 最終行付近から「結果: X/Y チェック通過」を抽出
+  # 結果解析: exit codeで通過/不通過を判定し、サマリー行で詳細表示
   summary_line=$(echo "$output" | grep -P '結果: \d+/\d+ チェック通過' | tail -1)
-  ng_count=$(echo "$output" | grep -oP '表記揺れ: \d+ 件|アンカー不整合: \d+ 件|ステータス不整合: \d+ 件|フィールド不整合: \d+ 件|スコープ不整合: \d+ 件|\d+ 件' | grep -oP '\d+' | head -1)
   warn_line=$(echo "$output" | grep -oP '注意: \d+ 件|文脈依存の注意: \d+ 件' | head -1)
 
   if [ -n "$summary_line" ]; then
@@ -93,7 +92,7 @@ for entry in "${CHECKS[@]}"; do
     total=$(echo "$summary_line" | grep -oP '(?<=/)\d+')
     fail=$((total - pass))
 
-    if [ "$fail" -eq 0 ]; then
+    if [ "$script_exit" -eq 0 ]; then
       RESULTS[$idx]="PASS"
       SUMMARIES[$idx]="✓ 通過 (${pass}/${total})"
       TOTAL_PASS=$((TOTAL_PASS + 1))

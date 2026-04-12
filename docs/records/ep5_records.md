@@ -3,7 +3,7 @@
 > 対応エピソード: [episodes/episode5.md](../episodes/episode5.md)
 > データモデル: [search_database_spec.md セクション1](../search_database_spec.md#1-データモデル)
 > サブストーリー定義: [search_database_spec.md セクション4](../search_database_spec.md#4-サブストーリー管理)
-> 発見チェーン: [foreshadowing_management.md セクション4](../foreshadowing_management.md#4-第5話の発見チェーンレコードadと前話伏線の対応)
+> 発見チェーン: [foreshadowing_management.md セクション4](../foreshadowing_management.md#4-第5話内部の伏線チェーンレコードad)
 
 ## 1. レコード一覧（全レコードマスタ）
 
@@ -322,7 +322,7 @@
 
 > 第5話の照合ビューは**テキスト対比（クレーム構成要件対比）**を主軸とし、フェーズ3A（クレーム分解・本質特定）とフェーズ3B（先行技術による進歩性否定）で異なる対比を使用する。第2話〜第4話で習得した全スキルの統合演習となる。
 > 参照: [game_design_spec.md セクション3.5.3](../game_design_spec.md#353-照合ビュー--対比テーブルcross-reference-view-mvp-テキスト対比--extended-ビジュアルタイムライン対比)
-> 発見チェーン: [foreshadowing_management.md セクション4](../foreshadowing_management.md#4-第5話の発見チェーンレコードadと前話伏線の対応)
+> 発見チェーン: [foreshadowing_management.md セクション4](../foreshadowing_management.md#4-第5話内部の伏線チェーンレコードad)
 
 ### 3.1 テキスト対比①（フェーズ3A）: TSUKUMO特許のクレーム分解と本質部分特定
 

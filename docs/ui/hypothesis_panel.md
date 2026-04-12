@@ -275,7 +275,7 @@
 
 | 要素 | 仕様 |
 |------|------|
-| トリガー | フェーズ3A移行（[phase_transitions.md §4.1](phase_transitions.md#41-フェーズ25→3a-遷移演出)） |
+| トリガー | フェーズ3A移行（[phase_transitions.md §4.1](phase_transitions.md#41-フェーズ253a-遷移演出)） |
 | 操作 | プレイヤー操作は `disabled`。画面クリック/Enter/Space でステップ進行のみ |
 | 消去間隔 | `--duration-slow`（400ms）間隔で連続再生（[design_system.md §6.4](design_system.md#64-調査ボード仮説パネルの演出)） |
 | 消去アニメーション | §3.2 と同一（赤× → スライド）。自動で発火される |

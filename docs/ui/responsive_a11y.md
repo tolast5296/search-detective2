@@ -157,7 +157,7 @@
 
 ### 5.1 フォント選定
 
-> 正本: [design_system.md §1.2](design_system.md#12-タイポグラフィ), [brand_concept.md §3.2](../brand_concept.md)
+> 正本: [design_system.md §1.2](design_system.md#12-タイポグラフィトークン), [brand_concept.md §3.2](../brand_concept.md)
 
 | 用途 | フォントファミリー | フォールバック |
 |------|-----------------|-------------|
@@ -167,7 +167,7 @@
 
 ### 5.2 テキストサイズ
 
-> 正本: [design_system.md §1.2](design_system.md#12-タイポグラフィ)
+> 正本: [design_system.md §1.2](design_system.md#12-タイポグラフィトークン)
 
 デザイントークンで定義済みの固定サイズを使用する。ユーザによる任意サイズ変更は提供しない（論理基準固定方式のため）。
 
