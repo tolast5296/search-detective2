@@ -1,4 +1,4 @@
-import type { PatentRecord, TrademarkRecord, DesignRecord } from './records'
+import type { BaseRecord, PatentRecord, TrademarkRecord, DesignRecord } from './records'
 
 /** レコード種別フィルタ（state_management.md §4.2） */
 export type RecordType = 'all' | 'patent' | 'trademark' | 'design'
@@ -62,6 +62,7 @@ export type DetailRecord = PatentRecord | TrademarkRecord | DesignRecord
 export interface SearchState {
   searchForm: SearchForm
   validationErrors: ValidationError[]
+  allRecords: BaseRecord[]
   results: ResultItem[]
   sortOrder: SortOrder
   currentPage: number

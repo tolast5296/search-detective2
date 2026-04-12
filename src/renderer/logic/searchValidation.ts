@@ -34,3 +34,16 @@ export function validateSearchForm(form: SearchForm): ValidationError[] {
 
   return errors
 }
+
+/** SearchForm の全フィールドが一致するか判定する */
+export function isSearchFormEqual(a: SearchForm, b: SearchForm): boolean {
+  return (
+    a.recordType === b.recordType &&
+    a.applicant === b.applicant &&
+    a.keyword === b.keyword &&
+    a.classificationCode === b.classificationCode &&
+    a.dateRange.from === b.dateRange.from &&
+    a.dateRange.to === b.dateRange.to &&
+    a.status === b.status
+  )
+}
