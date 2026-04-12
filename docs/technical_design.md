@@ -1,6 +1,6 @@
 # 技術設計書
 
-> **ステータス: ハブ文書（§3 IPC設計 記入済み / §4.0-4.3 状態管理 記入済み / §6 セーブ/ロード 記入済み）** — 詳細仕様は [docs/tech/](tech/) 配下のサブ文書に分割管理する。
+> **ステータス: ハブ文書（全セクション記入済み）** — 詳細仕様は [docs/tech/](tech/) 配下のサブ文書に分割管理する。
 > **記入優先順序** は [game_evaluation_results_202604110741.md §8.3 課題1](evaluation/game_evaluation_results_202604110741.md) の改善提案に従い、(a) ゲーム進行状態スキーマ (b) セーブファイルJSONスキーマ＋スロット方針 (c) IPCチャンネル一覧 (d) React状態管理方式 の4項目を [design_roadmap.md フェーズ 4](design_roadmap.md#フェーズ-4-技術設計書) の 4-min-early / 4-min-core 段階で優先記入する。
 > 関連仕様: [game_design_spec.md セクション3.1](game_design_spec.md#31-コアメカニクスj-platpat風検索)（コアメカニクス）、[3.2](game_design_spec.md#32-検索フィールド構成)（検索フィールド構成）、[3.3](game_design_spec.md#33-ゲームフロー3フェーズ構成)（ゲームフロー）
 
@@ -19,39 +19,24 @@
 
 | サブ文書 | 対象セクション | 内容 | 対応タスク | ステータス |
 |---------|--------------|------|-----------|----------|
-| [tech/state_management.md](tech/state_management.md) | §4 | 状態管理方式選定・ストア分割方針・連携パターン・状態スキーマ | 4-3a ✓, 4-3b ✓ | §4.0-4.3 記入済み |
-| tech/architecture.md | §1-2 | アーキテクチャ概要・プロセス構成（3層構造図） | 4-1 | 未着手 |
+| [tech/architecture.md](tech/architecture.md) | §1-2 | アーキテクチャ概要・プロセス構成（3層構造図・IPC境界図） | 4-1 ✓ | 記入済み |
 | [tech/ipc_design.md](tech/ipc_design.md) | §3 | IPCチャンネル一覧・preload API インターフェース | 4-2 ✓ | 記入済み |
-| tech/data_flow.md | §5 | データフローシーケンス図 | 4-4 | 未着手 |
+| [tech/state_management.md](tech/state_management.md) | §4 | 状態管理方式選定・ストア分割方針・連携パターン・状態スキーマ | 4-3a ✓, 4-3b ✓ | §4.0-4.3 記入済み |
+| [tech/data_flow.md](tech/data_flow.md) | §5 | データフローシーケンス図（全8フロー） | 4-4 ✓ | 記入済み |
 | [tech/save_load.md](tech/save_load.md) | §6 | セーブ/ロード設計・JSONスキーマ・スロット方針 | 4-5 ✓ | 記入済み |
-| tech/build_deploy.md | §7 | electron-vite設定・Steam向けパッケージング | 4-6 | 未着手 |
-
-> **「未着手」のサブ文書** はまだファイルが存在しない。該当タスク着手時にサブ文書を作成し、ハブの記入ガイドをサブ文書へ移動すること。
-
+| [tech/build_deploy.md](tech/build_deploy.md) | §7 | electron-vite設定・パスエイリアス・Steamパッケージング | 4-6 ✓ | 記入済み |
 
 ## 1. アーキテクチャ概要
 
-→ 詳細: tech/architecture.md（Task 4-1 で作成）
+→ 詳細: **[tech/architecture.md](tech/architecture.md)**
 
-<!--
-記入ガイド:
-- Electron + React + TypeScript（ESM）の全体構成図を記載
-- メインプロセス / レンダラー / preload の3層構造を図示
-- 参照: CLAUDE.md「プロジェクト構造」セクション
--->
+Electron 3層アーキテクチャ（メインプロセス / レンダラー / preload）の全体構成。各プロセスの責務・ファイル配置・エントリーポイント、IPC 境界経路図（Mermaid）、ディレクトリ構造を定義。[CLAUDE.md](../CLAUDE.md)「プロジェクト構造」「Electronセキュリティ」の制約を反映。
 
 ## 2. プロセス構成
 
-→ 詳細: tech/architecture.md（Task 4-1 で作成。§1と同一サブ文書）
+→ 詳細: **[tech/architecture.md](tech/architecture.md)**（§1と同一サブ文書）
 
-<!--
-記入ガイド:
-- 2.1 メインプロセス（src/main/）: Node.js API利用、ファイルI/O、セーブデータ管理
-- 2.2 レンダラープロセス（src/renderer/）: Reactアプリ、UI描画、ゲームロジック
-- 2.3 preloadスクリプト（src/preload/）: IPC橋渡しのみ。contextIsolation: true前提
-- 2.4 共有型定義（src/common/）: プロセス間共有のinterface、enum等
-- 参照: CLAUDE.md「Electronセキュリティ」「プロジェクト構造」
--->
+メインプロセス（`src/main/`）は Node.js API・ファイル I/O・セーブデータ管理を担当。レンダラー（`src/renderer/`）は React アプリ・UI 描画・ゲームロジック（検索フィルタリング等の pure function）。preload（`src/preload/`）は IPC 橋渡しのみ（`contextIsolation: true` / `nodeIntegration: false`）。共有型定義は `src/common/` に配置。
 
 ## 3. IPC設計
 
@@ -72,13 +57,9 @@ React 状態管理方式として **Zustand v5.x** を採用。3ストア構成�
 
 ## 5. データフロー
 
-→ 詳細: tech/data_flow.md（Task 4-4 で作成）
+→ 詳細: **[tech/data_flow.md](tech/data_flow.md)**
 
-<!--
-記入ガイド:
-- ゲーム開始→検索→推理→セーブの一連のデータフローをシーケンス図で記載
-- 参照: game_design_spec.md セクション3.1（コアメカニクス）— 検索→発見→推理の流れ
--->
+全主要操作のデータフローシーケンス図（Mermaid）。エピソード読み込み（`episode:load`）、検索フォーム→フィルタリング（renderer 側 pure function）→結果表示→レコード詳細→事実カード抽出、調査ボード操作、仮説パネル消去、照合ビュー判定、反論フェーズ証拠提示、フェーズ遷移に伴う状態変更（Phase 1〜3B）、セーブ/ロードの 8 フローを収録。
 
 ## 6. セーブ/ロード設計
 
@@ -88,14 +69,9 @@ React 状態管理方式として **Zustand v5.x** を採用。3ストア構成�
 
 ## 7. ビルド・デプロイ
 
-→ 詳細: tech/build_deploy.md（Task 4-6 で作成）
+→ 詳細: **[tech/build_deploy.md](tech/build_deploy.md)**
 
-<!--
-記入ガイド:
-- electron-viteの設定方針、環境別（dev/prod）の違い
-- Steam向けビルド・パッケージング手順
-- 参照: CLAUDE.md「開発コマンド」「技術スタック」
--->
+electron-vite による 3 分離ビルド（main / preload / renderer）、パスエイリアス（`@main/` / `@renderer/` / `@preload/` / `@common/`）、開発環境（`pnpm dev`）・プロダクションビルド（`pnpm build`）の設定方針、Steam 向けパッケージング戦略を定義。テスト（Vitest）・リント（ESLint + Prettier）の設定も含む。
 
 ---
 
@@ -103,6 +79,7 @@ React 状態管理方式として **Zustand v5.x** を採用。3ストア構成�
 
 | 日付 | 変更内容 |
 |------|---------|
+| 2026-04-12 | §1-2 アーキテクチャ概要を [architecture.md](tech/architecture.md) に新規作成（Task 4-1）。§5 データフローを [data_flow.md](tech/data_flow.md) に新規作成（Task 4-4）。§7 ビルド・デプロイを [build_deploy.md](tech/build_deploy.md) に新規作成（Task 4-6）。ハブのサブ文書一覧・§1-2・§5・§7 のスタブを概要文に置換。全セクション記入済み |
 | 2026-04-12 | §4 状態管理スキーマ詳細を state_management.md §4.1-4.3 に記入（Task 4-3b）。§6 セーブ/ロード設計を save_load.md に新規作成（Task 4-5）。ハブのサブ文書一覧・§4・§6 のステータスを更新 |
 | 2026-04-12 | §3 IPC設計を追加（Task 4-2）。[tech/ipc_design.md](tech/ipc_design.md) に全IPCチャンネル定義・Preload APIインターフェース・型定義を記載 |
 | 2026-04-12 | §4.0 方式選定を追加（Task 4-3a）。React 状態管理方式として Zustand を採用 |
