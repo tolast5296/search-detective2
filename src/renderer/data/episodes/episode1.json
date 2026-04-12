@@ -93,7 +93,12 @@
     }
   ],
   "script": {
-    "scenes": []
+    "scenes": [],
+    "startingSceneId": "",
+    "phaseTransitionTriggers": {
+      "toPhase2": "",
+      "toEnding": ""
+    }
   },
   "searchHints": []
 }

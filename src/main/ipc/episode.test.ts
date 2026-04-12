@@ -9,7 +9,11 @@ const episode1Data = {
     { managementId: 'R-TM1-03', type: 'trademark', title: 'つくも堂', role: 'filler' },
     { managementId: 'R-TMX-01', type: 'trademark', title: 'TSUKUMO', role: 'noise' },
   ],
-  script: { scenes: [] },
+  script: {
+    scenes: [],
+    startingSceneId: '',
+    phaseTransitionTriggers: { toPhase2: '', toEnding: '' },
+  },
   searchHints: [],
 }
 

@@ -1,4 +1,5 @@
 import type { BaseRecord } from './types/records'
+import type { SceneData, PhaseTransitionTriggers } from './types/novel'
 
 /** IPC チャンネル名定数（ipc_design.md §6.3） */
 export const IPC_CHANNELS = {
@@ -91,13 +92,10 @@ export interface EpisodeData {
   searchHints: SearchHint[]
 }
 
-/** ノベルパートのシーン（詳細は ui/novel_screens.md で定義、M2で実装） */
-export interface Scene {
-  id: string
-}
-
 export interface EpisodeScript {
-  scenes: Scene[]
+  scenes: SceneData[]
+  startingSceneId: string
+  phaseTransitionTriggers: PhaseTransitionTriggers
 }
 
 export interface SearchHint {

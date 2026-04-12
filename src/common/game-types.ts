@@ -1,3 +1,5 @@
+import type { DialogueLine } from './types/novel'
+
 /** フェーズ管理（state_management.md §4.1） */
 export interface PhaseState {
   phase: 1 | 2 | 2.5 | 3
@@ -120,10 +122,19 @@ export interface EvaluationMetrics {
 /** ヒントモード（state_management.md §4.1） */
 export type HintMode = 'solo' | 'partner' | 'guided'
 
+/** ノベルパート状態（state_management.md §4.1） */
+export interface NovelState {
+  currentSceneId: string | null
+  currentLineIndex: number
+  isAutoMode: boolean
+  dialogueHistory: DialogueLine[]
+}
+
 /** gameStore 全体型（state_management.md §4.1） */
 export interface GameState {
   phase: PhaseState
   progress: EpisodeProgressState
+  novel: NovelState
   investigationBoard: InvestigationBoardState
   hypotheses: HypothesisState
   crossReference: CrossReferenceState

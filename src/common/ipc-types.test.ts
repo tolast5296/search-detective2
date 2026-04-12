@@ -14,7 +14,6 @@ import type {
   EpisodeLoadRequest,
   EpisodeData,
   EpisodeScript,
-  Scene,
   SearchHint,
   EpisodeProgressRequest,
   EpisodeProgress,
@@ -49,7 +48,6 @@ describe('IPC型 export の検証', () => {
       | EpisodeLoadRequest
       | EpisodeData
       | EpisodeScript
-      | Scene
       | SearchHint
       | EpisodeProgressRequest
       | EpisodeProgress
