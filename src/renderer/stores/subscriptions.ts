@@ -4,8 +4,10 @@ import { useUiStore } from '@renderer/stores/uiStore'
 import { deriveUIStateFromPhase } from '@renderer/logic/phaseUIMapping'
 import { canSave } from '@renderer/logic/saveControl'
 import { buildSaveData } from '@renderer/logic/buildSaveData'
-import type { PhaseState, GameState } from '@common/game-types'
+import { determineHintLevel } from '@renderer/logic/hintSystem'
+import type { PhaseState, GameState, HintMode } from '@common/game-types'
 import type { SearchState } from '@common/types/search'
+import type { HintLevel } from '@common/types/hint'
 import uiText from '@renderer/data/save-load-ui-text.json'
 
 /**
@@ -34,9 +36,32 @@ export function setupSubscriptions(): () => void {
     },
   )
 
+  const idleTimerInterval = setInterval(() => {
+    const { idleTimer, hint } = useUiStore.getState()
+    if (idleTimer.lastInteractionAt === 0) return
+
+    const idleSeconds = (Date.now() - idleTimer.lastInteractionAt) / 1000
+    const hintMode: HintMode = useGameStore.getState().hintMode
+    const newLevel: HintLevel = determineHintLevel(idleSeconds, hintMode)
+
+    if (newLevel !== idleTimer.currentHintLevel) {
+      useUiStore.setState(
+        { idleTimer: { ...idleTimer, currentHintLevel: newLevel } },
+        false,
+        'idleTimer/updateLevel',
+      )
+    }
+
+    if (newLevel > 0 && newLevel > idleTimer.currentHintLevel && !hint.isVisible) {
+      // ヒントレベルが上がった場合にヒント表示をトリガーする
+      // （実際のテキスト選択はエピソードデータが必要なため、レベル変化の通知のみ）
+    }
+  }, 1000)
+
   return () => {
     unsubPhase()
     unsubAutoSave()
+    clearInterval(idleTimerInterval)
   }
 }
 

@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { devtools, subscribeWithSelector } from 'zustand/middleware'
-import type { UIState, ErrorState } from '@common/types/ui'
+import type { UIState, ErrorState, HintDisplay } from '@common/types/ui'
 
 /** uiStore アクション型 */
 export interface UIActions {
@@ -9,6 +9,10 @@ export interface UIActions {
   setLoading: (isLoading: boolean) => void
   showToast: (message: string, durationMs?: number) => void
   hideToast: () => void
+  updateIdleTimer: (lastInteractionAt: number) => void
+  showHint: (text: string, type: HintDisplay['type']) => void
+  dismissHint: () => void
+  resetIdleTimer: () => void
 }
 
 export const initialUIState: UIState = {
@@ -55,6 +59,29 @@ export const useUiStore = create<UIState & UIActions>()(
       },
 
       hideToast: () => set({ toast: { message: '', isVisible: false } }, false, 'hideToast'),
+
+      updateIdleTimer: (lastInteractionAt: number) =>
+        set(
+          { idleTimer: { ...useUiStore.getState().idleTimer, lastInteractionAt } },
+          false,
+          'updateIdleTimer',
+        ),
+
+      showHint: (text: string, type: HintDisplay['type']) =>
+        set({ hint: { isVisible: true, text, type } }, false, 'showHint'),
+
+      dismissHint: () =>
+        set({ hint: { isVisible: false, text: '', type: 'idle' } }, false, 'dismissHint'),
+
+      resetIdleTimer: () =>
+        set(
+          {
+            idleTimer: { lastInteractionAt: Date.now(), currentHintLevel: 0 },
+            hint: { isVisible: false, text: '', type: 'idle' },
+          },
+          false,
+          'resetIdleTimer',
+        ),
     })),
     { name: 'uiStore' },
   ),
