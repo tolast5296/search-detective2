@@ -3,6 +3,7 @@ import { useUiStore } from '@renderer/stores/uiStore'
 import { useGameStore } from '@renderer/stores/gameStore'
 import { useSearchStore } from '@renderer/stores/searchStore'
 import { PeekingEffects } from '@renderer/components/layout/PeekingEffects'
+import { Toast } from '@renderer/components/common/Toast'
 import { TitleScreen } from '@renderer/components/layout/TitleScreen'
 import { EpisodeSelect } from '@renderer/components/layout/EpisodeSelect'
 import { SaveLoadScreen } from '@renderer/components/layout/SaveLoadScreen'
@@ -138,6 +139,7 @@ export function AppShell({ version }: AppShellProps): JSX.Element {
       <SaveLoadScreen isOpen={isSaveLoadOpen} onClose={handleSaveLoadClose} />
       <PeekingEffects />
       <OfuAnimation />
+      <Toast />
     </div>
   )
 }
