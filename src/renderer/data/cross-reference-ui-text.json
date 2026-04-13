@@ -1,0 +1,29 @@
+{
+  "header": {
+    "backButton": "← 戻る",
+    "modeLabels": {
+      "text": "テキスト対比"
+    },
+    "generateButton": "結果カード生成"
+  },
+  "footer": {
+    "matchLabel": "○",
+    "mismatchLabel": "×",
+    "unknownLabel": "△",
+    "unjudgedLabel": "未判定",
+    "completeButton": "照合完了"
+  },
+  "judgment": {
+    "match": "○一致",
+    "mismatch": "×不一致",
+    "unknown": "\u25b3\u4e0d\u660e"
+  },
+  "resultDialog": {
+    "title": "照合結果",
+    "addToBoard": "調査ボードに追加",
+    "close": "閉じる"
+  },
+  "diffHighlight": {
+    "tooltip": "差分箇所"
+  }
+}
