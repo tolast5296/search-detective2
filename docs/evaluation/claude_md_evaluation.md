@@ -129,7 +129,7 @@ CLAUDE.md は当初の「開発ルール集約文書」から、ドキュメン�
 **アクション:**
 1. `docs/document_map.md` を新規作成
 2. CLAUDE.md §1「ドキュメントマップ」（90行）を移動
-3. CLAUDE.md には1行のリンクのみ残す: `詳細は [docs/document_map.md](docs/document_map.md) を参照`
+3. CLAUDE.md には1行のリンクのみ残す: `詳細は [docs/document_map.md](../document_map.md) を参照`
 
 **効果:**
 - CLAUDE.md が200行（-31%）に削減
@@ -210,13 +210,13 @@ CLAUDE.md は当初の「開発ルール集約文書」から、ドキュメン�
 # 検索探偵パテ太郎
 
 ## 主要ドキュメント
-詳細は [docs/document_map.md](docs/document_map.md) を参照
+詳細は [docs/document_map.md](../document_map.md) を参照
 
 ## ロードマップ進捗
-詳細は [docs/design_roadmap.md](docs/design_roadmap.md) §6 を参照
+詳細は [docs/design_roadmap.md](../design_roadmap.md) §6 を参照
 
 ## GitHub Issue運用
-詳細は [docs/issue_management.md](docs/issue_management.md) を参照
+詳細は [docs/issue_management.md](../issue_management.md) を参照
 
 ## 言語
 - ドキュメント、コミットメッセージ、PR、レビューコメントはすべて日本語で記述すること
