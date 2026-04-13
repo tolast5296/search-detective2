@@ -1,0 +1,17 @@
+{
+  "dialogueBox": {
+    "narratorLabel": "ナレーション"
+  },
+  "choiceOverlay": {
+    "choicePrompt": "選択してください"
+  },
+  "novelControls": {
+    "advanceLabel": "送り",
+    "autoLabel": "オート",
+    "skipLabel": "スキップ",
+    "backlogLabel": "バックログ"
+  },
+  "novelOverlay": {
+    "phase3bBlurClass": "novel-overlay--blur"
+  }
+}
