@@ -83,6 +83,7 @@ scripts/
 ├── get_undecided_status.sh      — 未決定事項ステータス抽出
 ├── prepare_episode_edit.sh      — エピソード編集準備（上記の合成）
 ├── get_roadmap_progress.sh      — ロードマップ進捗確認・手戻り影響分析
+├── get_implementation_progress.sh — 実装フェーズ進捗確認（マイルストーン別・次の着手可能Issue）
 ├── check_file_size.sh           — ソースファイル行数チェック（200行/300行閾値）
 └── check_code.sh                — コード品質チェック一括実行（typecheck/lint/test/行数）
 ```
@@ -97,8 +98,9 @@ scripts/
 - .claude/skills/ — タスク別ガイド（エピソード設計、仕様書レビュー、Electron機能追加等）
 
 ### ロードマップ進捗
-- セッション開始時に `bash scripts/get_roadmap_progress.sh` を実行し、次の作業を特定すること
+- セッション開始時に `bash scripts/get_implementation_progress.sh` を実行し、実装フェーズの進捗と次の作業を確認すること
 - セッション開始時に `bash scripts/check_all.sh --quick` を実行し、設計書の整合性を確認すること
+- 実装フェーズの進捗管理は `docs/implementation_progress.md` で行う（運用ルールは `docs/issue_management.md` §8.4 参照）
 - 設計書の進捗管理は `docs/design_roadmap.md` の進捗トラッカーで行う
 - マイルストーン達成時はチェックボックスを更新してコミットすること
 - 完了済みPhaseの成果物を修正する場合は `bash scripts/get_roadmap_progress.sh --rework <Phase番号>` で影響範囲を確認し、影響を受けるマイルストーンをuncheckedに戻すこと

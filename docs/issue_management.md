@@ -257,11 +257,12 @@ Open → In Progress → Review → Closed
 - サマリーテーブルで全体の完了率を確認し、詳細セクションでIssue単位の進捗を追跡する
 - `design_roadmap.md` の進捗トラッカーと同じチェックリスト形式
 
-### 8.2 GitHub Milestones
+### 8.2 進捗確認コマンド
 
-- GitHubのMilestone機能でIssueをM0〜M9, E1〜E5に紐付ける
-- Milestone進捗バーで完了率を視覚的に確認できる
-- 完了したMilestoneはcloseする
+```bash
+bash scripts/get_implementation_progress.sh         # サマリー + 次の着手可能Issue
+bash scripts/get_implementation_progress.sh --next   # 次の着手可能Issueのみ
+```
 
 ### 8.3 定期確認
 
