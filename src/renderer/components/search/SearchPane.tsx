@@ -61,23 +61,27 @@ export function SearchPane({ visible }: SearchPaneProps): JSX.Element {
     }
   }, [currentEpisode, setRecords])
 
-  const handlePin = useCallback((field: string, value: string) => {
-    const { selectedRecord: record } = useSearchStore.getState()
-    if (!record) return
+  const addFactCard = useGameStore((s) => s.addFactCard)
 
-    const factCard: FactCard = {
-      id: crypto.randomUUID(),
-      category: fieldToCategory(field),
-      value,
-      sourceRecordId: record.managementId,
-      sourceField: field,
-      position: { x: 0, y: 0 },
-      isSelected: false,
-    }
+  const handlePin = useCallback(
+    (field: string, value: string) => {
+      const { selectedRecord: record } = useSearchStore.getState()
+      if (!record) return
 
-    // gameStore.addFactCard は #112 で実装予定。現時点ではスタブ出力。
-    console.log('[SearchPane] addFactCard stub:', factCard)
-  }, [])
+      const factCard: FactCard = {
+        id: crypto.randomUUID(),
+        category: fieldToCategory(field),
+        value,
+        sourceRecordId: record.managementId,
+        sourceField: field,
+        position: { x: 0, y: 0 },
+        isSelected: false,
+      }
+
+      addFactCard(factCard)
+    },
+    [addFactCard],
+  )
 
   if (!visible) return <></>
 

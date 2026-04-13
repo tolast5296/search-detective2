@@ -9,9 +9,11 @@ import type {
   CrossReferenceState,
   NovelState,
   HintMode,
+  FactCard,
 } from '@common/game-types'
 import type { EpisodeScript } from '@common/ipc-types'
 import { setLoadedScenes, findScene, resetLoadedScenes } from '@renderer/stores/novelSceneCache'
+import { validateFactCardAddition, snapToGrid } from '@renderer/logic/investigationBoard'
 
 /** gameStore アクション型 */
 export interface GameActions {
@@ -21,6 +23,12 @@ export interface GameActions {
   advanceLine: () => void
   selectChoice: (choiceId: string) => void
   setAutoMode: (enabled: boolean) => void
+  addFactCard: (card: FactCard) => { added: boolean; reason?: string }
+  removeFactCard: (cardId: string) => void
+  updateCardPosition: (cardId: string, position: { x: number; y: number }) => void
+  addConnection: (fromCardId: string, toCardId: string, label?: string) => void
+  removeConnection: (connectionId: string) => void
+  toggleBoardCollapse: () => void
 }
 
 const initialPhase: PhaseState = {
@@ -50,6 +58,7 @@ const initialInvestigationBoard: InvestigationBoardState = {
   factCards: [],
   connections: [],
   isReadOnly: false,
+  isCollapsed: false,
   canvasScrollPosition: { x: 0, y: 0 },
 }
 
@@ -178,6 +187,110 @@ export const useGameStore = create<GameState & GameActions>()(
           }),
           false,
           'setAutoMode',
+        )
+      },
+
+      addFactCard: (card: FactCard) => {
+        const { investigationBoard } = get()
+        const result = validateFactCardAddition(card, investigationBoard.factCards)
+        if (!result.valid) return { added: false, reason: result.reason }
+        const snapped = snapToGrid(card.position.x, card.position.y)
+        set(
+          {
+            investigationBoard: {
+              ...investigationBoard,
+              factCards: [...investigationBoard.factCards, { ...card, position: snapped }],
+            },
+          },
+          false,
+          'addFactCard',
+        )
+        return { added: true }
+      },
+
+      removeFactCard: (cardId: string) => {
+        const { investigationBoard } = get()
+        set(
+          {
+            investigationBoard: {
+              ...investigationBoard,
+              factCards: investigationBoard.factCards.filter((c) => c.id !== cardId),
+              connections: investigationBoard.connections.filter(
+                (conn) => conn.fromCardId !== cardId && conn.toCardId !== cardId,
+              ),
+            },
+          },
+          false,
+          'removeFactCard',
+        )
+      },
+
+      updateCardPosition: (cardId: string, position: { x: number; y: number }) => {
+        const { investigationBoard } = get()
+        const snapped = snapToGrid(position.x, position.y)
+        set(
+          {
+            investigationBoard: {
+              ...investigationBoard,
+              factCards: investigationBoard.factCards.map((c) =>
+                c.id === cardId ? { ...c, position: snapped } : c,
+              ),
+            },
+          },
+          false,
+          'updateCardPosition',
+        )
+      },
+
+      addConnection: (fromCardId: string, toCardId: string, label?: string) => {
+        const { investigationBoard } = get()
+        const id = `conn-${fromCardId}-${toCardId}`
+        const exists = investigationBoard.connections.some(
+          (conn) =>
+            (conn.fromCardId === fromCardId && conn.toCardId === toCardId) ||
+            (conn.fromCardId === toCardId && conn.toCardId === fromCardId),
+        )
+        if (exists) return
+        set(
+          {
+            investigationBoard: {
+              ...investigationBoard,
+              connections: [
+                ...investigationBoard.connections,
+                { id, fromCardId, toCardId, label: label ?? '' },
+              ],
+            },
+          },
+          false,
+          'addConnection',
+        )
+      },
+
+      removeConnection: (connectionId: string) => {
+        const { investigationBoard } = get()
+        set(
+          {
+            investigationBoard: {
+              ...investigationBoard,
+              connections: investigationBoard.connections.filter((c) => c.id !== connectionId),
+            },
+          },
+          false,
+          'removeConnection',
+        )
+      },
+
+      toggleBoardCollapse: () => {
+        const { investigationBoard } = get()
+        set(
+          {
+            investigationBoard: {
+              ...investigationBoard,
+              isCollapsed: !investigationBoard.isCollapsed,
+            },
+          },
+          false,
+          'toggleBoardCollapse',
         )
       },
     })),
