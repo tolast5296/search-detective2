@@ -1,0 +1,156 @@
+/* ==========================================================================
+ * SettingsPanel — 設定画面モーダル (SC-META-02)
+ * design_system.md §3.5 モーダル仕様準拠
+ * ========================================================================== */
+
+.settings-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(26, 26, 46, 0.4);
+  z-index: var(--z-modal-backdrop);
+}
+
+.settings-modal {
+  background: var(--color-bg-base);
+  border: var(--border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-modal);
+  max-width: 480px;
+  width: 90%;
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+
+.settings-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: var(--border-subtle);
+}
+
+.settings-modal__title {
+  font-family: var(--font-mincho);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-demibold);
+  line-height: var(--line-height-tight);
+}
+
+.settings-modal__close {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-base);
+  border-radius: var(--radius-button);
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+
+.settings-modal__close:hover {
+  background: rgba(26, 26, 46, 0.08);
+}
+
+/* ---------- Body ---------- */
+
+.settings-modal__body {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* ---------- Settings Items ---------- */
+
+.settings-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.settings-item__label {
+  font-family: var(--font-gothic);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-ink-secondary);
+  line-height: var(--line-height-tight);
+}
+
+.settings-item__slider-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.settings-item__value {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  min-width: 3.5em;
+  text-align: right;
+}
+
+/* ---------- Slider ---------- */
+
+.settings-slider {
+  flex: 1;
+  height: 4px;
+  appearance: none;
+  background: rgba(26, 26, 46, 0.15);
+  border-radius: var(--radius-pill);
+  outline: none;
+}
+
+.settings-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-ink-primary);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.settings-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.settings-slider:focus-visible {
+  outline: 2px solid var(--color-accent-ai);
+  outline-offset: 4px;
+}
+
+/* ---------- Hint Mode ---------- */
+
+.settings-item__hint-mode {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.settings-item__hint-current {
+  font-family: var(--font-gothic);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-ink-primary);
+}
+
+.settings-item__hint-description {
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-secondary);
+  line-height: var(--line-height-base);
+}
+
+/* ---------- Footer ---------- */
+
+.settings-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-3) var(--space-5) var(--space-4);
+  border-top: var(--border-subtle);
+}

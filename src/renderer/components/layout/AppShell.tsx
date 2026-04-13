@@ -7,8 +7,8 @@ import { Toast } from '@renderer/components/common/Toast'
 import { TitleScreen } from '@renderer/components/layout/TitleScreen'
 import { EpisodeSelect } from '@renderer/components/layout/EpisodeSelect'
 import { SaveLoadScreen } from '@renderer/components/layout/SaveLoadScreen'
+import { SettingsPanel } from '@renderer/components/layout/SettingsPanel'
 import { OfuAnimation } from '@renderer/components/layout/OfuAnimation'
-import titleUiText from '@renderer/data/title-ui-text.json'
 
 type AppScreen = 'title' | 'episode-select' | 'game'
 
@@ -26,12 +26,12 @@ const UNLOCKED_EPISODES = new Set([1])
 
 export function AppShell({ version }: AppShellProps): JSX.Element {
   const frameShadow = useUiStore((s) => s.frameShadow)
-  const showToast = useUiStore((s) => s.showToast)
   const currentSceneId = useGameStore((s) => s.novel.currentSceneId)
 
   const [screen, setScreen] = useState<AppScreen>('title')
   const [isTransitioning, setIsTransitioning] = useState(false)
   const [isSaveLoadOpen, setIsSaveLoadOpen] = useState(false)
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false)
 
   const hasEpisodeStarted = currentSceneId !== null
 
@@ -52,8 +52,8 @@ export function AppShell({ version }: AppShellProps): JSX.Element {
   }, [])
 
   const handleSettings = useCallback(() => {
-    showToast(titleUiText.titleScreen.settingsStub)
-  }, [showToast])
+    setIsSettingsOpen(true)
+  }, [])
 
   const handleQuit = useCallback(() => {
     window.api.quit()
@@ -137,6 +137,7 @@ export function AppShell({ version }: AppShellProps): JSX.Element {
     >
       {renderScreen()}
       <SaveLoadScreen isOpen={isSaveLoadOpen} onClose={handleSaveLoadClose} />
+      <SettingsPanel isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
       <PeekingEffects />
       <OfuAnimation />
       <Toast />
