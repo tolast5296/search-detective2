@@ -149,13 +149,67 @@ export interface CrossReferenceState {
   completedResults: CrossReferenceResultCard[]
 }
 
+/** 反論フェーズ状態遷移（rebuttal_phase.md §1.4） */
+export type RebuttalPhase =
+  | 'idle'
+  | 'npc-assertion'
+  | 'claim-selection'
+  | 'evidence-presentation'
+  | 'judging'
+  | 'success-animation'
+  | 'wrong-feedback'
+  | 'cooperative-expansion'
+  | 'ofu-trigger'
+
+/** 反論フェーズイベント（rebuttal_phase.md §1.4） */
+export type RebuttalEvent =
+  | 'story-trigger'
+  | 'text-complete'
+  | 'claim-selected'
+  | 'evidence-presented'
+  | 'correct'
+  | 'wrong'
+  | 'hint-confirmed'
+  | 'animation-complete'
+
+/** 矛盾候補ハイライト（rebuttal_phase.md §2） */
+export interface ClaimHighlight {
+  id: string
+  text: string
+  isCorrect: boolean
+  isDisabled: boolean
+}
+
+/** 証拠要件定義（rebuttal_phase.md §2） */
+export interface EvidenceRequirement {
+  mode: 'single' | 'compound'
+  requiredCardIds: string[]
+  partialMatch?: boolean
+}
+
+/** ヒントレベル（rebuttal_phase.md §4-§5） */
+export type HintLevel = 0 | 1 | 2 | 3
+
+/** 反論フェーズ設定（エピソードJSONで定義） */
+export interface RebuttalConfig {
+  npcClaimText: string
+  claims: ClaimHighlight[]
+  evidenceRequirement: EvidenceRequirement
+  hintTexts: string[]
+  cooperativeText: string
+}
+
 /** 反論フェーズ状態（state_management.md §4.1） */
 export interface RebuttalState {
+  phase: RebuttalPhase
   npcClaimText: string
-  contradictionSegments: string[]
-  selectedContradictionIndex: number | null
+  claims: ClaimHighlight[]
+  selectedClaimId: string | null
   evidenceTray: string[]
+  evidenceRequirement: EvidenceRequirement
   wrongAttempts: number
+  hintTexts: string[]
+  cooperativeText: string
 }
 
 /** 探偵評価メトリクス [Extended]（state_management.md §4.1） */
