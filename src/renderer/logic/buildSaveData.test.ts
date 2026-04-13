@@ -26,11 +26,18 @@ function createGameState(overrides?: Partial<GameState>): GameState {
       isCollapsed: false,
       canvasScrollPosition: { x: 0, y: 0 },
     },
+    novel: {
+      currentSceneId: null,
+      currentLineIndex: 0,
+      isAutoMode: false,
+      dialogueHistory: [],
+    },
     hypotheses: { hypotheses: [], eliminatedStack: [], isDisabled: false },
     crossReference: { activeSession: null, completedResults: [] },
     activeRebuttal: null,
     evaluation: null,
     hintMode: 'partner',
+    sessionStartTime: null,
     ...overrides,
   }
 }

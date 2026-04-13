@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest'
 import { useGameStore, _resetLoadedScenes } from './gameStore'
 import type { PhaseState } from '@common/game-types'
 
@@ -58,6 +58,10 @@ describe('gameStore', () => {
 
     it('hintMode が partner で初期化される', () => {
       expect(useGameStore.getState().hintMode).toBe('partner')
+    })
+
+    it('sessionStartTime が null で初期化される', () => {
+      expect(useGameStore.getState().sessionStartTime).toBeNull()
     })
 
     it('novel が null/0/false/空配列で初期化される', () => {
@@ -434,6 +438,74 @@ describe('gameStore', () => {
       expect(useGameStore.getState().hypotheses.isDisabled).toBe(true)
       useGameStore.getState().setHypothesesDisabled(false)
       expect(useGameStore.getState().hypotheses.isDisabled).toBe(false)
+    })
+  })
+
+  describe('startSession', () => {
+    it('sessionStartTime に現在時刻を記録する', () => {
+      const now = 1700000000000
+      vi.spyOn(Date, 'now').mockReturnValue(now)
+
+      useGameStore.getState().startSession()
+      expect(useGameStore.getState().sessionStartTime).toBe(now)
+
+      vi.restoreAllMocks()
+    })
+  })
+
+  describe('pauseSession', () => {
+    afterEach(() => {
+      vi.restoreAllMocks()
+    })
+
+    it('経過時間を playTimeSeconds に加算し sessionStartTime をリセットする', () => {
+      const startTime = 1700000000000
+      const pauseTime = 1700000005000 // 5秒後
+      vi.spyOn(Date, 'now').mockReturnValue(startTime)
+      useGameStore.getState().startSession()
+
+      vi.spyOn(Date, 'now').mockReturnValue(pauseTime)
+      useGameStore.getState().pauseSession()
+
+      const state = useGameStore.getState()
+      expect(state.progress.playTimeSeconds).toBe(5)
+      expect(state.sessionStartTime).toBeNull()
+    })
+
+    it('sessionStartTime が null の場合は何もしない', () => {
+      useGameStore.getState().pauseSession()
+      expect(useGameStore.getState().progress.playTimeSeconds).toBe(0)
+      expect(useGameStore.getState().sessionStartTime).toBeNull()
+    })
+
+    it('既存のプレイ時間に加算される', () => {
+      useGameStore.setState({
+        progress: { ...useGameStore.getState().progress, playTimeSeconds: 100 },
+      })
+
+      const startTime = 1700000000000
+      const pauseTime = 1700000010000 // 10秒後
+      vi.spyOn(Date, 'now').mockReturnValue(startTime)
+      useGameStore.getState().startSession()
+
+      vi.spyOn(Date, 'now').mockReturnValue(pauseTime)
+      useGameStore.getState().pauseSession()
+
+      expect(useGameStore.getState().progress.playTimeSeconds).toBe(110)
+    })
+  })
+
+  describe('resetEpisode のプレイ時間リセット', () => {
+    it('sessionStartTime がリセットされる', () => {
+      vi.spyOn(Date, 'now').mockReturnValue(1700000000000)
+      useGameStore.getState().startSession()
+      expect(useGameStore.getState().sessionStartTime).not.toBeNull()
+
+      useGameStore.getState().resetEpisode(2)
+      expect(useGameStore.getState().sessionStartTime).toBeNull()
+      expect(useGameStore.getState().progress.playTimeSeconds).toBe(0)
+
+      vi.restoreAllMocks()
     })
   })
 
