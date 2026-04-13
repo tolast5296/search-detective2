@@ -178,6 +178,34 @@ describe('uiStore', () => {
     })
   })
 
+  describe('triggerOfu', () => {
+    it('O1 ステージを設定できる', () => {
+      useUiStore.setState({ offuStage: null })
+      useUiStore.getState().triggerOfu('O1')
+      expect(useUiStore.getState().offuStage).toBe('O1')
+    })
+
+    it('O2 ステージを設定できる', () => {
+      useUiStore.setState({ offuStage: null })
+      useUiStore.getState().triggerOfu('O2')
+      expect(useUiStore.getState().offuStage).toBe('O2')
+    })
+
+    it('O3 ステージを設定できる', () => {
+      useUiStore.setState({ offuStage: null })
+      useUiStore.getState().triggerOfu('O3')
+      expect(useUiStore.getState().offuStage).toBe('O3')
+    })
+  })
+
+  describe('clearOfuStage', () => {
+    it('offuStage を null にリセットする', () => {
+      useUiStore.setState({ offuStage: 'O2' })
+      useUiStore.getState().clearOfuStage()
+      expect(useUiStore.getState().offuStage).toBeNull()
+    })
+  })
+
   describe('セーブ対象外の確認', () => {
     it('初期状態に戻せる（ロード時のデフォルト初期化を想定）', () => {
       // 状態を変更

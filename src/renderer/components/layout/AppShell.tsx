@@ -6,6 +6,7 @@ import { PeekingEffects } from '@renderer/components/layout/PeekingEffects'
 import { TitleScreen } from '@renderer/components/layout/TitleScreen'
 import { EpisodeSelect } from '@renderer/components/layout/EpisodeSelect'
 import { SaveLoadScreen } from '@renderer/components/layout/SaveLoadScreen'
+import { OfuAnimation } from '@renderer/components/layout/OfuAnimation'
 import titleUiText from '@renderer/data/title-ui-text.json'
 
 type AppScreen = 'title' | 'episode-select' | 'game'
@@ -136,6 +137,7 @@ export function AppShell({ version }: AppShellProps): JSX.Element {
       {renderScreen()}
       <SaveLoadScreen isOpen={isSaveLoadOpen} onClose={handleSaveLoadClose} />
       <PeekingEffects />
+      <OfuAnimation />
     </div>
   )
 }

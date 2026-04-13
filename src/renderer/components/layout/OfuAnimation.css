@@ -1,0 +1,123 @@
+/* ==========================================================================
+ * OfuAnimation — おっふ演出 CSS
+ * phase_transitions.md §2.3 / §6.2 / brand_concept.md §3.10.8 準拠
+ * 禁止: パーティクル・レンズフレア・3D回転（design_system.md §6.6）
+ * ========================================================================== */
+
+/* ---------- O1: 画面全体の歪み + UI枠の震え（160ms） ---------- */
+@keyframes ofu-screen-distort {
+  0% {
+    transform: skewX(0deg) translateX(0);
+  }
+  16.7% {
+    transform: skewX(2deg) translateX(2px);
+  }
+  33.3% {
+    transform: skewX(1.5deg) translateX(-2px);
+  }
+  50% {
+    transform: skewX(1deg) translateX(2px);
+  }
+  66.7% {
+    transform: skewX(0.5deg) translateX(-2px);
+  }
+  83.3% {
+    transform: skewX(0.2deg) translateX(2px);
+  }
+  100% {
+    transform: skewX(0deg) translateX(0);
+  }
+}
+
+/* ---------- O2: アバターパルス拡大（240ms） ---------- */
+@keyframes ofu-avatar-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ---------- O3: 立ち絵シルエットフラッシュ（800ms） ---------- */
+@keyframes ofu-portrait-flash {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- O3: ホワイトアウト（800ms） ---------- */
+@keyframes ofu-whiteout {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- app-shell への歪み適用 ---------- */
+.app-shell[data-ofu-active] {
+  animation: ofu-screen-distort var(--duration-fast, 160ms)
+    var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* ---------- O2 アバターパルス ---------- */
+.ofu-avatar-pulse {
+  position: absolute;
+  bottom: 80px;
+  left: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--color-accent-ai, #2e5077);
+  opacity: 0;
+  animation: ofu-avatar-pulse var(--duration-base, 240ms)
+    var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+  animation-delay: var(--duration-fast, 160ms);
+  animation-fill-mode: both;
+}
+
+/* ---------- O3 ホワイトアウトオーバーレイ ---------- */
+.ofu-whiteout {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.6);
+  opacity: 0;
+  animation: ofu-whiteout var(--duration-deliberate, 800ms)
+    var(--ease-decelerate, cubic-bezier(0, 0, 0, 1));
+  animation-delay: 400ms;
+  animation-fill-mode: both;
+}
+
+/* ---------- O3 立ち絵シルエット ---------- */
+.ofu-portrait-flash {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 180px;
+  height: 280px;
+  border-radius: 50% 50% 5% 5%;
+  background-color: var(--color-ink-primary, #1a1a2e);
+  opacity: 0;
+  animation: ofu-portrait-flash var(--duration-deliberate, 800ms)
+    var(--ease-decelerate, cubic-bezier(0, 0, 0, 1));
+  animation-delay: 400ms;
+  animation-fill-mode: both;
+}
