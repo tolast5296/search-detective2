@@ -16,7 +16,13 @@ jobs:
       - name: PR本文にCloses/Fixes #番号が含まれているか確認
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
+          # docs: / chore: で始まるPRはIssue紐付け不要（Issueに対応しない作業のため）
+          if echo "$PR_TITLE" | grep -qPi '^\s*(docs|chore):'; then
+            echo "✅ docs/chore PRのため Issue紐付けチェックをスキップします"
+            exit 0
+          fi
           if [ -z "$PR_BODY" ]; then
             echo "::error::PR本文が空です。Closes #<Issue番号> を記載してください。"
             exit 1
