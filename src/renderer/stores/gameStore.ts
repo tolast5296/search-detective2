@@ -7,13 +7,18 @@ import type {
   InvestigationBoardState,
   HypothesisState,
   CrossReferenceState,
+  CrossReferenceRow,
   NovelState,
   HintMode,
   FactCard,
+  ComparisonDefinition,
+  ComparisonAnswer,
+  JudgmentMark,
 } from '@common/game-types'
 import type { EpisodeScript } from '@common/ipc-types'
 import { setLoadedScenes, findScene, resetLoadedScenes } from '@renderer/stores/novelSceneCache'
 import { validateFactCardAddition, snapToGrid } from '@renderer/logic/investigationBoard'
+import { buildComparisonRows, generateResultCard } from '@renderer/logic/crossReference'
 
 /** gameStore アクション型 */
 export interface GameActions {
@@ -29,6 +34,14 @@ export interface GameActions {
   addConnection: (fromCardId: string, toCardId: string, label?: string) => void
   removeConnection: (connectionId: string) => void
   toggleBoardCollapse: () => void
+  startCrossReference: (
+    sourceA: FactCard,
+    sourceB: FactCard,
+    comparisonDef: ComparisonDefinition,
+  ) => void
+  setRowJudgment: (rowId: string, judgment: ComparisonAnswer) => void
+  completeCrossReference: (resultCardId: string) => void
+  closeCrossReference: () => void
 }
 
 const initialPhase: PhaseState = {
@@ -291,6 +304,113 @@ export const useGameStore = create<GameState & GameActions>()(
           },
           false,
           'toggleBoardCollapse',
+        )
+      },
+
+      startCrossReference: (
+        sourceA: FactCard,
+        sourceB: FactCard,
+        comparisonDef: ComparisonDefinition,
+      ) => {
+        const compRows = buildComparisonRows(sourceA, sourceB, comparisonDef)
+        const rows: CrossReferenceRow[] = compRows.map((r) => ({
+          fieldName: r.fieldLabel,
+          leftValue: r.valueA,
+          rightValue: r.valueB,
+          judgment: null,
+        }))
+        set(
+          {
+            crossReference: {
+              ...get().crossReference,
+              activeSession: {
+                mode: 'text' as const,
+                leftRecordId: sourceA.sourceRecordId,
+                rightRecordId: sourceB.sourceRecordId,
+                rows,
+              },
+            },
+          },
+          false,
+          'startCrossReference',
+        )
+      },
+
+      setRowJudgment: (rowId: string, judgment: ComparisonAnswer) => {
+        const { crossReference } = get()
+        if (!crossReference.activeSession) return
+
+        const markMap: Record<ComparisonAnswer, JudgmentMark> = {
+          match: '○',
+          mismatch: '×',
+          unknown: '△',
+        }
+        const mark = markMap[judgment]
+
+        const updatedRows = crossReference.activeSession.rows.map((row, index) =>
+          String(index) === rowId || row.fieldName === rowId ? { ...row, judgment: mark } : row,
+        )
+        set(
+          {
+            crossReference: {
+              ...crossReference,
+              activeSession: {
+                ...crossReference.activeSession,
+                rows: updatedRows,
+              },
+            },
+          },
+          false,
+          'setRowJudgment',
+        )
+      },
+
+      completeCrossReference: (resultCardId: string) => {
+        const { crossReference } = get()
+        if (!crossReference.activeSession) return
+
+        const judgments = crossReference.activeSession.rows
+          .filter(
+            (r): r is CrossReferenceRow & { judgment: NonNullable<JudgmentMark> } =>
+              r.judgment !== null,
+          )
+          .map((r, index) => {
+            const markToAnswer: Record<string, ComparisonAnswer> = {
+              '○': 'match',
+              '×': 'mismatch',
+              '△': 'unknown',
+            }
+            return {
+              rowId: String(index),
+              judgment: markToAnswer[r.judgment] as ComparisonAnswer,
+              isCorrect: true,
+            }
+          })
+
+        const resultCard = generateResultCard(crossReference.activeSession, judgments, resultCardId)
+
+        set(
+          {
+            crossReference: {
+              activeSession: null,
+              completedResults: [...crossReference.completedResults, resultCard],
+            },
+          },
+          false,
+          'completeCrossReference',
+        )
+      },
+
+      closeCrossReference: () => {
+        set(
+          (state) => ({
+            crossReference: {
+              ...state.crossReference,
+              activeSession: null,
+            },
+          }),
+          false,
+          'closeCrossReference',
         )
       },
     })),
