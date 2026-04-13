@@ -1,5 +1,6 @@
 import { useUiStore } from '@renderer/stores/uiStore'
 import { PeekingEffects } from '@renderer/components/layout/PeekingEffects'
+import { Toast } from '@renderer/components/common/Toast'
 
 interface AppShellProps {
   version: string
@@ -29,6 +30,7 @@ export function AppShell({ version }: AppShellProps): JSX.Element {
         {version && <span className="app-version">v{version}</span>}
       </footer>
       <PeekingEffects />
+      <Toast />
     </div>
   )
 }
