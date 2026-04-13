@@ -1,0 +1,39 @@
+{
+  "titleScreen": {
+    "gameTitle": "検索探偵パテ太郎",
+    "menuItems": {
+      "newGame": "はじめから",
+      "continueGame": "つづきから",
+      "settings": "設定",
+      "quit": "終了"
+    },
+    "settingsStub": "準備中"
+  },
+  "episodeSelect": {
+    "heading": "エピソード選択",
+    "backButton": "← 戻る",
+    "lockedLabel": "???",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "看板娘の名前"
+      },
+      {
+        "number": 2,
+        "title": "二番煎じの味"
+      },
+      {
+        "number": 3,
+        "title": "聞きたかった答え"
+      },
+      {
+        "number": 4,
+        "title": "もうひとつの顔"
+      },
+      {
+        "number": 5,
+        "title": "消えない名前"
+      }
+    ]
+  }
+}

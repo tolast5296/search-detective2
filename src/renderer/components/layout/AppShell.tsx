@@ -1,5 +1,14 @@
+import { useState, useCallback } from 'react'
 import { useUiStore } from '@renderer/stores/uiStore'
+import { useGameStore } from '@renderer/stores/gameStore'
+import { useSearchStore } from '@renderer/stores/searchStore'
 import { PeekingEffects } from '@renderer/components/layout/PeekingEffects'
+import { TitleScreen } from '@renderer/components/layout/TitleScreen'
+import { EpisodeSelect } from '@renderer/components/layout/EpisodeSelect'
+import { SaveLoadScreen } from '@renderer/components/layout/SaveLoadScreen'
+import titleUiText from '@renderer/data/title-ui-text.json'
+
+type AppScreen = 'title' | 'episode-select' | 'game'
 
 interface AppShellProps {
   version: string
@@ -10,8 +19,108 @@ const FRAME_SHADOW_STYLES: Record<'normal' | 'strong', string> = {
   strong: 'inset 0 0 80px rgba(0, 0, 0, 0.25)',
 }
 
+/** MVP: 第1話のみ解放済み */
+const UNLOCKED_EPISODES = new Set([1])
+
 export function AppShell({ version }: AppShellProps): JSX.Element {
   const frameShadow = useUiStore((s) => s.frameShadow)
+  const showToast = useUiStore((s) => s.showToast)
+  const currentSceneId = useGameStore((s) => s.novel.currentSceneId)
+
+  const [screen, setScreen] = useState<AppScreen>('title')
+  const [isTransitioning, setIsTransitioning] = useState(false)
+  const [isSaveLoadOpen, setIsSaveLoadOpen] = useState(false)
+
+  const hasEpisodeStarted = currentSceneId !== null
+
+  const transitionTo = useCallback((target: AppScreen) => {
+    setIsTransitioning(true)
+    setTimeout(() => {
+      setScreen(target)
+      setIsTransitioning(false)
+    }, 800) // --duration-deliberate
+  }, [])
+
+  const handleNewGame = useCallback(() => {
+    setScreen('episode-select')
+  }, [])
+
+  const handleContinue = useCallback(() => {
+    setIsSaveLoadOpen(true)
+  }, [])
+
+  const handleSettings = useCallback(() => {
+    showToast(titleUiText.titleScreen.settingsStub)
+  }, [showToast])
+
+  const handleQuit = useCallback(() => {
+    window.api.quit()
+  }, [])
+
+  const handleSelectEpisode = useCallback(
+    (episodeNumber: number) => {
+      useGameStore.getState().resetEpisode(episodeNumber as 1 | 2 | 3 | 4 | 5)
+
+      window.api.episodeLoad(episodeNumber).then((result) => {
+        if (result.success) {
+          const data = result.data
+          useSearchStore.getState().setRecords(data.records)
+          useGameStore.getState().loadScript(data.script)
+          transitionTo('game')
+        }
+      })
+    },
+    [transitionTo],
+  )
+
+  const handleBackToTitle = useCallback(() => {
+    setScreen('title')
+  }, [])
+
+  const handleSaveLoadClose = useCallback(() => {
+    setIsSaveLoadOpen(false)
+    // ロード成功時はゲーム画面に遷移
+    if (useGameStore.getState().novel.currentSceneId !== null && screen === 'title') {
+      transitionTo('game')
+    }
+  }, [screen, transitionTo])
+
+  const renderScreen = (): JSX.Element => {
+    // エピソードがロード済みでゲーム画面の場合
+    if (screen === 'game' && hasEpisodeStarted) {
+      return (
+        <>
+          <header className="app-header">
+            <h1>検索探偵パテ太郎</h1>
+          </header>
+          <main className="app-main">{/* M1以降でfeatureコンポーネントを配置 */}</main>
+          <footer className="app-footer">
+            {version && <span className="app-version">v{version}</span>}
+          </footer>
+        </>
+      )
+    }
+
+    if (screen === 'episode-select') {
+      return (
+        <EpisodeSelect
+          unlockedEpisodes={UNLOCKED_EPISODES}
+          onSelectEpisode={handleSelectEpisode}
+          onBack={handleBackToTitle}
+        />
+      )
+    }
+
+    // デフォルト: タイトル画面
+    return (
+      <TitleScreen
+        onNewGame={handleNewGame}
+        onContinue={handleContinue}
+        onSettings={handleSettings}
+        onQuit={handleQuit}
+      />
+    )
+  }
 
   return (
     <div
@@ -19,15 +128,13 @@ export function AppShell({ version }: AppShellProps): JSX.Element {
       style={{
         boxShadow: FRAME_SHADOW_STYLES[frameShadow],
         transition: 'box-shadow 400ms cubic-bezier(0.2, 0, 0, 1)',
+        opacity: isTransitioning ? 0 : 1,
+        transitionProperty: 'box-shadow, opacity',
+        transitionDuration: '400ms, 800ms',
       }}
     >
-      <header className="app-header">
-        <h1>検索探偵パテ太郎</h1>
-      </header>
-      <main className="app-main">{/* M1以降でfeatureコンポーネントを配置 */}</main>
-      <footer className="app-footer">
-        {version && <span className="app-version">v{version}</span>}
-      </footer>
+      {renderScreen()}
+      <SaveLoadScreen isOpen={isSaveLoadOpen} onClose={handleSaveLoadClose} />
       <PeekingEffects />
     </div>
   )
