@@ -36,9 +36,9 @@ jobs:
             exit 1
           fi
 
-  ci:
+  typecheck:
+    name: 型チェック
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
 
@@ -57,8 +57,82 @@ jobs:
       - name: 型チェック
         run: pnpm typecheck
 
+  lint:
+    name: リント
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: 依存関係インストール
+        run: pnpm install --frozen-lockfile
+
       - name: リント
         run: pnpm lint
 
+  test:
+    name: テスト
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: 依存関係インストール
+        run: pnpm install --frozen-lockfile
+
       - name: テスト
         run: pnpm test
+
+  build:
+    name: ビルド
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: 依存関係インストール
+        run: pnpm install --frozen-lockfile
+
+      - name: ビルド
+        run: pnpm build
+
+  ci:
+    if: always()
+    needs: [check-issue-link, typecheck, lint, test, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: 全ジョブの結果を検証
+        run: |
+          # check-issue-link は push イベント時にスキップされるため skipped を許容
+          results=("${{ needs.check-issue-link.result }}" "${{ needs.typecheck.result }}" "${{ needs.lint.result }}" "${{ needs.test.result }}" "${{ needs.build.result }}")
+          for r in "${results[@]}"; do
+            if [[ "$r" != "success" && "$r" != "skipped" ]]; then
+              echo "::error::ジョブが失敗しました: $r"
+              exit 1
+            fi
+          done
+          echo "✅ 全ジョブが成功しました"

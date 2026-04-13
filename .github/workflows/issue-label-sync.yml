@@ -64,8 +64,8 @@ jobs:
                   });
                   console.log(`Issue #${issueNumber}: status:review を付与`);
                 }
-              } else if (action === 'closed' && !prMerged) {
-                // PRがマージされずにクローズ → status:review を外す（Issueを再び着手可能にする）
+              } else if (action === 'closed') {
+                // PRクローズ（マージ・未マージ問わず）→ status:review を外す
                 if (currentLabels.includes('status:review')) {
                   await github.rest.issues.removeLabel({
                     owner: context.repo.owner,
@@ -73,8 +73,8 @@ jobs:
                     issue_number: issueNumber,
                     name: 'status:review',
                   });
-                  console.log(`Issue #${issueNumber}: PRクローズ（未マージ）のため status:review を削除`);
+                  const reason = prMerged ? 'マージ完了' : '未マージクローズ';
+                  console.log(`Issue #${issueNumber}: ${reason}のため status:review を削除`);
                 }
               }
-              // PRマージ時はGitHubがIssueを自動クローズするため、ラベル操作は不要
             }
