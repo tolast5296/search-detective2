@@ -26,7 +26,7 @@ function createGameState(overrides?: Partial<GameState>): GameState {
       isCollapsed: false,
       canvasScrollPosition: { x: 0, y: 0 },
     },
-    hypotheses: { hypotheses: [], eliminatedStack: [] },
+    hypotheses: { hypotheses: [], eliminatedStack: [], isDisabled: false },
     crossReference: { activeSession: null, completedResults: [] },
     activeRebuttal: null,
     evaluation: null,

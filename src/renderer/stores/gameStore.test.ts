@@ -307,6 +307,136 @@ describe('gameStore', () => {
     })
   })
 
+  describe('initializeHypotheses', () => {
+    const hypotheses = [
+      {
+        id: 'h-1',
+        episodeId: 1,
+        text: '自分の店のための手続き',
+        status: 'candidate' as const,
+      },
+      {
+        id: 'h-2',
+        episodeId: 1,
+        text: '計画的な乗っ取り',
+        status: 'candidate' as const,
+      },
+      {
+        id: 'h-3',
+        episodeId: 1,
+        text: '暖簾分け',
+        status: 'locked' as const,
+        unlockCondition: { requiredEvidenceIds: ['ev-gap'] },
+      },
+    ]
+
+    it('仮説カード配列を初期化できる', () => {
+      useGameStore.getState().initializeHypotheses(hypotheses)
+      const state = useGameStore.getState().hypotheses
+      expect(state.hypotheses).toHaveLength(3)
+      expect(state.eliminatedStack).toEqual([])
+      expect(state.isDisabled).toBe(false)
+    })
+  })
+
+  describe('eliminateHypothesis', () => {
+    const pairings = [
+      { factCardRecordId: 'R-TM1-02', factCardField: 'goodsList', hypothesisId: 'h-1' },
+    ]
+
+    beforeEach(() => {
+      useGameStore.getState().initializeHypotheses([
+        { id: 'h-1', episodeId: 1, text: '仮説1', status: 'candidate' },
+        { id: 'h-2', episodeId: 1, text: '仮説2', status: 'candidate' },
+        { id: 'h-3', episodeId: 1, text: '仮説3', status: 'locked' },
+      ])
+      useGameStore.getState().addFactCard({
+        id: 'fc-1',
+        category: 'claim',
+        value: '指定商品',
+        sourceRecordId: 'R-TM1-02',
+        sourceField: 'goodsList',
+        position: { x: 0, y: 0 },
+        isSelected: false,
+      })
+    })
+
+    it('正しいペアリングで仮説を消去できる', () => {
+      const result = useGameStore.getState().eliminateHypothesis('h-1', 'fc-1', pairings)
+      expect(result.eliminated).toBe(true)
+
+      const state = useGameStore.getState().hypotheses
+      const h1 = state.hypotheses.find((h) => h.id === 'h-1')
+      expect(h1?.status).toBe('eliminated')
+      expect(h1?.eliminatedByCardId).toBe('fc-1')
+      expect(state.eliminatedStack).toEqual(['h-1'])
+    })
+
+    it('誤ったペアリングでは消去されない', () => {
+      const result = useGameStore.getState().eliminateHypothesis('h-2', 'fc-1', pairings)
+      expect(result.eliminated).toBe(false)
+      expect(result.reason).toBe('wrong_pairing')
+    })
+
+    it('存在しないカードIDでは消去されない', () => {
+      const result = useGameStore.getState().eliminateHypothesis('h-1', 'nonexistent', pairings)
+      expect(result.eliminated).toBe(false)
+      expect(result.reason).toBe('card_not_found')
+    })
+  })
+
+  describe('unlockHypothesis', () => {
+    it('ロック仮説をcandidateに遷移できる', () => {
+      useGameStore
+        .getState()
+        .initializeHypotheses([{ id: 'h-3', episodeId: 1, text: '暖簾分け', status: 'locked' }])
+      useGameStore.getState().unlockHypothesis('h-3')
+      const h3 = useGameStore.getState().hypotheses.hypotheses.find((h) => h.id === 'h-3')
+      expect(h3?.status).toBe('candidate')
+    })
+  })
+
+  describe('checkAndUnlockHypotheses', () => {
+    it('条件充足した仮説のIDリストを返す', () => {
+      useGameStore.getState().initializeHypotheses([
+        {
+          id: 'h-3',
+          episodeId: 1,
+          text: '暖簾分け',
+          status: 'locked',
+          unlockCondition: { requiredEvidenceIds: ['ev-gap'] },
+        },
+      ])
+      const unlocked = useGameStore.getState().checkAndUnlockHypotheses(['ev-gap'])
+      expect(unlocked).toEqual(['h-3'])
+      const h3 = useGameStore.getState().hypotheses.hypotheses.find((h) => h.id === 'h-3')
+      expect(h3?.status).toBe('candidate')
+    })
+
+    it('条件未充足の場合は空配列を返す', () => {
+      useGameStore.getState().initializeHypotheses([
+        {
+          id: 'h-3',
+          episodeId: 1,
+          text: '暖簾分け',
+          status: 'locked',
+          unlockCondition: { requiredEvidenceIds: ['ev-gap'] },
+        },
+      ])
+      const unlocked = useGameStore.getState().checkAndUnlockHypotheses(['ev-other'])
+      expect(unlocked).toEqual([])
+    })
+  })
+
+  describe('setHypothesesDisabled', () => {
+    it('仮説パネルのdisabled状態を制御できる', () => {
+      useGameStore.getState().setHypothesesDisabled(true)
+      expect(useGameStore.getState().hypotheses.isDisabled).toBe(true)
+      useGameStore.getState().setHypothesesDisabled(false)
+      expect(useGameStore.getState().hypotheses.isDisabled).toBe(false)
+    })
+  })
+
   describe('getState / setState によるシリアライズ互換性', () => {
     it('getState() でプレーンオブジェクトを取得できる', () => {
       const state = useGameStore.getState()

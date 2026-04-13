@@ -6,11 +6,13 @@ import type {
   EpisodeProgressState,
   InvestigationBoardState,
   HypothesisState,
+  HypothesisCard,
   CrossReferenceState,
   CrossReferenceRow,
   NovelState,
   HintMode,
   FactCard,
+  EliminationPairing,
   ComparisonDefinition,
   ComparisonAnswer,
   JudgmentMark,
@@ -19,6 +21,7 @@ import type { EpisodeScript } from '@common/ipc-types'
 import { setLoadedScenes, findScene, resetLoadedScenes } from '@renderer/stores/novelSceneCache'
 import { validateFactCardAddition, snapToGrid } from '@renderer/logic/investigationBoard'
 import { buildComparisonRows, generateResultCard } from '@renderer/logic/crossReference'
+import { validateElimination, checkLockRelease } from '@renderer/logic/hypothesisElimination'
 
 /** gameStore アクション型 */
 export interface GameActions {
@@ -34,6 +37,15 @@ export interface GameActions {
   addConnection: (fromCardId: string, toCardId: string, label?: string) => void
   removeConnection: (connectionId: string) => void
   toggleBoardCollapse: () => void
+  initializeHypotheses: (hypotheses: HypothesisCard[]) => void
+  eliminateHypothesis: (
+    hypothesisId: string,
+    factCardId: string,
+    correctPairings: EliminationPairing[],
+  ) => { eliminated: boolean; reason?: string }
+  unlockHypothesis: (hypothesisId: string) => void
+  checkAndUnlockHypotheses: (discoveredEvidence: string[]) => string[]
+  setHypothesesDisabled: (disabled: boolean) => void
   startCrossReference: (
     sourceA: FactCard,
     sourceB: FactCard,
@@ -78,6 +90,7 @@ const initialInvestigationBoard: InvestigationBoardState = {
 const initialHypotheses: HypothesisState = {
   hypotheses: [],
   eliminatedStack: [],
+  isDisabled: false,
 }
 
 const initialCrossReference: CrossReferenceState = {
@@ -305,6 +318,97 @@ export const useGameStore = create<GameState & GameActions>()(
           false,
           'toggleBoardCollapse',
         )
+      },
+
+      initializeHypotheses: (hypotheses: HypothesisCard[]) => {
+        set(
+          {
+            hypotheses: {
+              hypotheses,
+              eliminatedStack: [],
+              isDisabled: false,
+            },
+          },
+          false,
+          'initializeHypotheses',
+        )
+      },
+
+      eliminateHypothesis: (
+        hypothesisId: string,
+        factCardId: string,
+        correctPairings: EliminationPairing[],
+      ) => {
+        const { hypotheses, investigationBoard } = get()
+        const hypothesis = hypotheses.hypotheses.find((h) => h.id === hypothesisId)
+        if (!hypothesis) return { eliminated: false, reason: 'not_found' }
+
+        const factCard = investigationBoard.factCards.find((c) => c.id === factCardId)
+        if (!factCard) return { eliminated: false, reason: 'card_not_found' }
+
+        const result = validateElimination(factCard, hypothesis, correctPairings)
+        if (!result.valid) return { eliminated: false, reason: result.reason }
+
+        set(
+          {
+            hypotheses: {
+              hypotheses: hypotheses.hypotheses.map((h) =>
+                h.id === hypothesisId
+                  ? { ...h, status: 'eliminated' as const, eliminatedByCardId: factCardId }
+                  : h,
+              ),
+              eliminatedStack: [...hypotheses.eliminatedStack, hypothesisId],
+            },
+          },
+          false,
+          'eliminateHypothesis',
+        )
+        return { eliminated: true }
+      },
+
+      unlockHypothesis: (hypothesisId: string) => {
+        const { hypotheses } = get()
+        set(
+          {
+            hypotheses: {
+              ...hypotheses,
+              hypotheses: hypotheses.hypotheses.map((h) =>
+                h.id === hypothesisId && h.status === 'locked'
+                  ? { ...h, status: 'candidate' as const }
+                  : h,
+              ),
+            },
+          },
+          false,
+          'unlockHypothesis',
+        )
+      },
+
+      checkAndUnlockHypotheses: (discoveredEvidence: string[]) => {
+        const { hypotheses } = get()
+        const unlocked: string[] = []
+
+        const updated = hypotheses.hypotheses.map((h) => {
+          if (checkLockRelease(h, discoveredEvidence)) {
+            unlocked.push(h.id)
+            return { ...h, status: 'candidate' as const }
+          }
+          return h
+        })
+
+        if (unlocked.length > 0) {
+          set(
+            { hypotheses: { ...hypotheses, hypotheses: updated } },
+            false,
+            'checkAndUnlockHypotheses',
+          )
+        }
+        return unlocked
+      },
+
+      setHypothesesDisabled: (disabled: boolean) => {
+        const { hypotheses } = get()
+        set({ hypotheses: { ...hypotheses, isDisabled: disabled } }, false, 'setHypothesesDisabled')
       },
 
       startCrossReference: (

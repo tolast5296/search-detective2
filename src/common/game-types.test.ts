@@ -7,6 +7,7 @@ import type {
   InvestigationBoardState,
   HypothesisCard,
   HypothesisState,
+  EliminationPairing,
   JudgmentMark,
   CrossReferenceRow,
   CrossReferenceSession,
@@ -29,6 +30,7 @@ describe('game-types export の検証', () => {
       | InvestigationBoardState
       | HypothesisCard
       | HypothesisState
+      | EliminationPairing
       | JudgmentMark
       | CrossReferenceRow
       | CrossReferenceSession

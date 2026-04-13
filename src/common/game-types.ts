@@ -54,12 +54,21 @@ export interface HypothesisCard {
   text: string
   status: 'candidate' | 'locked' | 'eliminated'
   eliminatedByCardId?: string
+  unlockCondition?: { requiredEvidenceIds: string[] }
+}
+
+/** 消去ペアリング定義（hypothesis_panel.md §3.1） */
+export interface EliminationPairing {
+  factCardRecordId: string
+  factCardField: string
+  hypothesisId: string
 }
 
 /** 仮説パネル状態（state_management.md §4.1） */
 export interface HypothesisState {
   hypotheses: HypothesisCard[]
   eliminatedStack: string[]
+  isDisabled: boolean
 }
 
 /** 照合判定マーク（state_management.md §4.1） */
