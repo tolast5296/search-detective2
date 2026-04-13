@@ -68,16 +68,21 @@ export function setupSubscriptions(): () => void {
 /** オートセーブ実行（save_load.md §3.3: スロット0へ非同期保存） */
 async function performAutoSave(): Promise<void> {
   try {
+    // プレイ時間を確定してからセーブデータを構築する
+    useGameStore.getState().pauseSession()
+
     const full = useGameStore.getState()
     const gameState: GameState = {
       phase: full.phase,
       progress: full.progress,
+      novel: full.novel,
       investigationBoard: full.investigationBoard,
       hypotheses: full.hypotheses,
       crossReference: full.crossReference,
       activeRebuttal: full.activeRebuttal,
       evaluation: full.evaluation,
       hintMode: full.hintMode,
+      sessionStartTime: null,
     }
     const fullSearch = useSearchStore.getState()
     const searchState: SearchState = {
@@ -99,7 +104,11 @@ async function performAutoSave(): Promise<void> {
     if (result.success) {
       useUiStore.getState().showToast(uiText.toast.autoSaveSuccess)
     }
+
+    // セーブ完了後に計測を再開する
+    useGameStore.getState().startSession()
   } catch {
-    // オートセーブ失敗はUI操作をブロックしない
+    // オートセーブ失敗時も計測を再開する
+    useGameStore.getState().startSession()
   }
 }

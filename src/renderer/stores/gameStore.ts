@@ -30,6 +30,7 @@ import {
   validateEvidenceSet,
   determineRebuttalTransition,
 } from '@renderer/logic/rebuttal'
+import { calculateElapsedTime, addPlaytime } from '@renderer/logic/playtimeTracker'
 
 /** gameStore アクション型 */
 export interface GameActions {
@@ -70,6 +71,8 @@ export interface GameActions {
   clearEvidenceTray: () => void
   submitEvidence: () => { correct: boolean; reason?: string }
   endRebuttal: () => void
+  startSession: () => void
+  pauseSession: () => void
 }
 
 const initialPhase: PhaseState = {
@@ -124,6 +127,7 @@ export const initialGameState: GameState = {
   activeRebuttal: null,
   evaluation: null,
   hintMode: 'partner' as HintMode,
+  sessionStartTime: null,
 }
 
 export const useGameStore = create<GameState & GameActions>()(
@@ -145,6 +149,7 @@ export const useGameStore = create<GameState & GameActions>()(
             crossReference: initialCrossReference,
             activeRebuttal: null,
             evaluation: null,
+            sessionStartTime: null,
           },
           false,
           'resetEpisode',
@@ -651,6 +656,27 @@ export const useGameStore = create<GameState & GameActions>()(
 
       endRebuttal: () => {
         set({ activeRebuttal: null }, false, 'endRebuttal')
+      },
+
+      startSession: () => {
+        set({ sessionStartTime: Date.now() }, false, 'startSession')
+      },
+
+      pauseSession: () => {
+        const { sessionStartTime, progress } = get()
+        if (sessionStartTime === null) return
+        const elapsed = calculateElapsedTime(sessionStartTime, Date.now())
+        set(
+          {
+            progress: {
+              ...progress,
+              playTimeSeconds: addPlaytime(progress.playTimeSeconds, elapsed),
+            },
+            sessionStartTime: null,
+          },
+          false,
+          'pauseSession',
+        )
       },
     })),
     { name: 'gameStore' },

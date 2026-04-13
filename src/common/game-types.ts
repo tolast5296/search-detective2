@@ -248,4 +248,6 @@ export interface GameState {
   activeRebuttal: RebuttalState | null
   evaluation: EvaluationMetrics | null
   hintMode: HintMode
+  /** セッション開始時刻（transient: セーブ対象外） */
+  sessionStartTime: number | null
 }
