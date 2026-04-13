@@ -20,6 +20,7 @@ const episode1Data = {
 vi.mock('electron', () => ({
   app: {
     getAppPath: vi.fn(() => '/mock/app'),
+    isPackaged: false,
   },
 }))
 
@@ -94,6 +95,30 @@ describe('handleEpisodeLoad', () => {
       expect((err as Error & { code: string }).code).toBe('EPISODE_NOT_FOUND')
       expect((err as Error).message).toContain('Failed to load')
     }
+  })
+
+  it('パッケージビルドではprocess.resourcesPathからデータを読む', async () => {
+    const { app } = await import('electron')
+    const origIsPackaged = app.isPackaged
+    const origResourcesPath = process.resourcesPath
+
+    Object.defineProperty(app, 'isPackaged', { value: true, writable: true })
+    Object.defineProperty(process, 'resourcesPath', {
+      value: '/mock/resources',
+      writable: true,
+      configurable: true,
+    })
+
+    await handleEpisodeLoad({ episodeNumber: 1 })
+
+    expect(fs.readFile).toHaveBeenCalledWith('/mock/resources/episodes/episode1.json', 'utf-8')
+
+    Object.defineProperty(app, 'isPackaged', { value: origIsPackaged, writable: true })
+    Object.defineProperty(process, 'resourcesPath', {
+      value: origResourcesPath,
+      writable: true,
+      configurable: true,
+    })
   })
 })
 

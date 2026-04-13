@@ -14,6 +14,8 @@
     "lint": "eslint . && prettier --check .",
     "lint:fix": "eslint --fix . && prettier --write .",
     "typecheck": "tsc --noEmit",
+    "package": "electron-vite build && electron-builder --config",
+    "package:all": "electron-vite build && electron-builder --config --win --mac --linux",
     "prepare": "husky"
   },
   "dependencies": {
@@ -30,6 +32,7 @@
     "@vitejs/plugin-react": "^5.2.0",
     "@vitest/coverage-v8": "^4.0.0",
     "electron": "^41.0.0",
+    "electron-builder": "^26.8.1",
     "electron-vite": "^5.0.0",
     "eslint": "^9.0.0",
     "eslint-plugin-react-hooks": "^7.0.0",
@@ -66,20 +69,55 @@
     "files": [
       "out/**/*"
     ],
+    "asar": true,
+    "extraResources": [
+      {
+        "from": "src/renderer/data/episodes",
+        "to": "episodes",
+        "filter": [
+          "**/*.json"
+        ]
+      }
+    ],
     "win": {
       "target": [
-        "nsis"
-      ]
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
     },
     "mac": {
       "target": [
-        "dmg"
-      ]
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "icon": "resources/icon.png",
+      "identity": null,
+      "category": "public.app-category.games"
     },
     "linux": {
       "target": [
-        "AppImage"
-      ]
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/icon.png",
+      "category": "Game"
     }
   }
 }
