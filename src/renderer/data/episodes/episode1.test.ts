@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import type { EpisodeData } from '@common/ipc-types'
 import type { TrademarkRecord, BaseRecord } from '@common/types/records'
+import type { ComparisonAnswer } from '@common/game-types'
 import episode1 from './episode1.json'
 
 const data = episode1 as unknown as EpisodeData
@@ -153,5 +154,168 @@ describe('R-TMX-01: TSUKUMO（noise）', () => {
     expect(record.searchableKeywords).toEqual(
       expect.arrayContaining(['つくも', 'ツクモ', 'TSUKUMO', 'AI', '人工知能']),
     )
+  })
+})
+
+describe('hypotheses: 仮説定義', () => {
+  const hypotheses = data.hypotheses!
+
+  it('3つの仮説が定義されている', () => {
+    expect(hypotheses).toHaveLength(3)
+  })
+
+  it('仮説①「自分の店のための手続き」がcandidate状態', () => {
+    const h1 = hypotheses.find((h) => h.id === 'hyp-ep1-01')!
+    expect(h1.text).toBe('自分の店のための手続き')
+    expect(h1.status).toBe('candidate')
+    expect(h1.unlockCondition).toBeUndefined()
+  })
+
+  it('仮説②「計画的な乗っ取り」がcandidate状態', () => {
+    const h2 = hypotheses.find((h) => h.id === 'hyp-ep1-02')!
+    expect(h2.text).toBe('計画的な乗っ取り')
+    expect(h2.status).toBe('candidate')
+  })
+
+  it('仮説③「暖簾分け」がlocked状態で解放条件付き', () => {
+    const h3 = hypotheses.find((h) => h.id === 'hyp-ep1-03')!
+    expect(h3.text).toBe('暖簾分け')
+    expect(h3.status).toBe('locked')
+    expect(h3.unlockCondition).toEqual({
+      requiredEvidenceIds: ['cmp-1-timeline-blank'],
+    })
+  })
+
+  it('各仮説にid, episodeId, text, statusが設定されている', () => {
+    for (const h of hypotheses) {
+      expect(h.id).toBeTruthy()
+      expect(h.episodeId).toBe(1)
+      expect(h.text).toBeTruthy()
+      expect(['candidate', 'locked', 'eliminated']).toContain(h.status)
+    }
+  })
+})
+
+describe('eliminationPairings: 消去ペアリング', () => {
+  const pairings = data.eliminationPairings!
+
+  it('2つの消去ペアリングが定義されている', () => {
+    expect(pairings).toHaveLength(2)
+  })
+
+  it('仮説①の消去: 指定商品リスト', () => {
+    const p1 = pairings.find((p) => p.hypothesisId === 'hyp-ep1-01')!
+    expect(p1.factCardRecordId).toBe('R-TM1-01')
+    expect(p1.factCardField).toBe('designatedGoods')
+    expect(p1.feedbackText).toContain('和菓子')
+  })
+
+  it('仮説②の消去: 2ヶ月空白の照合結果', () => {
+    const p2 = pairings.find((p) => p.hypothesisId === 'hyp-ep1-02')!
+    expect(p2.factCardRecordId).toBe('cmp-1-timeline-blank')
+    expect(p2.feedbackText).toContain('迷い')
+  })
+
+  it('仮説IDが hypotheses の ID と一致する', () => {
+    const hypIds = new Set(data.hypotheses!.map((h) => h.id))
+    for (const p of pairings) {
+      expect(hypIds.has(p.hypothesisId)).toBe(true)
+    }
+  })
+})
+
+describe('comparisonDefinitions: 照合対比行', () => {
+  const defs = data.comparisonDefinitions!
+
+  it('2つの対比定義が存在する', () => {
+    expect(defs).toHaveLength(2)
+  })
+
+  it('タイムライン対比が6行定義されている', () => {
+    const timeline = defs.find((d) => d.id === 'cmpdef-ep1-timeline')!
+    expect(timeline.rows).toHaveLength(6)
+    expect(timeline.resultCardTexts[0]).toContain('2ヶ月の空白')
+  })
+
+  it('テキスト対比（指定商品）が7行定義されている', () => {
+    const goods = defs.find((d) => d.id === 'cmpdef-ep1-goods')!
+    expect(goods.rows).toHaveLength(7)
+    expect(goods.resultCardTexts[0]).toContain('父の仕事')
+  })
+
+  it('各対比行にid, fieldLabel, valueA, valueB, correctAnswerが設定されている', () => {
+    const validAnswers: ComparisonAnswer[] = ['match', 'mismatch', 'unknown']
+    for (const def of defs) {
+      for (const row of def.rows) {
+        expect(row.id).toBeTruthy()
+        expect(row.fieldLabel).toBeTruthy()
+        expect(typeof row.valueA).toBe('string')
+        expect(typeof row.valueB).toBe('string')
+        expect(validAnswers).toContain(row.correctAnswer)
+      }
+    }
+  })
+})
+
+describe('rebuttalScenario: 反論シナリオ', () => {
+  const scenario = data.rebuttalScenario!
+
+  it('NPC主張テキストが設定されている', () => {
+    expect(scenario.npcClaimText).toContain('計画的')
+    expect(scenario.npcClaimText).toContain('乗っ取')
+  })
+
+  it('矛盾候補が3箇所定義されている', () => {
+    expect(scenario.claims).toHaveLength(3)
+  })
+
+  it('正答が1箇所「計画的に」である', () => {
+    const correctClaims = scenario.claims.filter((c) => c.isCorrect)
+    expect(correctClaims).toHaveLength(1)
+    expect(correctClaims[0].text).toBe('計画的に')
+  })
+
+  it('証拠要件が単体モードで定義されている', () => {
+    expect(scenario.evidenceRequirement.mode).toBe('single')
+    expect(scenario.evidenceRequirement.requiredCardIds).toHaveLength(1)
+  })
+
+  it('ヒントテキストが段階別（3段階）に定義されている', () => {
+    expect(scenario.hintTexts).toHaveLength(3)
+    expect(scenario.hintTexts[0]).toBeTruthy()
+  })
+
+  it('協働展開テキストが定義されている', () => {
+    expect(scenario.cooperativeText).toContain('出せなかった')
+  })
+})
+
+describe('searchHints: ヒントテキスト', () => {
+  const hints = data.searchHints
+
+  it('10件のヒントが定義されている', () => {
+    expect(hints).toHaveLength(10)
+  })
+
+  it('各ヒントに必須フィールドが設定されている', () => {
+    for (const h of hints) {
+      expect(h.triggerId).toBeTruthy()
+      expect(h.hintText).toBeTruthy()
+      expect(typeof h.phase).toBe('number')
+    }
+  })
+
+  it('フェーズ1, 2, 3のヒントが存在する', () => {
+    const phases = new Set(hints.map((h) => h.phase))
+    expect(phases.has(1)).toBe(true)
+    expect(phases.has(2)).toBe(true)
+    expect(phases.has(3)).toBe(true)
+  })
+
+  it('アイドルヒントと詰まり検知ヒントの両方が存在する', () => {
+    const idleHints = hints.filter((h) => h.triggerId.includes('idle'))
+    const stuckHints = hints.filter((h) => h.triggerId.includes('stuckDetection'))
+    expect(idleHints.length).toBeGreaterThan(0)
+    expect(stuckHints.length).toBeGreaterThan(0)
   })
 })

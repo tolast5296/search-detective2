@@ -1,6 +1,12 @@
 import type { BaseRecord } from './types/records'
 import type { SceneData, PhaseTransitionTriggers } from './types/novel'
-import type { EpisodeUnlockProgress } from './game-types'
+import type {
+  EpisodeUnlockProgress,
+  HypothesisCard,
+  EliminationPairing,
+  ComparisonDefinition,
+  RebuttalConfig,
+} from './game-types'
 
 /** IPC チャンネル名定数（ipc_design.md §6.3） */
 export const IPC_CHANNELS = {
@@ -94,6 +100,10 @@ export interface EpisodeData {
   records: BaseRecord[]
   script: EpisodeScript
   searchHints: SearchHint[]
+  hypotheses?: HypothesisCard[]
+  eliminationPairings?: EliminationPairing[]
+  comparisonDefinitions?: ComparisonDefinition[]
+  rebuttalScenario?: RebuttalConfig
 }
 
 export interface EpisodeScript {
@@ -106,6 +116,8 @@ export interface SearchHint {
   triggerId: string
   hintText: string
   phase: number
+  hintLevel?: number
+  triggerCondition?: string
 }
 
 export interface EpisodeProgressRequest {
