@@ -1,0 +1,31 @@
+{
+  "panel": {
+    "ariaLabel": "仮説パネル",
+    "autoEliminationLabel": "自動消去モード"
+  },
+  "card": {
+    "hypothesisPrefix": "仮説",
+    "truthLabel": "真相",
+    "lockedText": "???",
+    "lockedTooltip": "証拠が足りません",
+    "lockedAriaLabel": "未解放の仮説",
+    "eliminatedAriaPrefix": "消去済み",
+    "survivingAriaPrefix": "真相",
+    "candidateAriaPrefix": "候補"
+  },
+  "elimination": {
+    "wrongPairingHint": "この証拠は別の仮説に効きそうだ",
+    "stackAriaLabel": "消去済み仮説",
+    "stackCountSuffix": "件",
+    "popupTitle": "消去済み仮説一覧",
+    "eliminatedByLabel": "消去に使用した証拠"
+  },
+  "toast": {
+    "unlockHypothesis": "新しい可能性が見えてきた",
+    "truthConfirmed": "真相が確定しました"
+  },
+  "liveRegion": {
+    "eliminated": "を消去しました",
+    "truthConfirmed": "真相が確定しました"
+  }
+}
