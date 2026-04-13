@@ -229,8 +229,102 @@ src/
 
 ---
 
+## 6. コード構成規約（並列開発対応）
+
+> **正本**: 本セクションがコード構成ルールの正本。CLAUDE.md には要約のみ記載。
+
+### 6.1 ファイル粒度
+
+- コードファイルの上限目安: 200行（テストファイルは300行）。超えたら分割を検討すること
+- コンポーネントファイル（.tsx）は1ファイル1コンポーネントを原則とする
+  - 例外: 同コンポーネント専用の小さなサブコンポーネント（50行未満）は同一ファイル内に定義してよい
+- ロジックファイル（`logic/*.ts`）は1ファイル1ドメインの原則。関連するpure functionsをまとめてよい
+- 型定義ファイルは関連する型をまとめてよい（1ファイル複数export可）
+- re-export用の `index.ts` は許可するが、ロジックを含めないこと
+
+### 6.2 ディレクトリ規約
+
+- 既存のlayer-based構造（`components/`, `stores/`, `logic/`）を維持する
+- `components/` 配下にはマイルストーン対応のfeatureサブディレクトリを設ける:
+  ```
+  src/renderer/components/
+  ├── search/      # M1: 検索パート
+  ├── novel/       # M2: ノベルパート
+  ├── board/       # M3: 調査ボード
+  ├── reasoning/   # M4-M6: 推理メカニクス
+  ├── layout/      # M0: レイアウト（全featureをimport可）
+  └── common/      # 共通UIコンポーネント
+  ```
+- カスタムhooksは `src/renderer/hooks/` に配置する
+
+### 6.3 import制約（依存方向ルール）
+
+- パスエイリアス（`@main/`, `@renderer/` 等）を必ず使用すること（相対パスでのプロセス跨ぎ禁止）
+- **プロセス間**（ESLintで自動チェック）:
+  - `renderer/` → `main/`, `preload/` の直接import禁止（`window.api` 経由で通信）
+  - `main/` → `renderer/`, `preload/` の直接import禁止
+  - 各プロセスから `common/` へのimportは可
+- **renderer内の層間**（ESLintで自動チェック）:
+  - `logic/` → `components/`, `stores/`, `hooks/`, `react`, `zustand` の import禁止（pure function原則）
+  - `stores/` → `components/`, `hooks/` の import禁止
+  - `hooks/` → `components/` の import禁止
+  - `stores/` → `logic/` は可（アクション内でpure function呼び出し）
+- **feature間**（規約で管理）:
+  - 異なるfeature間の直接import禁止（`components/common/` 経由のみ許可）
+  - `layout/` は全featureのコンポーネントをimportしてよい（レイアウト統合の責務）
+
+### 6.4 ストア設計ルール
+
+- 原則として `gameStore` / `searchStore` / `uiStore` の3ストアを維持する。新ストア追加は [state_management.md](state_management.md) の更新とユーザー承認が必要
+- 判断基準: セーブ対象のゲーム進行データ → `gameStore`、検索関連 → `searchStore`、セーブ非対象のUI一時状態 → `uiStore`
+- 命名規約:
+  - アクション: 動詞 + 名詞（camelCase）。例: `setPhase`, `addFactCard`, `eliminateHypothesis`
+  - セレクタ: `select` + 名詞。例: `selectActiveHypotheses`, `selectSearchResults`
+  - 型: `XxxState`（例: `GameState`）、フック: `useXxxStore`（例: `useGameStore`）
+- ストア間の直接importは禁止。連携は `stores/subscriptions.ts` に集約すること
+
+### 6.5 pure function 設計ルール
+
+- ゲームロジック（検索フィルタリング、仮説判定、照合判定、反論判定、フェーズ遷移判定）は必ず `src/renderer/logic/` にpure functionとして実装する
+- pure functionに含めてはならないもの:
+  - ストアの読み書き（`getState`/`setState`）
+  - IPC呼び出し（`window.api.xxx`）
+  - DOM操作
+  - `Date.now()`, `Math.random()` の直接使用（引数として受け取ること）
+- ストアのアクションから `logic/` のpure functionを呼び出すパターンを標準とする
+
+### 6.6 インターフェース先行設計
+
+- 新モジュール実装時、まず型定義（interface/type）を確定してからロジックを実装する
+- 型定義の配置:
+  - プロセス間で共有する型 → `src/common/`
+  - renderer内でのみ使う型 → 対象ディレクトリの `types.ts`（例: `src/renderer/logic/types.ts`）
+- Issue実装時、型定義の変更を最初のコミットで行うことを推奨（並列作業する他Issueが型を早期参照可能にするため）
+
+---
+
+## 7. CLAUDE.md 整合性確認
+
+| CLAUDE.md 制約 | 本設計での対応 |
+|---------------|-------------|
+| `contextIsolation: true` を常に維持 | §1.2 セキュリティ制約で明示 ✓ |
+| `nodeIntegration: false` を常に維持 | §1.2 セキュリティ制約で明示 ✓ |
+| renderer から Node.js API に直接アクセスしない | §3.2 で IPC 経由を義務付け ✓ |
+| 新しい IPC 通信は preload にチャンネル定義を追加 | §4 ディレクトリ構造で `channels.ts` を配置 ✓ |
+| `src/main/` — メインプロセス | §3.1 / §4 で対応 ✓ |
+| `src/renderer/` — React アプリケーション | §3.2 / §4 で対応 ✓ |
+| `src/preload/` — preload スクリプト | §3.3 / §4 で対応 ✓ |
+| `src/common/` — プロセス間共有の型定義 | §3.4 / §4 で対応 ✓ |
+| ゲーム内テキストは `src/renderer/data/` の JSON から読み込む | §4 で `data/` ディレクトリを配置 ✓ |
+| ゲームロジックは pure function として単体テスト可能に | §4 で `logic/` ディレクトリを分離 ✓ |
+| セーブデータの読み書きはメインプロセスでのみ | §3.1 で明示 ✓ |
+| コード構成規約（ファイル粒度・依存方向・ストア設計） | §6 で詳細を記載 ✓ |
+
+---
+
 ## 変更履歴
 
 | 日付 | 変更内容 |
 |------|---------|
+| 2026-04-13 | §6「コード構成規約」を新設（CLAUDE.md から詳細ルールを移動）。旧§6「CLAUDE.md整合性確認」を§7に変番 |
 | 2026-04-12 | 初版作成（Task 4-1）。3層アーキテクチャ図・IPC境界経路図（Mermaid）、各プロセスの責務、ディレクトリ構造、エントリーポイント、CLAUDE.md整合性確認を記載 |
