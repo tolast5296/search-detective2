@@ -125,3 +125,57 @@
   --ease-decelerate: cubic-bezier(0, 0, 0, 1);
   --ease-accelerate: cubic-bezier(0.3, 0, 1, 1);
 }
+
+/* ---------- フェーズ遷移演出キーフレーム（phase_transitions.md §2-§5） ---------- */
+
+/** Phase 1→2: ホワイトフェードパルス（不透明度 0→0.6→0） */
+@keyframes phase-white-pulse {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/** Phase 2→2.5: 短いフラッシュ（レイアウト変化を緩和） */
+@keyframes phase-subtle-flash {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/** Phase 2.5→3: クロスフェード（暗転→復帰） */
+@keyframes phase-crossfade {
+  0% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/** Phase 3→ending: エンディングフェードイン */
+@keyframes phase-ending-fade {
+  0% {
+    opacity: 0;
+  }
+  60% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+  }
+}

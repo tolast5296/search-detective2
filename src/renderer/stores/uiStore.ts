@@ -52,6 +52,7 @@ export interface UIActions {
   resetIdleTimer: () => void
   triggerOfu: (stage: 'O1' | 'O2' | 'O3') => void
   clearOfuStage: () => void
+  setTransitionState: (state: UIState['transitionState']) => void
   setTextSpeed: (speed: TextSpeed) => void
   setMasterVolume: (volume: number) => void
 }
@@ -128,6 +129,9 @@ export const useUiStore = create<UIState & UIActions>()(
       triggerOfu: (stage: 'O1' | 'O2' | 'O3') => set({ offuStage: stage }, false, 'triggerOfu'),
 
       clearOfuStage: () => set({ offuStage: null }, false, 'clearOfuStage'),
+
+      setTransitionState: (state: UIState['transitionState']) =>
+        set({ transitionState: state }, false, 'setTransitionState'),
 
       setTextSpeed: (speed: TextSpeed) => {
         const settings = { ...useUiStore.getState().settings, textSpeed: speed }
