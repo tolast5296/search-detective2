@@ -1,0 +1,119 @@
+/* ==========================================================================
+ * Global Styles — 検索探偵パテ太郎
+ * CSSリセット + ベーススタイル
+ * ========================================================================== */
+
+@import './tokens.css';
+
+/* ---------- リセット ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- ベーススタイル ---------- */
+
+html {
+  font-size: var(--font-size-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-gothic);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  letter-spacing: var(--letter-spacing-normal);
+  color: var(--color-ink-primary);
+  background-color: var(--color-bg-base);
+  overflow: hidden;
+}
+
+/* ---------- 日本語フォント フォールバック ---------- */
+
+@font-face {
+  font-family: 'Yu Mincho';
+  src: local('Yu Mincho'), local('YuMincho');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Yu Gothic';
+  src: local('Yu Gothic Medium'), local('YuGothic-Medium');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Yu Gothic';
+  src: local('Yu Gothic Bold'), local('YuGothic-Bold');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ---------- 基本要素 ---------- */
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- フォーカスリング ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-ai);
+  outline-offset: 2px;
+}
+
+/* ---------- スクロールバー ---------- */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 26, 46, 0.2);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 26, 46, 0.35);
+}
+
+/* ---------- テキスト選択 ---------- */
+
+::selection {
+  background: rgba(46, 80, 119, 0.2);
+  color: var(--color-ink-primary);
+}

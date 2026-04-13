@@ -13,6 +13,8 @@ export interface UIActions {
   showHint: (text: string, type: HintDisplay['type']) => void
   dismissHint: () => void
   resetIdleTimer: () => void
+  triggerOfu: (stage: 'O1' | 'O2' | 'O3') => void
+  clearOfuStage: () => void
 }
 
 export const initialUIState: UIState = {
@@ -82,6 +84,10 @@ export const useUiStore = create<UIState & UIActions>()(
           false,
           'resetIdleTimer',
         ),
+
+      triggerOfu: (stage: 'O1' | 'O2' | 'O3') => set({ offuStage: stage }, false, 'triggerOfu'),
+
+      clearOfuStage: () => set({ offuStage: null }, false, 'clearOfuStage'),
     })),
     { name: 'uiStore' },
   ),

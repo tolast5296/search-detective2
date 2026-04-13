@@ -12,21 +12,21 @@
 | M1 | 検索機能 | 5/5 | ✅ 完了 |
 | M2 | ノベルパート | 3/3 | ✅ 完了 |
 | M3 | 調査ボード | 1/1 | ✅ 完了 |
-| M4 | 仮説パネル | 0/2 | 🔵 着手可 |
-| M5 | 照合ビュー（テキスト） | 1/2 | 🔵 着手可 |
-| M6 | 反論フェーズ | 0/2 | ⏳ blocked（M4, M5） |
+| M4 | 仮説パネル | 2/2 | ✅ 完了 |
+| M5 | 照合ビュー（テキスト） | 2/2 | ✅ 完了 |
+| M6 | 反論フェーズ | 1/2 | 🔵 着手可 |
 | M7 | ヒント（相棒モード） | 1/1 | ✅ 完了 |
 | M8 | セーブ/ロード | 0/1 | 🟡 review |
-| M9 | 統合・通しプレイ | 0/7 | ⏳ blocked（M1-M8） |
+| M9 | 統合・通しプレイ | 1/7 | ⏳ blocked（M6, M8） |
 
-**MVP全体: 16/29 完了（55%）**
+**MVP全体: 21/29 完了（72%）**
 
 ### 次に着手可能なIssue
 
-- **M4** #119 HypothesisLogic（blocked by: #112 ✅）
-- **M5** #122 CrossRefUI（blocked by: #121 ✅）
+- **M6** #124 RebuttalUI（in-progress）
 - **M8** #108 SaveLoadUI（review中）
-- **M9前提** #133 OfuAnimation, #134 TitleMenu, #135 EndingView, #136 SettingsPanel, #137 ErrorBoundary（依存なし）
+- **M9前提** #133 OfuAnimation, #134 TitleMenu, #135 EndingView, #136 SettingsPanel（依存なし）
+- **Infra** #146 CI, #147 DesignTokens, #148 Toast, #149 KeyboardNav, #160 PhaseTransitionEffects, #161 PlaytimeTracker, #162 AppPackaging, #164 EpisodeUnlock, #165 ZoomScaling, #167 CrossEpisodeRecords（依存なし）
 
 ---
 
@@ -56,20 +56,20 @@
 
 - [x] #112 BoardCore: 調査ボード pure functions・コアUI実装
 
-## M4: 仮説パネル
+## M4: 仮説パネル ✅
 
-- [ ] #119 HypothesisLogic: 仮説消去判定 pure functions・gameStore拡張
-- [ ] #120 HypothesisUI: 仮説パネルUIコンポーネント実装
+- [x] #119 HypothesisLogic: 仮説消去判定 pure functions・gameStore拡張
+- [x] #120 HypothesisUI: 仮説パネルUIコンポーネント実装
 
-## M5: 照合ビュー（テキスト）
+## M5: 照合ビュー（テキスト） ✅
 
 - [x] #121 CrossRefLogic: テキスト照合判定 pure functions・gameStore拡張
-- [ ] #122 CrossRefUI: 照合ビュー（テキスト対比）UIコンポーネント実装
+- [x] #122 CrossRefUI: 照合ビュー（テキスト対比）UIコンポーネント実装
 
 ## M6: 反論フェーズ
 
-- [ ] #123 RebuttalLogic: 反論フェーズ判定 pure functions・gameStore拡張
-- [ ] #124 RebuttalUI: 反論フェーズUIコンポーネント実装
+- [x] #123 RebuttalLogic: 反論フェーズ判定 pure functions・gameStore拡張
+- [ ] #124 RebuttalUI: 反論フェーズUIコンポーネント実装 `in-progress`
 
 ## M7: ヒント（相棒モード） ✅
 
@@ -83,17 +83,40 @@
 
 - [ ] #126 EpisodeGameData: 第1話ゲームメカニクスデータJSON実装
 - [ ] #128 Integration: 第1話通しプレイ統合・フェーズ遷移接続
-- [ ] #133 OfuAnimation: おっふ演出コンポーネント実装
+- [ ] #133 OfuAnimation: おっふ演出コンポーネント実装 `in-progress`
 - [ ] #134 TitleMenu: タイトル画面・エピソード選択UI実装
 - [ ] #135 EndingView: エンディング画面・エピソード完了演出実装
 - [ ] #136 SettingsPanel: 設定画面UIコンポーネント実装
-- [ ] #137 ErrorBoundary: React エラー境界・グローバルエラーハンドリング実装
+- [x] #137 ErrorBoundary: React エラー境界・グローバルエラーハンドリング実装
 
 ## Infra（マイルストーン横断）
 
 - [x] #117 Issue排他制御: PR作成時のラベル空白期間による重複着手を防止
 - [x] #127 PeekingEffects: 覗き込み演出・色調制御コンポーネント実装
-- [ ] #144 実装フェーズ進捗トラッカー新設・CIのdocs/chore PRスキップ対応
+- [x] #144 実装フェーズ進捗トラッカー新設・CIのdocs/chore PRスキップ対応
+- [ ] #146 CI: GitHub Actions CIパイプライン構築
+- [ ] #147 DesignTokens: CSSカスタムプロパティ・グローバルスタイル基盤実装 `review`
+- [ ] #148 Toast: トースト通知UIコンポーネント実装 `review`
+- [ ] #149 KeyboardNav: ゲーム全体キーボードナビゲーション統合
+- [ ] #150 E2ESetup: Playwright E2Eテスト基盤・第1話スモークテスト
+- [ ] #151 AudioStub: 音声再生基盤・SEトリガーシステム実装
+- [ ] #160 PhaseTransitionEffects: フェーズ遷移演出マネージャー実装
+- [ ] #161 PlaytimeTracker: プレイ時間計測ロジック実装
+- [ ] #162 AppPackaging: Electron パッケージング・配布ビルド設定
+- [ ] #164 EpisodeUnlock: エピソード解放・クリア進捗永続化
+- [ ] #165 ZoomScaling: 解像度対応・DPIスケーリング実装
+- [ ] #167 CrossEpisodeRecords: 横断レコード・ノイズデータJSON実装
+
+## Extended（マイルストーン E1-E5）
+
+- [ ] #152 VisualComparison: 意匠ビジュアル対比モード実装（E1）
+- [ ] #153 TimelineComparison: タイムライン対比モード実装（E2）
+- [ ] #154 InvestigationReport: 探偵評価・調査レポート画面実装（E3）
+- [ ] #168 FreeInvestigation: 自由捜査モード・サブストーリー報酬実装（E4）
+- [ ] #155 HintModeSelector: ヒント3モード選択UI実装（E5）
+- [ ] #169 Ep2Data: 第2話「二番煎じの味」ゲームデータJSON実装
+- [ ] #170 Ep3Data: 第3話「聞きたかった答え」ゲームデータJSON実装
+- [ ] #171 Ep4Data: 第4話「もうひとつの顔」ゲームデータJSON実装
 
 ---
 
@@ -108,4 +131,5 @@
 
 | 日付 | 変更内容 |
 |------|---------|
+| 2026-04-13 | M4, M5完了・M6/M9一部完了を反映（MVP全体72%）。Infra/Extended新規Issue 10件追加（#160-#171） |
 | 2026-04-13 | 初版作成。全31 Issueの進捗を反映（M0-M3, M7完了、MVP全体55%） |
