@@ -5,6 +5,7 @@ import { deriveUIStateFromPhase } from '@renderer/logic/phaseUIMapping'
 import { canSave } from '@renderer/logic/saveControl'
 import { buildSaveData } from '@renderer/logic/buildSaveData'
 import { determineHintLevel } from '@renderer/logic/hintSystem'
+import { audioManager } from '@renderer/audio/audioManager'
 import type { PhaseState, GameState, HintMode } from '@common/game-types'
 import type { SearchState } from '@common/types/search'
 import type { HintLevel } from '@common/types/hint'
@@ -58,9 +59,19 @@ export function setupSubscriptions(): () => void {
     }
   }, 1000)
 
+  // uiStore.settings.masterVolume → AudioManager 音量同期
+  const unsubVolume = useUiStore.subscribe(
+    (state) => state.settings.masterVolume,
+    (masterVolume: number) => {
+      audioManager.setMasterVolume(masterVolume / 100)
+    },
+    { fireImmediately: true },
+  )
+
   return () => {
     unsubPhase()
     unsubAutoSave()
+    unsubVolume()
     clearInterval(idleTimerInterval)
   }
 }
