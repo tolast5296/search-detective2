@@ -11,6 +11,9 @@ export const api: PreloadAPI = {
 
   episodeLoad: (episodeNumber) => ipcRenderer.invoke(IPC_CHANNELS.EPISODE_LOAD, { episodeNumber }),
   episodeProgress: (request) => ipcRenderer.invoke(IPC_CHANNELS.EPISODE_PROGRESS, request),
+  readEpisodeProgress: () => ipcRenderer.invoke(IPC_CHANNELS.EPISODE_UNLOCK_READ),
+  writeEpisodeProgress: (progress) =>
+    ipcRenderer.invoke(IPC_CHANNELS.EPISODE_UNLOCK_WRITE, progress),
 
   getVersion: () => ipcRenderer.invoke(IPC_CHANNELS.APP_GET_VERSION),
 

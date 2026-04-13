@@ -21,8 +21,8 @@ import type {
 } from './ipc-types'
 
 describe('IPC_CHANNELS', () => {
-  it('全8チャンネル + 1イベントが定義されている', () => {
-    expect(Object.keys(IPC_CHANNELS)).toHaveLength(9)
+  it('全10チャンネル + 1イベントが定義されている', () => {
+    expect(Object.keys(IPC_CHANNELS)).toHaveLength(11)
   })
 
   it('チャンネル名が domain:action 形式に準拠している', () => {
