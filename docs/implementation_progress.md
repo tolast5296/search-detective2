@@ -23,10 +23,11 @@
 
 ### 次に着手可能なIssue
 
-- **M6** #124 RebuttalUI（in-progress）
-- **M8** #108 SaveLoadUI（review中）
-- **M9前提** #133 OfuAnimation, #134 TitleMenu, #135 EndingView, #136 SettingsPanel（依存なし）
-- **Infra** #146 CI, #147 DesignTokens, #148 Toast, #149 KeyboardNav, #160 PhaseTransitionEffects, #161 PlaytimeTracker, #162 AppPackaging, #164 EpisodeUnlock, #165 ZoomScaling, #167 CrossEpisodeRecords（依存なし）
+> `bash scripts/get_implementation_progress.sh --next` で動的に算出される。
+> マイルストーン詳細セクションの `- [ ]` エントリのうち、
+> `in-progress` / `review` / `blocked` マーカーが付いていないものが候補となる。
+> GitHub上で `Blocked by` の依存Issueが全てクローズ済みであることの確認は、
+> 着手時にAIセッションが行う。
 
 ---
 
@@ -131,5 +132,6 @@
 
 | 日付 | 変更内容 |
 |------|---------|
+| 2026-04-13 | 「次に着手可能なIssue」セクションを動的算出方式に変更（スクリプトが未完了エントリから自動計算） |
 | 2026-04-13 | M4, M5完了・M6/M9一部完了を反映（MVP全体72%）。Infra/Extended新規Issue 10件追加（#160-#171） |
 | 2026-04-13 | 初版作成。全31 Issueの進捗を反映（M0-M3, M7完了、MVP全体55%） |

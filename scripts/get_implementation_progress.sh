@@ -67,23 +67,17 @@ show_next() {
   echo "=== 次に着手可能なIssue ==="
   echo ""
 
-  # 「次に着手可能なIssue」セクションを抽出
-  local in_section=0
-  while IFS= read -r line; do
-    if [[ "$line" == *"次に着手可能なIssue"* ]]; then
-      in_section=1
-      continue
-    fi
-    if [ "$in_section" -eq 1 ]; then
-      # 空行またはセパレータで終了
-      if [[ "$line" == "---" ]] || [[ "$line" == "## "* ]]; then
-        break
-      fi
-      if [[ "$line" == "- "* ]]; then
+  # マイルストーン詳細セクションから未完了エントリを動的に抽出
+  # - [ ] で始まる行（未完了）を取得
+  # - in-progress / review / blocked マーカー付きを除外
+  # ファイル記載順（M0→M9→Infra→Extended）で出力される
+  grep -E '^\- \[ \] ' "$PROGRESS" \
+    | grep -v '`in-progress`' \
+    | grep -v '`review`' \
+    | grep -v '`blocked`' \
+    | while IFS= read -r line; do
         echo "  $line"
-      fi
-    fi
-  done < "$PROGRESS"
+      done
 
   echo ""
 }
