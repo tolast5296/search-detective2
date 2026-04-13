@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { setupIPCListeners } from '@renderer/ipc/listeners'
+import { setupErrorHandler } from '@renderer/ipc/errorHandler'
 import { setupSubscriptions } from '@renderer/stores/subscriptions'
+import { ErrorBoundary } from '@renderer/components/layout/ErrorBoundary'
 import { AppShell } from '@renderer/components/layout/AppShell'
 
 export function App(): JSX.Element {
@@ -9,6 +11,7 @@ export function App(): JSX.Element {
   useEffect(() => {
     const cleanupIPC = setupIPCListeners()
     const cleanupSubscriptions = setupSubscriptions()
+    const cleanupErrorHandler = setupErrorHandler()
 
     window.api.getVersion().then((result) => {
       if (result.success) {
@@ -19,8 +22,13 @@ export function App(): JSX.Element {
     return () => {
       cleanupIPC()
       cleanupSubscriptions()
+      cleanupErrorHandler()
     }
   }, [])
 
-  return <AppShell version={version} />
+  return (
+    <ErrorBoundary>
+      <AppShell version={version} />
+    </ErrorBoundary>
+  )
 }
