@@ -923,5 +923,255 @@
       "toEnding": "ep1-truth"
     }
   },
-  "searchHints": []
+  "searchHints": [
+    {
+      "triggerId": "idle-level-1-phase1",
+      "hintText": "まずは「九十九屋」で検索してみましょう",
+      "phase": 1,
+      "hintLevel": 1,
+      "triggerCondition": "idle"
+    },
+    {
+      "triggerId": "idle-level-2-phase1",
+      "hintText": "検索窓に「つくも」や「九十九」と入力すると、関連する商標が見つかるかもしれません",
+      "phase": 1,
+      "hintLevel": 2,
+      "triggerCondition": "idle"
+    },
+    {
+      "triggerId": "stuckDetection-level-1-phase1",
+      "hintText": "検索結果の中から、区分30の商標に注目してみてください",
+      "phase": 1,
+      "hintLevel": 1,
+      "triggerCondition": "stuckDetection"
+    },
+    {
+      "triggerId": "stuckDetection-level-2-phase1",
+      "hintText": "出願人名「山瀬」で絞り込むと、目的のレコードが見つかります",
+      "phase": 1,
+      "hintLevel": 2,
+      "triggerCondition": "stuckDetection"
+    },
+    {
+      "triggerId": "idle-level-1-phase2",
+      "hintText": "出願日と開店時期を見比べてみましょう",
+      "phase": 2,
+      "hintLevel": 1,
+      "triggerCondition": "idle"
+    },
+    {
+      "triggerId": "idle-level-2-phase2",
+      "hintText": "2024年4月15日と2024年2月頃——この間に何があったでしょうか",
+      "phase": 2,
+      "hintLevel": 2,
+      "triggerCondition": "idle"
+    },
+    {
+      "triggerId": "stuckDetection-level-1-phase2",
+      "hintText": "指定商品のリストをよく見てください。洋菓子店に必要な品目だけですか？",
+      "phase": 2,
+      "hintLevel": 1,
+      "triggerCondition": "stuckDetection"
+    },
+    {
+      "triggerId": "stuckDetection-level-2-phase2",
+      "hintText": "和菓子の品目数と洋菓子の品目数を数えてみてください。なぜ和菓子がこんなに多いのでしょう",
+      "phase": 2,
+      "hintLevel": 2,
+      "triggerCondition": "stuckDetection"
+    },
+    {
+      "triggerId": "idle-level-1-phase3",
+      "hintText": "証拠が揃いました。仮説を一つずつ検証しましょう",
+      "phase": 3,
+      "hintLevel": 1,
+      "triggerCondition": "idle"
+    },
+    {
+      "triggerId": "idle-level-2-phase3",
+      "hintText": "事実カードを仮説にドラッグして、矛盾する仮説を消去してみましょう",
+      "phase": 3,
+      "hintLevel": 2,
+      "triggerCondition": "idle"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "hyp-ep1-01",
+      "episodeId": 1,
+      "text": "自分の店のための手続き",
+      "status": "candidate"
+    },
+    {
+      "id": "hyp-ep1-02",
+      "episodeId": 1,
+      "text": "計画的な乗っ取り",
+      "status": "candidate"
+    },
+    {
+      "id": "hyp-ep1-03",
+      "episodeId": 1,
+      "text": "暖簾分け",
+      "status": "locked",
+      "unlockCondition": {
+        "requiredEvidenceIds": ["cmp-1-timeline-blank"]
+      }
+    }
+  ],
+  "eliminationPairings": [
+    {
+      "factCardRecordId": "R-TM1-01",
+      "factCardField": "designatedGoods",
+      "hypothesisId": "hyp-ep1-01",
+      "feedbackText": "和菓子が3倍の分量。自分の洋菓子店だけなら必要ない。これは父の店を意識している"
+    },
+    {
+      "factCardRecordId": "cmp-1-timeline-blank",
+      "factCardField": "comparisonResult",
+      "hypothesisId": "hyp-ep1-02",
+      "feedbackText": "乗っ取りなら先に出すはず。でも2ヶ月間出せなかった。つまり迷いがあった。計画的ではない"
+    }
+  ],
+  "comparisonDefinitions": [
+    {
+      "id": "cmpdef-ep1-timeline",
+      "leftSourceLabel": "娘の行動（R-TM1-01）",
+      "rightSourceLabel": "父の予定（非DB証言）",
+      "rows": [
+        {
+          "id": "cmprow-ep1-tl-01",
+          "fieldLabel": "洋菓子店の開店時期",
+          "valueA": "（出願なし）",
+          "valueB": "2024-02頃",
+          "correctAnswer": "unknown"
+        },
+        {
+          "id": "cmprow-ep1-tl-02",
+          "fieldLabel": "事前準備の有無",
+          "valueA": "2024-04-15（書類完備で即日出願）",
+          "valueB": "—",
+          "correctAnswer": "match"
+        },
+        {
+          "id": "cmprow-ep1-tl-03",
+          "fieldLabel": "入院日（基準点）",
+          "valueA": "—",
+          "valueB": "2024-04-08",
+          "correctAnswer": "match"
+        },
+        {
+          "id": "cmprow-ep1-tl-04",
+          "fieldLabel": "入院〜出願の間隔",
+          "valueA": "1週間後",
+          "valueB": "—",
+          "correctAnswer": "mismatch"
+        },
+        {
+          "id": "cmprow-ep1-tl-05",
+          "fieldLabel": "開店〜出願の間隔",
+          "valueA": "2ヶ月の空白",
+          "valueB": "—",
+          "correctAnswer": "mismatch"
+        },
+        {
+          "id": "cmprow-ep1-tl-06",
+          "fieldLabel": "退院後の意思",
+          "valueA": "（出願後は沈黙）",
+          "valueB": "「許しを求める機会」",
+          "correctAnswer": "unknown"
+        }
+      ],
+      "resultCardTexts": ["2ヶ月の空白 — 迷いの末の決断（仮説②「計画的乗っ取り」を反証）"]
+    },
+    {
+      "id": "cmpdef-ep1-goods",
+      "leftSourceLabel": "R-TM1-01 指定商品",
+      "rightSourceLabel": "父の店の品揃え",
+      "rows": [
+        {
+          "id": "cmprow-ep1-gd-01",
+          "fieldLabel": "和生菓子",
+          "valueA": "○",
+          "valueB": "○",
+          "correctAnswer": "match"
+        },
+        {
+          "id": "cmprow-ep1-gd-02",
+          "fieldLabel": "半生菓子・干菓子",
+          "valueA": "○",
+          "valueB": "○",
+          "correctAnswer": "match"
+        },
+        {
+          "id": "cmprow-ep1-gd-03",
+          "fieldLabel": "餅菓子・まんじゅう・大福餅",
+          "valueA": "○",
+          "valueB": "○",
+          "correctAnswer": "match"
+        },
+        {
+          "id": "cmprow-ep1-gd-04",
+          "fieldLabel": "羊羹",
+          "valueA": "○",
+          "valueB": "○",
+          "correctAnswer": "match"
+        },
+        {
+          "id": "cmprow-ep1-gd-05",
+          "fieldLabel": "煎餅（現在なし）",
+          "valueA": "○",
+          "valueB": "なし（過去の品揃え）",
+          "correctAnswer": "unknown"
+        },
+        {
+          "id": "cmprow-ep1-gd-06",
+          "fieldLabel": "どら焼き・焼菓子",
+          "valueA": "○",
+          "valueB": "○",
+          "correctAnswer": "match"
+        },
+        {
+          "id": "cmprow-ep1-gd-07",
+          "fieldLabel": "洋菓子・パン",
+          "valueA": "○",
+          "valueB": "○（最近開始）",
+          "correctAnswer": "match"
+        }
+      ],
+      "resultCardTexts": ["父の仕事を一つ残らず残したかった — 娘の記憶の中の九十九屋"]
+    }
+  ],
+  "rebuttalScenario": {
+    "npcClaimText": "娘は計画的に商標を乗っ取った",
+    "claims": [
+      {
+        "id": "claim-ep1-01",
+        "text": "計画的に",
+        "isCorrect": true,
+        "isDisabled": false
+      },
+      {
+        "id": "claim-ep1-02",
+        "text": "商標を",
+        "isCorrect": false,
+        "isDisabled": false
+      },
+      {
+        "id": "claim-ep1-03",
+        "text": "乗っ取った",
+        "isCorrect": false,
+        "isDisabled": false
+      }
+    ],
+    "evidenceRequirement": {
+      "mode": "single",
+      "requiredCardIds": ["cmp-1-timeline-blank"]
+    },
+    "hintTexts": [
+      "この主張には筋が通らない点があります",
+      "時系列を見てください。開店と出願の間隔に注目",
+      "計画的ならば…？先願主義を考えると"
+    ],
+    "cooperativeText": "書類は前から準備してあった。でも2ヶ月間、出さなかった。入院を知って初めて、出す決断をした。これは「チャンスを待っていた」人間の行動ではありません。出せなかったんです。"
+  }
 }

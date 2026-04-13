@@ -62,6 +62,7 @@ export interface EliminationPairing {
   factCardRecordId: string
   factCardField: string
   hypothesisId: string
+  feedbackText?: string
 }
 
 /** 仮説パネル状態（state_management.md §4.1） */
