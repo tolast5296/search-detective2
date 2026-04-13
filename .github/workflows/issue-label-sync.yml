@@ -1,0 +1,80 @@
+name: Issue ラベル自動遷移
+
+on:
+  pull_request:
+    types: [opened, reopened, closed]
+
+jobs:
+  sync-labels:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: read
+    steps:
+      - name: PR本文からIssue番号を抽出してラベルを遷移
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const prBody = context.payload.pull_request.body || '';
+            const prMerged = context.payload.pull_request.merged;
+            const prState = context.payload.pull_request.state;
+            const action = context.payload.action;
+
+            // PR本文から Closes #番号 / Fixes #番号 を抽出
+            const issueNumbers = [];
+            const regex = /(?:closes|fixes)\s+#(\d+)/gi;
+            let match;
+            while ((match = regex.exec(prBody)) !== null) {
+              issueNumbers.push(parseInt(match[1]));
+            }
+
+            if (issueNumbers.length === 0) {
+              console.log('PR本文にCloses/Fixes #番号が見つかりません。スキップします。');
+              return;
+            }
+
+            for (const issueNumber of issueNumbers) {
+              console.log(`Issue #${issueNumber} のラベルを処理します...`);
+
+              // 現在のラベルを取得
+              const { data: issue } = await github.rest.issues.get({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issueNumber,
+              });
+              const currentLabels = issue.labels.map(l => l.name);
+
+              if (action === 'opened' || action === 'reopened') {
+                // PR作成/再オープン → status:in-progress を外して status:review を付与
+                if (currentLabels.includes('status:in-progress')) {
+                  await github.rest.issues.removeLabel({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: issueNumber,
+                    name: 'status:in-progress',
+                  });
+                  console.log(`Issue #${issueNumber}: status:in-progress を削除`);
+                }
+                if (!currentLabels.includes('status:review')) {
+                  await github.rest.issues.addLabels({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: issueNumber,
+                    labels: ['status:review'],
+                  });
+                  console.log(`Issue #${issueNumber}: status:review を付与`);
+                }
+              } else if (action === 'closed' && !prMerged) {
+                // PRがマージされずにクローズ → status:review を外す（Issueを再び着手可能にする）
+                if (currentLabels.includes('status:review')) {
+                  await github.rest.issues.removeLabel({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: issueNumber,
+                    name: 'status:review',
+                  });
+                  console.log(`Issue #${issueNumber}: PRクローズ（未マージ）のため status:review を削除`);
+                }
+              }
+              // PRマージ時はGitHubがIssueを自動クローズするため、ラベル操作は不要
+            }
