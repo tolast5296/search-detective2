@@ -76,4 +76,5 @@ jobs:
                   const reason = prMerged ? 'マージ完了' : '未マージクローズ';
                   console.log(`Issue #${issueNumber}: ${reason}のため status:review を削除`);
                 }
+              }
             }
