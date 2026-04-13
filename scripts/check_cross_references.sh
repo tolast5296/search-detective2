@@ -122,6 +122,9 @@ for md_file in "${MD_FILES[@]}"; do
     # 旧セクション番号はスキップ
     [[ "$line_content" == *"旧${ref}"* || "$line_content" == *"旧セクション"*"${sec_num}"* ]] && continue
 
+    # 例示テキスト内のセクション参照はスキップ（「例：」「例:」の後に出現）
+    [[ "$line_content" == *"例："*"${ref}"* || "$line_content" == *"例:"*"${ref}"* ]] && continue
+
     target_file=""
 
     # 1. Markdownリンクから明示的なターゲットファイルを抽出

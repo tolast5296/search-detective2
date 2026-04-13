@@ -115,18 +115,15 @@ check_term() {
       echo "$cleaned" | grep -q "Phase" 2>/dev/null || continue
     fi
 
-    # 文脈依存: TSUKUMO/ツクモはナラティブ系ファイルで常に許容
+    # 文脈依存: TSUKUMO/ツクモはゲーム内架空企業名としてドキュメント全体で許容
     if [ "$severity" = "warn" ] && [[ "$term" == "TSUKUMO" || "$term" == "ツクモ" ]]; then
-      case "$file" in
-        *episodes/*|*records/*|*game_design_spec*|*foreshadowing_management*|*brand_concept*|*evaluation/*)
-          continue
-          ;;
-      esac
+      continue
     fi
 
-    # 文脈依存: 分野はIP法文脈の行のみ警告（一般的な「技術分野」等は許容）
+    # 文脈依存: 分野は「特許分野」「商標分野」等のIP法域用法のみ警告
+    # 「技術分野」「医療分野」「AI分野」等のテクノロジードメイン用法は許容
     if [ "$severity" = "warn" ] && [ "$term" = "分野" ]; then
-      if ! echo "$stripped" | grep -qE '(特許|商標|意匠|知的財産|知財|法域)'; then
+      if ! echo "$stripped" | grep -qP '(特許|商標|意匠|知的財産|知財).{0,2}分野'; then
         continue
       fi
     fi
