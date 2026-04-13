@@ -99,6 +99,7 @@ scripts/
 
 ### ロードマップ進捗
 - セッション開始時に `bash scripts/get_implementation_progress.sh` を実行し、実装フェーズの進捗と次の作業を確認すること
+- Issue探索時は `bash scripts/get_implementation_progress.sh --next` の出力を起点とし、候補の先頭から `status:in-progress` / `status:review` ラベルがないIssueを選ぶこと。GitHub APIでの全件スキャンは候補が空の場合のみ行う
 - セッション開始時に `bash scripts/check_all.sh --quick` を実行し、設計書の整合性を確認すること
 - 実装フェーズの進捗管理は `docs/implementation_progress.md` で行う（運用ルールは `docs/issue_management.md` §8.4 参照）
 - 設計書の進捗管理は `docs/design_roadmap.md` の進捗トラッカーで行う
@@ -112,10 +113,7 @@ scripts/
 - ラベルは `scope:*`（必須・排他）、`type:*`（必須・排他）、`comp:*`（必須・複数可）を付与すること
 - Issue間の依存関係は本文の「依存関係」セクションで `Blocked by` / `Blocks` を明示すること
 - ブランチ名は `feat/issue-{番号}-{slug}` 形式とする
-- **Issue着手前の排他チェック（必須）**: 以下のいずれかに該当するIssueには着手しないこと
-  - `status:in-progress` または `status:review` ラベルが付いている
-  - リンクされたオープンなPRが存在する
-  - `feat/issue-{番号}-*` ブランチがリモートに存在する
+- **Issue着手前の排他チェック（必須）**: `status:in-progress` または `status:review` ラベルが付いているIssueには着手しないこと
 - 着手時は `status:in-progress` を付与してから作業を開始すること
 - PR作成後、`status:in-progress` → `status:review` へのラベル遷移を確認すること（GitHub Actionsで自動化）
 
