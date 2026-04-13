@@ -132,27 +132,18 @@ describe('SearchPane', () => {
     expect(screen.getByRole('button', { name: 'クリア' })).toBeInTheDocument()
   })
 
-  it('エピソード読み込み時にレコードがストアに設定される', async () => {
-    const api = mockApi()
-    render(<SearchPane visible={true} />)
-
-    await waitFor(() => {
-      expect(api.episodeLoad).toHaveBeenCalledWith(1)
-    })
-
-    await waitFor(() => {
-      expect(useSearchStore.getState().allRecords).toHaveLength(4)
-    })
+  it('レコードが事前にセットされている場合に検索可能', () => {
+    mockApi()
+    // AppShellがエピソード読み込み時にsetRecordsを呼ぶ（SearchPaneは自身では読み込まない）
+    useSearchStore.getState().setRecords(ep1Records)
+    expect(useSearchStore.getState().allRecords).toHaveLength(4)
   })
 
   it('検索フォーム入力→検索実行→結果一覧表示→レコード選択→詳細表示の一連のフロー', async () => {
     mockApi()
+    // AppShellが事前にレコードをセットする想定
+    useSearchStore.getState().setRecords(ep1Records)
     render(<SearchPane visible={true} />)
-
-    // エピソードロード完了を待つ
-    await waitFor(() => {
-      expect(useSearchStore.getState().allRecords).toHaveLength(4)
-    })
 
     // キーワード入力
     const keywordInput = screen.getByLabelText('キーワード')
@@ -180,13 +171,10 @@ describe('SearchPane', () => {
     expect(screen.getByRole('tab', { name: '指定商品・区分' })).toBeInTheDocument()
   })
 
-  it('レコード未選択時に案内文が表示される', async () => {
+  it('レコード未選択時に案内文が表示される', () => {
     mockApi()
+    useSearchStore.getState().setRecords(ep1Records)
     render(<SearchPane visible={true} />)
-
-    await waitFor(() => {
-      expect(useSearchStore.getState().allRecords).toHaveLength(4)
-    })
 
     expect(screen.getByText('レコードを選択してください')).toBeInTheDocument()
   })

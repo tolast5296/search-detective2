@@ -1,4 +1,4 @@
-import { useEffect, useCallback } from 'react'
+import { useCallback } from 'react'
 import { useSearchStore } from '@renderer/stores/searchStore'
 import { useGameStore } from '@renderer/stores/gameStore'
 import { SearchForm } from '@renderer/components/search/SearchForm'
@@ -31,35 +31,10 @@ export function SearchPane({ visible }: SearchPaneProps): JSX.Element {
   const selectRecord = useSearchStore((s) => s.selectRecord)
   const setActiveTab = useSearchStore((s) => s.setActiveTab)
   const setSortOrder = useSearchStore((s) => s.setSortOrder)
-  const setRecords = useSearchStore((s) => s.setRecords)
   const reexecuteHistory = useSearchStore((s) => s.reexecuteHistory)
   const editFormFromHistory = useSearchStore((s) => s.editFormFromHistory)
   const clearSearchHistory = useSearchStore((s) => s.clearSearchHistory)
   const toggleHistoryPanel = useSearchStore((s) => s.toggleHistoryPanel)
-
-  const currentEpisode = useGameStore((s) => s.phase.currentEpisode)
-
-  // エピソード読み込み（data_flow.md §2 準拠）
-  useEffect(() => {
-    let cancelled = false
-
-    async function loadEpisode(): Promise<void> {
-      try {
-        const result = await window.api.episodeLoad(currentEpisode)
-        if (cancelled) return
-        if (result.success) {
-          setRecords(result.data.records)
-        }
-      } catch {
-        // IPC未接続時（テスト環境等）は静かに失敗する
-      }
-    }
-
-    loadEpisode()
-    return () => {
-      cancelled = true
-    }
-  }, [currentEpisode, setRecords])
 
   const addFactCard = useGameStore((s) => s.addFactCard)
 
