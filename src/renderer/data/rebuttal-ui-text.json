@@ -1,0 +1,32 @@
+{
+  "npcPanel": {
+    "labelPrefix": "の主張"
+  },
+  "claimHighlight": {
+    "lockedTooltip": "証拠が足りません"
+  },
+  "evidenceTray": {
+    "submitButton": "突きつける",
+    "clearButton": "クリア",
+    "dropHint": "調査ボードからカードをドロップ",
+    "duplicateFlash": "このカードは既にトレイにあります"
+  },
+  "dialogue": {
+    "speakerLabel": "パテ太郎"
+  },
+  "success": {
+    "truthLabel": "真相"
+  },
+  "factCardMini": {
+    "deleteTooltip": "カードを除去",
+    "categories": {
+      "date": "日付",
+      "person": "人物",
+      "classification": "分類",
+      "claim": "権利範囲",
+      "status": "状態",
+      "quote": "引用",
+      "relation": "関連"
+    }
+  }
+}
