@@ -1,0 +1,127 @@
+/* ==========================================================================
+ * Design Tokens — 検索探偵パテ太郎
+ * design_system.md §1 / brand_concept.md §3.4-3.5 準拠
+ * ========================================================================== */
+
+:root {
+  /* ---------- §1.1 カラートークン ---------- */
+
+  /* Primary — 装丁 */
+  --color-bg-base: #f5efe0;
+  --color-bg-base-soft: #faf6ea;
+  --color-ink-primary: #1a1a2e;
+  --color-ink-secondary: #2b2f4a;
+
+  /* Secondary — 和装アクセント */
+  --color-accent-shu: #c8102e;
+  --color-accent-wakakusa: #7a9e54;
+  --color-accent-ai: #2e5077;
+
+  /* Tertiary — 寒色（検索UI内のみ） */
+  --color-cool-cyan: #8dc5d6;
+  --color-cool-lavender: #bfb3d9;
+
+  /* Semantic */
+  --color-semantic-success: var(--color-accent-wakakusa);
+  --color-semantic-error: var(--color-accent-shu);
+  --color-semantic-warning: #d4a017;
+  --color-semantic-info: var(--color-accent-ai);
+
+  /* 事実カード色分け */
+  --color-card-date: #3a6ea5;
+  --color-card-person: var(--color-accent-wakakusa);
+  --color-card-classification: #c9a227;
+  --color-card-claim: #c86b3c;
+  --color-card-status: #8a8578;
+  --color-card-quote: var(--color-bg-base-soft);
+  --color-card-relation: #6b5b95;
+
+  /* ---------- §1.2 タイポグラフィ ---------- */
+
+  /* フォントファミリー */
+  --font-mincho: '游明朝', 'Yu Mincho', 'ヒラギノ明朝 ProN', 'Hiragino Mincho ProN', serif;
+  --font-gothic:
+    '游���シック', 'Yu Gothic', 'ヒラギノ角ゴ ProN', 'Hiragino Kaku Gothic ProN', sans-serif;
+  --font-mono: 'Roboto Mono', 'SF Mono', Menlo, monospace;
+  --font-en-sans: 'Inter', 'Source Sans 3', sans-serif;
+  --font-en-serif: 'Source Serif 4', serif;
+
+  /* フォントサイズ（1.25倍比 等比スケール） */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-md: 18px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 32px;
+  --font-size-3xl: 48px;
+
+  /* フォントウェイト */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-demibold: 600;
+  --font-weight-bold: 700;
+
+  /* 行間 */
+  --line-height-tight: 1.4;
+  --line-height-base: 1.7;
+  --line-height-loose: 2;
+
+  /* 字間 */
+  --letter-spacing-normal: 0.02em;
+  --letter-spacing-wide: 0.08em;
+
+  /* ---------- §1.3 余白トークン（4pxベース） ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ---------- §1.4 角丸・影・境界線 ---------- */
+
+  /* 角丸 */
+  --radius-screen: 8px;
+  --radius-card: 4px;
+  --radius-button: 2px;
+  --radius-pill: 9999px;
+
+  /* 影 */
+  --shadow-screen-edge: inset 0 0 24px rgba(26, 26, 46, 0.15);
+  --shadow-screen-edge-strong: inset 0 0 32px rgba(26, 26, 46, 0.25);
+  --shadow-card: 0 2px 8px rgba(26, 26, 46, 0.08);
+  --shadow-modal: 0 8px 32px rgba(26, 26, 46, 0.18);
+
+  /* 境界線 */
+  --border-hairline: 1px solid var(--color-ink-primary);
+  --border-thick: 2px solid var(--color-ink-primary);
+  --border-subtle: 1px solid rgba(26, 26, 46, 0.2);
+
+  /* ---------- §1.5 z-indexレイヤー ---------- */
+  --z-base: 0;
+  --z-investigation-board: 10;
+  --z-sticky: 20;
+  --z-dropdown: 100;
+  --z-modal-backdrop: 900;
+  --z-modal: 1000;
+  --z-toast: 1100;
+  --z-overlay-phase3a: 1500;
+  --z-offu-flash: 2000;
+
+  /* ---------- §1.6 アニメーション ---------- */
+
+  /* 持続時間 */
+  --duration-instant: 80ms;
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 400ms;
+  --duration-deliberate: 800ms;
+
+  /* イージング */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0, 1);
+  --ease-accelerate: cubic-bezier(0.3, 0, 1, 1);
+}
