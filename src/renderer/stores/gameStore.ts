@@ -16,12 +16,20 @@ import type {
   ComparisonDefinition,
   ComparisonAnswer,
   JudgmentMark,
+  RebuttalConfig,
+  RebuttalEvent,
+  RebuttalState,
 } from '@common/game-types'
 import type { EpisodeScript } from '@common/ipc-types'
 import { setLoadedScenes, findScene, resetLoadedScenes } from '@renderer/stores/novelSceneCache'
 import { validateFactCardAddition, snapToGrid } from '@renderer/logic/investigationBoard'
 import { buildComparisonRows, generateResultCard } from '@renderer/logic/crossReference'
 import { validateElimination, checkLockRelease } from '@renderer/logic/hypothesisElimination'
+import {
+  validateContradictionSelection,
+  validateEvidenceSet,
+  determineRebuttalTransition,
+} from '@renderer/logic/rebuttal'
 
 /** gameStore アクション型 */
 export interface GameActions {
@@ -54,6 +62,14 @@ export interface GameActions {
   setRowJudgment: (rowId: string, judgment: ComparisonAnswer) => void
   completeCrossReference: (resultCardId: string) => void
   closeCrossReference: () => void
+  startRebuttal: (config: RebuttalConfig) => void
+  advanceRebuttalState: (event: RebuttalEvent) => void
+  selectContradiction: (claimId: string) => { correct: boolean }
+  addEvidenceToTray: (factCardId: string) => { added: boolean; reason?: string }
+  removeEvidenceFromTray: (factCardId: string) => void
+  clearEvidenceTray: () => void
+  submitEvidence: () => { correct: boolean; reason?: string }
+  endRebuttal: () => void
 }
 
 const initialPhase: PhaseState = {
@@ -516,6 +532,125 @@ export const useGameStore = create<GameState & GameActions>()(
           false,
           'closeCrossReference',
         )
+      },
+
+      startRebuttal: (config: RebuttalConfig) => {
+        const rebuttal: RebuttalState = {
+          phase: 'npc-assertion',
+          npcClaimText: config.npcClaimText,
+          claims: config.claims,
+          selectedClaimId: null,
+          evidenceTray: [],
+          evidenceRequirement: config.evidenceRequirement,
+          wrongAttempts: 0,
+          hintTexts: config.hintTexts,
+          cooperativeText: config.cooperativeText,
+        }
+        set({ activeRebuttal: rebuttal }, false, 'startRebuttal')
+      },
+
+      advanceRebuttalState: (event: RebuttalEvent) => {
+        const { activeRebuttal } = get()
+        if (!activeRebuttal) return
+        const nextPhase = determineRebuttalTransition(activeRebuttal.phase, event)
+        if (nextPhase === activeRebuttal.phase) return
+        set(
+          { activeRebuttal: { ...activeRebuttal, phase: nextPhase } },
+          false,
+          'advanceRebuttalState',
+        )
+      },
+
+      selectContradiction: (claimId: string) => {
+        const { activeRebuttal } = get()
+        if (!activeRebuttal) return { correct: false }
+        const correctClaim = activeRebuttal.claims.find((c) => c.isCorrect)
+        if (!correctClaim) return { correct: false }
+        const correct = validateContradictionSelection(claimId, correctClaim.id)
+        if (correct) {
+          set(
+            { activeRebuttal: { ...activeRebuttal, selectedClaimId: claimId } },
+            false,
+            'selectContradiction',
+          )
+        }
+        return { correct }
+      },
+
+      addEvidenceToTray: (factCardId: string) => {
+        const { activeRebuttal } = get()
+        if (!activeRebuttal) return { added: false, reason: 'no_rebuttal' }
+        if (activeRebuttal.evidenceTray.includes(factCardId)) {
+          return { added: false, reason: 'duplicate' }
+        }
+        const maxCards = activeRebuttal.evidenceRequirement.mode === 'single' ? 1 : 4
+        if (activeRebuttal.evidenceTray.length >= maxCards) {
+          return { added: false, reason: 'tray_full' }
+        }
+        set(
+          {
+            activeRebuttal: {
+              ...activeRebuttal,
+              evidenceTray: [...activeRebuttal.evidenceTray, factCardId],
+            },
+          },
+          false,
+          'addEvidenceToTray',
+        )
+        return { added: true }
+      },
+
+      removeEvidenceFromTray: (factCardId: string) => {
+        const { activeRebuttal } = get()
+        if (!activeRebuttal) return
+        set(
+          {
+            activeRebuttal: {
+              ...activeRebuttal,
+              evidenceTray: activeRebuttal.evidenceTray.filter((id) => id !== factCardId),
+            },
+          },
+          false,
+          'removeEvidenceFromTray',
+        )
+      },
+
+      clearEvidenceTray: () => {
+        const { activeRebuttal } = get()
+        if (!activeRebuttal) return
+        set({ activeRebuttal: { ...activeRebuttal, evidenceTray: [] } }, false, 'clearEvidenceTray')
+      },
+
+      submitEvidence: () => {
+        const { activeRebuttal } = get()
+        if (!activeRebuttal) return { correct: false, reason: 'no_rebuttal' }
+        const result = validateEvidenceSet(
+          activeRebuttal.evidenceTray,
+          activeRebuttal.evidenceRequirement,
+        )
+        if (result.valid) {
+          const nextPhase = determineRebuttalTransition('judging', 'correct')
+          set({ activeRebuttal: { ...activeRebuttal, phase: nextPhase } }, false, 'submitEvidence')
+          return { correct: true }
+        }
+        const nextPhase = determineRebuttalTransition('judging', 'wrong')
+        set(
+          {
+            activeRebuttal: {
+              ...activeRebuttal,
+              phase: nextPhase,
+              wrongAttempts: activeRebuttal.wrongAttempts + 1,
+              evidenceTray: [],
+            },
+          },
+          false,
+          'submitEvidence',
+        )
+        return { correct: false, reason: result.reason }
+      },
+
+      endRebuttal: () => {
+        set({ activeRebuttal: null }, false, 'endRebuttal')
       },
     })),
     { name: 'gameStore' },
