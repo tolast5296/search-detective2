@@ -43,6 +43,7 @@ export interface InvestigationBoardState {
   factCards: FactCard[]
   connections: Connection[]
   isReadOnly: boolean
+  isCollapsed: boolean
   canvasScrollPosition: { x: number; y: number }
 }
 

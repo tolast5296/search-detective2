@@ -1,0 +1,24 @@
+{
+  "header": {
+    "title": "調査ボード",
+    "cardCount": "件",
+    "collapse": "折りたたむ",
+    "expand": "展開する"
+  },
+  "factCard": {
+    "deleteTooltip": "カードを削除",
+    "categories": {
+      "date": "日付",
+      "person": "人物",
+      "classification": "分類",
+      "claim": "権利範囲",
+      "status": "状態",
+      "quote": "引用",
+      "relation": "関連"
+    }
+  },
+  "connectionLine": {
+    "deleteTooltip": "接続線を削除"
+  },
+  "emptyState": "検索結果からカードをピン留めしてください"
+}

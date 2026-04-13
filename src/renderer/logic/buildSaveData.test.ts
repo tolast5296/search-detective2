@@ -23,6 +23,7 @@ function createGameState(overrides?: Partial<GameState>): GameState {
       factCards: [],
       connections: [],
       isReadOnly: false,
+      isCollapsed: false,
       canvasScrollPosition: { x: 0, y: 0 },
     },
     hypotheses: { hypotheses: [], eliminatedStack: [] },

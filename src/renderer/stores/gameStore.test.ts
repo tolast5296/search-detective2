@@ -32,6 +32,7 @@ describe('gameStore', () => {
       expect(investigationBoard.factCards).toEqual([])
       expect(investigationBoard.connections).toEqual([])
       expect(investigationBoard.isReadOnly).toBe(false)
+      expect(investigationBoard.isCollapsed).toBe(false)
       expect(investigationBoard.canvasScrollPosition).toEqual({ x: 0, y: 0 })
     })
 
@@ -137,6 +138,172 @@ describe('gameStore', () => {
       useGameStore.getState().resetEpisode(2)
       // resetEpisode はhintModeを明示的にセットしないため、前の値が維持される
       expect(useGameStore.getState().hintMode).toBe('solo')
+    })
+  })
+
+  describe('addFactCard', () => {
+    const card = {
+      id: 'card-1',
+      category: 'quote' as const,
+      value: '九十九屋',
+      sourceRecordId: 'R-TM1-01',
+      sourceField: 'markText',
+      position: { x: 10.5, y: 20.7 },
+      isSelected: false,
+    }
+
+    it('カードを追加できる', () => {
+      const result = useGameStore.getState().addFactCard(card)
+      expect(result.added).toBe(true)
+      expect(useGameStore.getState().investigationBoard.factCards).toHaveLength(1)
+    })
+
+    it('座標が整数にスナップされる', () => {
+      useGameStore.getState().addFactCard(card)
+      const added = useGameStore.getState().investigationBoard.factCards[0]
+      expect(added.position).toEqual({ x: 11, y: 21 })
+    })
+
+    it('重複カードは追加されない', () => {
+      useGameStore.getState().addFactCard(card)
+      const result = useGameStore.getState().addFactCard({ ...card, id: 'card-2' })
+      expect(result.added).toBe(false)
+      expect(result.reason).toBe('duplicate')
+      expect(useGameStore.getState().investigationBoard.factCards).toHaveLength(1)
+    })
+  })
+
+  describe('removeFactCard', () => {
+    it('カードを削除できる', () => {
+      const card = {
+        id: 'card-1',
+        category: 'quote' as const,
+        value: 'test',
+        sourceRecordId: 'R-TM1-01',
+        sourceField: 'markText',
+        position: { x: 0, y: 0 },
+        isSelected: false,
+      }
+      useGameStore.getState().addFactCard(card)
+      useGameStore.getState().removeFactCard('card-1')
+      expect(useGameStore.getState().investigationBoard.factCards).toHaveLength(0)
+    })
+
+    it('関連する接続線も連動削除される', () => {
+      const cardA = {
+        id: 'a',
+        category: 'quote' as const,
+        value: 'A',
+        sourceRecordId: 'r1',
+        sourceField: 'f1',
+        position: { x: 0, y: 0 },
+        isSelected: false,
+      }
+      const cardB = {
+        id: 'b',
+        category: 'person' as const,
+        value: 'B',
+        sourceRecordId: 'r2',
+        sourceField: 'f2',
+        position: { x: 100, y: 0 },
+        isSelected: false,
+      }
+      useGameStore.getState().addFactCard(cardA)
+      useGameStore.getState().addFactCard(cardB)
+      useGameStore.getState().addConnection('a', 'b', 'link')
+
+      expect(useGameStore.getState().investigationBoard.connections).toHaveLength(1)
+      useGameStore.getState().removeFactCard('a')
+      expect(useGameStore.getState().investigationBoard.connections).toHaveLength(0)
+    })
+  })
+
+  describe('updateCardPosition', () => {
+    it('カードの位置を更新する', () => {
+      const card = {
+        id: 'card-1',
+        category: 'quote' as const,
+        value: 'test',
+        sourceRecordId: 'R-TM1-01',
+        sourceField: 'markText',
+        position: { x: 0, y: 0 },
+        isSelected: false,
+      }
+      useGameStore.getState().addFactCard(card)
+      useGameStore.getState().updateCardPosition('card-1', { x: 150.3, y: 200.7 })
+      const updated = useGameStore.getState().investigationBoard.factCards[0]
+      expect(updated.position).toEqual({ x: 150, y: 201 })
+    })
+  })
+
+  describe('addConnection / removeConnection', () => {
+    it('接続線を追加・削除できる', () => {
+      const cardA = {
+        id: 'a',
+        category: 'quote' as const,
+        value: 'A',
+        sourceRecordId: 'r1',
+        sourceField: 'f1',
+        position: { x: 0, y: 0 },
+        isSelected: false,
+      }
+      const cardB = {
+        id: 'b',
+        category: 'person' as const,
+        value: 'B',
+        sourceRecordId: 'r2',
+        sourceField: 'f2',
+        position: { x: 100, y: 0 },
+        isSelected: false,
+      }
+      useGameStore.getState().addFactCard(cardA)
+      useGameStore.getState().addFactCard(cardB)
+
+      useGameStore.getState().addConnection('a', 'b', '関連')
+      const conns = useGameStore.getState().investigationBoard.connections
+      expect(conns).toHaveLength(1)
+      expect(conns[0].label).toBe('関連')
+
+      useGameStore.getState().removeConnection(conns[0].id)
+      expect(useGameStore.getState().investigationBoard.connections).toHaveLength(0)
+    })
+
+    it('同一ペアの重複接続線は追加されない', () => {
+      const cardA = {
+        id: 'a',
+        category: 'quote' as const,
+        value: 'A',
+        sourceRecordId: 'r1',
+        sourceField: 'f1',
+        position: { x: 0, y: 0 },
+        isSelected: false,
+      }
+      const cardB = {
+        id: 'b',
+        category: 'person' as const,
+        value: 'B',
+        sourceRecordId: 'r2',
+        sourceField: 'f2',
+        position: { x: 100, y: 0 },
+        isSelected: false,
+      }
+      useGameStore.getState().addFactCard(cardA)
+      useGameStore.getState().addFactCard(cardB)
+
+      useGameStore.getState().addConnection('a', 'b')
+      useGameStore.getState().addConnection('a', 'b')
+      useGameStore.getState().addConnection('b', 'a') // 逆向きも重複
+      expect(useGameStore.getState().investigationBoard.connections).toHaveLength(1)
+    })
+  })
+
+  describe('toggleBoardCollapse', () => {
+    it('折りたたみ状態をトグルする', () => {
+      expect(useGameStore.getState().investigationBoard.isCollapsed).toBe(false)
+      useGameStore.getState().toggleBoardCollapse()
+      expect(useGameStore.getState().investigationBoard.isCollapsed).toBe(true)
+      useGameStore.getState().toggleBoardCollapse()
+      expect(useGameStore.getState().investigationBoard.isCollapsed).toBe(false)
     })
   })
 
