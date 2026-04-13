@@ -52,7 +52,8 @@ describe('SearchForm', () => {
 
     it('検索ボタンとクリアボタンが表示される', () => {
       renderForm()
-      expect(screen.getByRole('button', { name: /検索/ })).toBeInTheDocument()
+      // 空欄時の検索ボタンは aria-label で accessible name が変わる
+      expect(screen.getByRole('button', { name: /少なくとも/ })).toBeInTheDocument()
       expect(screen.getByRole('button', { name: 'クリア' })).toBeInTheDocument()
     })
   })
@@ -106,7 +107,7 @@ describe('SearchForm', () => {
   describe('バリデーション', () => {
     it('全フィールド空欄時に検索ボタンが非活性になる', () => {
       renderForm()
-      expect(screen.getByRole('button', { name: /検索/ })).toBeDisabled()
+      expect(screen.getByRole('button', { name: /少なくとも/ })).toBeDisabled()
     })
 
     it('フィールドに値がある場合は検索ボタンが活性になる', () => {
