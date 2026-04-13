@@ -10,6 +10,7 @@ docs/
 ├── glossary.md                  — 用語集（正式用語・表記揺れ対応表）
 ├── dependency_map.md            — 文書間依存関係マップ
 ├── design_roadmap.md            — 設計書充実ロードマップ
+├── implementation_progress.md   — 実装フェーズ進捗トラッカー（マイルストーン別Issue進捗）
 ├── issue_management.md          — GitHub Issue管理要領（実装フェーズのタスク管理規約）
 ├── testing_guide.md             — テスト管理要領（作成・実行・フィードバック規約）
 ├── 仕様書.md                    — 文書案内インデックス（非正本）

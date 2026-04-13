@@ -397,6 +397,8 @@ Electron + React + TypeScript の具体的なアーキテクチャを定義す�
 3. **実装着手可能** — コーディング時に設計判断で迷う場面がない
 4. **素材発注可能** — アセット一覧に基づいて画像・音声の制作を開始できる
 
+> **実装フェーズの進捗管理は [implementation_progress.md](implementation_progress.md) に移行済み。**
+
 ---
 
 ## 進捗管理方針

@@ -251,21 +251,37 @@ Open → In Progress → Review → Closed
 
 ## 8. 進捗の可視化
 
-### 8.1 GitHub Projects
+### 8.1 進捗トラッカー
 
-- **ボード名**: `検索探偵パテ太郎 — 実装`
-- **列構成**: `Backlog` → `Ready` → `In Progress` → `Review` → `Done`
-- マイルストーンでフィルタリングして、MVP/Extendedの進捗を個別に確認できるようにする
+- **[implementation_progress.md](implementation_progress.md)** でマイルストーン別のIssue進捗を管理する
+- サマリーテーブルで全体の完了率を確認し、詳細セクションでIssue単位の進捗を追跡する
+- `design_roadmap.md` の進捗トラッカーと同じチェックリスト形式
 
-### 8.2 定期確認
+### 8.2 GitHub Milestones
+
+- GitHubのMilestone機能でIssueをM0〜M9, E1〜E5に紐付ける
+- Milestone進捗バーで完了率を視覚的に確認できる
+- 完了したMilestoneはcloseする
+
+### 8.3 定期確認
 
 - マイルストーン単位で進捗を確認する
 - MVP完成時（M9完了後）に `game_evaluation_guide.md` による再評価を実施する（[design_roadmap.md 実装スコープ方針](design_roadmap.md#実装スコープ方針mvpextended-2段階) 参照）
+
+### 8.4 進捗トラッカー運用ルール
+
+| タイミング | 更新内容 |
+|-----------|---------|
+| Issue close時 | チェックボックスを `[x]` に更新、サマリーの進捗数・ステータスを更新 |
+| マイルストーン全Issue完了時 | 見出しに ✅ を追加、サマリーのステータスを「完了」に更新 |
+| 新規Issue作成時 | 該当マイルストーンのセクションにエントリを追加 |
+| blocked解消時 | サマリーのステータスを「着手可」に更新 |
 
 ## 変更履歴
 
 | 日付 | 変更内容 |
 |------|---------|
+| 2026-04-13 | §8 を再構成: §8.1 進捗トラッカー（implementation_progress.md）、§8.2 GitHub Milestones、§8.3 定期確認、§8.4 運用ルールを新設。旧§8.1 GitHub Projectsは削除（Extendedスコープで検討） |
 | 2026-04-12 | §4.4 排他制御の原則を追記。§7 ラベル遷移ルール表を新設。§7.1 ステップ0「着手前チェック」とステップ1「ラベル付与」を追加、PR作成時のラベル遷移確認を追加 |
 | 2026-04-12 | §7.0 PRとIssueの紐付けルール（自動クローズ）を新設。§7.1 ステップ6にCloses #番号の必須記載を追加 |
 | 2026-04-12 | §6.2 完了時チェックを修正: 複数ブロッカーがある場合、全ブロッカーがクローズ済みの場合のみ `status:blocked` を外す旨を明記 |
