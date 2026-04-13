@@ -1,6 +1,43 @@
 import { create } from 'zustand'
 import { devtools, subscribeWithSelector } from 'zustand/middleware'
-import type { UIState, ErrorState, HintDisplay } from '@common/types/ui'
+import type { UIState, ErrorState, HintDisplay, SettingsState, TextSpeed } from '@common/types/ui'
+
+const SETTINGS_STORAGE_KEY = 'search-detective-settings'
+
+const DEFAULT_SETTINGS: SettingsState = {
+  textSpeed: 'normal',
+  masterVolume: 80,
+}
+
+function loadSettings(): SettingsState {
+  try {
+    const raw = localStorage.getItem(SETTINGS_STORAGE_KEY)
+    if (!raw) return DEFAULT_SETTINGS
+    const parsed: unknown = JSON.parse(raw)
+    if (typeof parsed !== 'object' || parsed === null) return DEFAULT_SETTINGS
+    const obj = parsed as Record<string, unknown>
+    return {
+      textSpeed:
+        obj.textSpeed === 'slow' || obj.textSpeed === 'normal' || obj.textSpeed === 'fast'
+          ? obj.textSpeed
+          : DEFAULT_SETTINGS.textSpeed,
+      masterVolume:
+        typeof obj.masterVolume === 'number' && obj.masterVolume >= 0 && obj.masterVolume <= 100
+          ? obj.masterVolume
+          : DEFAULT_SETTINGS.masterVolume,
+    }
+  } catch {
+    return DEFAULT_SETTINGS
+  }
+}
+
+function persistSettings(settings: SettingsState): void {
+  try {
+    localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings))
+  } catch {
+    // localStorage書き込み失敗は無視
+  }
+}
 
 /** uiStore アクション型 */
 export interface UIActions {
@@ -15,6 +52,8 @@ export interface UIActions {
   resetIdleTimer: () => void
   triggerOfu: (stage: 'O1' | 'O2' | 'O3') => void
   clearOfuStage: () => void
+  setTextSpeed: (speed: TextSpeed) => void
+  setMasterVolume: (volume: number) => void
 }
 
 export const initialUIState: UIState = {
@@ -40,6 +79,7 @@ export const initialUIState: UIState = {
   transitionState: 'idle',
   offuStage: 'O1',
   toast: { message: '', isVisible: false },
+  settings: loadSettings(),
 }
 
 export const useUiStore = create<UIState & UIActions>()(
@@ -88,6 +128,19 @@ export const useUiStore = create<UIState & UIActions>()(
       triggerOfu: (stage: 'O1' | 'O2' | 'O3') => set({ offuStage: stage }, false, 'triggerOfu'),
 
       clearOfuStage: () => set({ offuStage: null }, false, 'clearOfuStage'),
+
+      setTextSpeed: (speed: TextSpeed) => {
+        const settings = { ...useUiStore.getState().settings, textSpeed: speed }
+        persistSettings(settings)
+        set({ settings }, false, 'setTextSpeed')
+      },
+
+      setMasterVolume: (volume: number) => {
+        const clamped = Math.max(0, Math.min(100, volume))
+        const settings = { ...useUiStore.getState().settings, masterVolume: clamped }
+        persistSettings(settings)
+        set({ settings }, false, 'setMasterVolume')
+      },
     })),
     { name: 'uiStore' },
   ),

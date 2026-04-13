@@ -39,6 +39,22 @@ export interface ToastState {
   isVisible: boolean
 }
 
+/** テキスト速度（設定画面） */
+export type TextSpeed = 'slow' | 'normal' | 'fast'
+
+/** テキスト速度→文字/秒 の対応表 */
+export const TEXT_SPEED_CPS: Record<TextSpeed, number> = {
+  slow: 20,
+  normal: 40,
+  fast: 80,
+}
+
+/** ゲーム設定（localStorage永続化、セーブデータ非対象） */
+export interface SettingsState {
+  textSpeed: TextSpeed
+  masterVolume: number
+}
+
 /** uiStore 全体型（state_management.md §4.3） */
 export interface UIState {
   isLoading: boolean
@@ -52,4 +68,5 @@ export interface UIState {
   transitionState: 'idle' | 'transitioning'
   offuStage: OffuStage
   toast: ToastState
+  settings: SettingsState
 }

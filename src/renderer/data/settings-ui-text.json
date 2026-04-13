@@ -1,0 +1,20 @@
+{
+  "screen": {
+    "title": "設定",
+    "closeButton": "閉じる"
+  },
+  "textSpeed": {
+    "label": "テキスト速度",
+    "slow": "遅い",
+    "normal": "普通",
+    "fast": "速い"
+  },
+  "volume": {
+    "label": "音量"
+  },
+  "hintMode": {
+    "label": "ヒントモード",
+    "currentMode": "相棒",
+    "description": "Extended版で3モードから選択できるようになります"
+  }
+}
