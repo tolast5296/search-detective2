@@ -49,5 +49,57 @@
     "patent": "特許",
     "trademark": "商標",
     "design": "意匠"
+  },
+  "recordDetail": {
+    "emptyMessage": "レコードを選択してください",
+    "pinButton": "ピン留め",
+    "tabs": {
+      "trademark": {
+        "bibliography": "書誌事項",
+        "designatedGoods": "指定商品・区分",
+        "prosecutionHistory": "経過情報"
+      },
+      "patent": {
+        "bibliography": "書誌事項",
+        "claims": "特許請求の範囲",
+        "specification": "明細書",
+        "prosecutionHistory": "経過情報"
+      },
+      "design": {
+        "bibliography": "書誌事項",
+        "designImage": "意匠画像",
+        "classification": "分類",
+        "prosecutionHistory": "経過情報"
+      }
+    },
+    "fields": {
+      "displayId": "出願番号／登録番号",
+      "markText": "商標",
+      "applicant": "出願人",
+      "filingDate": "出願日",
+      "registrationDate": "登録日",
+      "status": "状態",
+      "renewalStatus": "更新状態",
+      "niceClassification": "区分",
+      "designatedGoods": "指定商品・役務",
+      "ipcClassification": "IPC分類",
+      "claims": "特許請求の範囲",
+      "technicalField": "技術分野",
+      "problem": "課題",
+      "solution": "解決手段",
+      "article": "物品",
+      "designClassification": "意匠分類",
+      "creator": "創作者"
+    },
+    "stubContent": "（詳細は後続マイルストーンで実装）"
+  },
+  "historyPanel": {
+    "title": "検索履歴",
+    "closeButton": "閉じる",
+    "clearAllButton": "履歴をすべて消去",
+    "reexecuteButton": "再実行",
+    "editFormButton": "フォームへ編集",
+    "hitCountUnit": "件",
+    "emptyMessage": "検索履歴はありません"
   }
 }

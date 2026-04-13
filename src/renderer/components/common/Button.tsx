@@ -6,6 +6,7 @@ interface ButtonProps {
   disabled?: boolean
   type?: 'button' | 'submit' | 'reset'
   children: ReactNode
+  'aria-label'?: string
 }
 
 export function Button({
@@ -14,6 +15,7 @@ export function Button({
   disabled,
   type = 'button',
   children,
+  'aria-label': ariaLabel,
 }: ButtonProps): JSX.Element {
   return (
     <button
@@ -21,6 +23,7 @@ export function Button({
       className={`button button--${variant}`}
       onClick={onClick}
       disabled={disabled}
+      aria-label={ariaLabel}
     >
       {children}
     </button>
