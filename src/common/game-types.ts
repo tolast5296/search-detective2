@@ -64,6 +64,49 @@ export interface HypothesisState {
 /** 照合判定マーク（state_management.md §4.1） */
 export type JudgmentMark = '○' | '×' | '△' | null
 
+/** 対比行の正解判定（cross_reference_view.md §1.9） */
+export type ComparisonAnswer = 'match' | 'mismatch' | 'unknown'
+
+/** 対比行定義（エピソードJSONで定義される正解データ構造） */
+export interface ComparisonDefinition {
+  id: string
+  leftSourceLabel: string
+  rightSourceLabel: string
+  rows: ComparisonDefinitionRow[]
+  resultCardTexts: string[]
+}
+
+/** 対比行定義の各行 */
+export interface ComparisonDefinitionRow {
+  id: string
+  fieldLabel: string
+  valueA: string
+  valueB: string
+  correctAnswer: ComparisonAnswer
+}
+
+/** 照合ビューの対比行（プレイヤー操作用） */
+export interface ComparisonRow {
+  id: string
+  fieldLabel: string
+  valueA: string
+  valueB: string
+  correctAnswer: ComparisonAnswer
+}
+
+/** テキスト差分セグメント（cross_reference_view.md §2.5） */
+export interface DiffSegment {
+  text: string
+  isDifferent: boolean
+}
+
+/** 行判定結果 */
+export interface RowJudgment {
+  rowId: string
+  judgment: ComparisonAnswer
+  isCorrect: boolean
+}
+
 /** 照合行（state_management.md §4.1） */
 export interface CrossReferenceRow {
   fieldName: string
