@@ -122,6 +122,9 @@ for md_file in "${MD_FILES[@]}"; do
     # 旧セクション番号はスキップ
     [[ "$line_content" == *"旧${ref}"* || "$line_content" == *"旧セクション"*"${sec_num}"* ]] && continue
 
+    # 例示テキスト内のセクション参照はスキップ（「例：」「例:」の後に出現）
+    [[ "$line_content" == *"例："*"${ref}"* || "$line_content" == *"例:"*"${ref}"* ]] && continue
+
     target_file=""
 
     # 1. Markdownリンクから明示的なターゲットファイルを抽出
@@ -132,7 +135,8 @@ for md_file in "${MD_FILES[@]}"; do
       if [ -n "$explicit_file" ]; then
         resolved_file=$(cd "$(dirname "$md_file")" && realpath -q "$explicit_file" 2>/dev/null || echo "")
         if [ -n "$resolved_file" ] && [ -f "$resolved_file" ]; then
-          target_file="$resolved_file"
+          # 絶対パスを相対パスに変換（HEADING_CACHEのキーと一致させる）
+          target_file=$(realpath --relative-to="$(pwd)" "$resolved_file")
         fi
       fi
     fi
@@ -184,6 +188,12 @@ while IFS= read -r item; do
   VALID_ITEMS_MAP["$item"]=1
 done < <(sed -n '/^## 7\. 未決定事項/,/^---$/p' "$GAME_SPEC" | grep -oP '^\| \K[0-9]+' | sort -n)
 
+# セクション7の最大項目番号を算出（超過分はGitHub Issue参照として除外）
+MAX_ITEM=0
+for item in "${!VALID_ITEMS_MAP[@]}"; do
+  [ "$item" -gt "$MAX_ITEM" ] && MAX_ITEM="$item"
+done
+
 for md_file in "${MD_FILES[@]}"; do
   file_name=$(basename "$md_file")
 
@@ -216,6 +226,9 @@ for md_file in "${MD_FILES[@]}"; do
     else
       continue
     fi
+
+    # セクション7の範囲外はGitHub Issue参照として除外
+    [ "$item_num" -gt "$MAX_ITEM" ] && continue
 
     line_content="${LINE_CONTENTS3[$line_num]:-}"
     # 見出し行はスキップ
