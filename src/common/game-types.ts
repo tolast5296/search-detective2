@@ -226,6 +226,13 @@ export interface EvaluationMetrics {
   freeDiscoveries: number
 }
 
+/** エピソード解放・クリア進捗（セーブスロットとは独立した永続データ） */
+export interface EpisodeUnlockProgress {
+  unlockedEpisodes: number[]
+  completedEpisodes: number[]
+  bestRanks?: Record<number, string>
+}
+
 /** ヒントモード（state_management.md §4.1） */
 export type HintMode = 'solo' | 'partner' | 'guided'
 

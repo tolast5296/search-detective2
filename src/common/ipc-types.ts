@@ -1,5 +1,6 @@
 import type { BaseRecord } from './types/records'
 import type { SceneData, PhaseTransitionTriggers } from './types/novel'
+import type { EpisodeUnlockProgress } from './game-types'
 
 /** IPC チャンネル名定数（ipc_design.md §6.3） */
 export const IPC_CHANNELS = {
@@ -11,6 +12,8 @@ export const IPC_CHANNELS = {
   // エピソード
   EPISODE_LOAD: 'episode:load',
   EPISODE_PROGRESS: 'episode:progress',
+  EPISODE_UNLOCK_READ: 'episode:unlock-read',
+  EPISODE_UNLOCK_WRITE: 'episode:unlock-write',
   // システム
   APP_GET_VERSION: 'app:get-version',
   APP_QUIT: 'app:quit',
@@ -36,6 +39,7 @@ export type IPCErrorCode =
   | 'SAVE_CORRUPTED'
   | 'EPISODE_NOT_FOUND'
   | 'INVALID_REQUEST'
+  | 'PROGRESS_WRITE_FAILED'
   | 'UNKNOWN'
 
 // ===== セーブ/ロード型（ipc_design.md §5） =====
@@ -126,6 +130,8 @@ export interface PreloadAPI {
   saveDelete(slotId: number): Promise<IPCResult<void>>
   episodeLoad(episodeNumber: number): Promise<IPCResult<EpisodeData>>
   episodeProgress(request: EpisodeProgressRequest): Promise<IPCResult<EpisodeProgress>>
+  readEpisodeProgress(): Promise<IPCResult<EpisodeUnlockProgress>>
+  writeEpisodeProgress(progress: EpisodeUnlockProgress): Promise<IPCResult<void>>
   getVersion(): Promise<IPCResult<string>>
   quit(): void
   onSaveLoaded(callback: (data: SaveData) => void): void
