@@ -107,6 +107,77 @@ describe('uiStore', () => {
     })
   })
 
+  describe('updateIdleTimer', () => {
+    it('最終操作時刻を更新できる', () => {
+      const now = Date.now()
+      useUiStore.getState().updateIdleTimer(now)
+
+      expect(useUiStore.getState().idleTimer.lastInteractionAt).toBe(now)
+    })
+
+    it('currentHintLevel を保持する', () => {
+      useUiStore.setState({
+        idleTimer: { lastInteractionAt: 100, currentHintLevel: 2 },
+      })
+      useUiStore.getState().updateIdleTimer(200)
+
+      expect(useUiStore.getState().idleTimer.currentHintLevel).toBe(2)
+      expect(useUiStore.getState().idleTimer.lastInteractionAt).toBe(200)
+    })
+  })
+
+  describe('showHint', () => {
+    it('ヒントを表示できる', () => {
+      useUiStore.getState().showHint('テストヒント', 'idle')
+
+      const { hint } = useUiStore.getState()
+      expect(hint.isVisible).toBe(true)
+      expect(hint.text).toBe('テストヒント')
+      expect(hint.type).toBe('idle')
+    })
+
+    it('wrongAnswer タイプで表示できる', () => {
+      useUiStore.getState().showHint('誤答ヒント', 'wrongAnswer')
+
+      const { hint } = useUiStore.getState()
+      expect(hint.type).toBe('wrongAnswer')
+    })
+
+    it('stuckDetection タイプで表示できる', () => {
+      useUiStore.getState().showHint('詰まりヒント', 'stuckDetection')
+
+      const { hint } = useUiStore.getState()
+      expect(hint.type).toBe('stuckDetection')
+    })
+  })
+
+  describe('dismissHint', () => {
+    it('ヒントを非表示にできる', () => {
+      useUiStore.getState().showHint('テスト', 'idle')
+      useUiStore.getState().dismissHint()
+
+      const { hint } = useUiStore.getState()
+      expect(hint.isVisible).toBe(false)
+      expect(hint.text).toBe('')
+    })
+  })
+
+  describe('resetIdleTimer', () => {
+    it('アイドルタイマーをリセットできる', () => {
+      useUiStore.setState({
+        idleTimer: { lastInteractionAt: 100, currentHintLevel: 2 },
+        hint: { isVisible: true, text: 'ヒント', type: 'idle' },
+      })
+
+      useUiStore.getState().resetIdleTimer()
+
+      const state = useUiStore.getState()
+      expect(state.idleTimer.currentHintLevel).toBe(0)
+      expect(state.idleTimer.lastInteractionAt).toBeGreaterThan(0)
+      expect(state.hint.isVisible).toBe(false)
+    })
+  })
+
   describe('セーブ対象外の確認', () => {
     it('初期状態に戻せる（ロード時のデフォルト初期化を想定）', () => {
       // 状態を変更
