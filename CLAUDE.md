@@ -84,6 +84,7 @@ scripts/
 ├── prepare_episode_edit.sh      — エピソード編集準備（上記の合成）
 ├── get_roadmap_progress.sh      — ロードマップ進捗確認・手戻り影響分析
 ├── get_implementation_progress.sh — 実装フェーズ進捗確認（マイルストーン別・次の着手可能Issue）
+├── sync_implementation_progress.sh — 進捗トラッカーGitHub同期（Issue状態→チェックボックス自動更新）
 ├── check_file_size.sh           — ソースファイル行数チェック（200行/300行閾値）
 └── check_code.sh                — コード品質チェック一括実行（typecheck/lint/test/行数）
 ```
@@ -98,6 +99,7 @@ scripts/
 - .claude/skills/ — タスク別ガイド（エピソード設計、仕様書レビュー、Electron機能追加等）
 
 ### ロードマップ進捗
+- セッション開始時に `bash scripts/sync_implementation_progress.sh --local` を実行し、進捗トラッカーのサマリーを最新化すること（`GITHUB_TOKEN` がある場合は `--local` なしでAPI同期も可）
 - セッション開始時に `bash scripts/get_implementation_progress.sh` を実行し、実装フェーズの進捗と次の作業を確認すること
 - Issue探索時は `bash scripts/get_implementation_progress.sh --next` の出力を起点とし、候補の先頭から `status:in-progress` / `status:review` ラベルがないIssueを選ぶこと。GitHub APIでの全件スキャンは候補が空の場合のみ行う
 - セッション開始時に `bash scripts/check_all.sh --quick` を実行し、設計書の整合性を確認すること

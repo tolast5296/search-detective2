@@ -280,6 +280,12 @@ bash scripts/get_implementation_progress.sh --next   # 次の着手可能Issue�
 | マイルストーン全Issue完了時 | 見出しに ✅ を追加、サマリーのステータスを「完了」に更新 |
 | 新規Issue作成時 | 該当マイルストーンのセクションにエントリを追加 |
 | blocked解消時 | サマリーのステータスを「着手可」に更新 |
+| 定期同期 | `bash scripts/sync_implementation_progress.sh` でGitHub APIと同期（更新漏れの検出・修正） |
+
+> **同期スクリプトの使い方**
+> - `bash scripts/sync_implementation_progress.sh` — GitHub APIからIssue状態を取得しチェックボックス・サマリーを自動更新（`GITHUB_TOKEN` 環境変数が必要）
+> - `--dry-run` — 差分表示のみ（ファイル変更なし）
+> - `--local` — API不使用、既存チェックボックスからサマリーのみ再計算
 
 ## 9. Issue自動生成
 
