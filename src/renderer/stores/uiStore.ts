@@ -7,6 +7,8 @@ export interface UIActions {
   setError: (error: ErrorState) => void
   clearError: () => void
   setLoading: (isLoading: boolean) => void
+  showToast: (message: string, durationMs?: number) => void
+  hideToast: () => void
 }
 
 export const initialUIState: UIState = {
@@ -31,6 +33,7 @@ export const initialUIState: UIState = {
   frameShadow: 'normal',
   transitionState: 'idle',
   offuStage: 'O1',
+  toast: { message: '', isVisible: false },
 }
 
 export const useUiStore = create<UIState & UIActions>()(
@@ -43,6 +46,15 @@ export const useUiStore = create<UIState & UIActions>()(
       clearError: () => set({ error: null }, false, 'clearError'),
 
       setLoading: (isLoading: boolean) => set({ isLoading }, false, 'setLoading'),
+
+      showToast: (message: string, durationMs = 2000) => {
+        set({ toast: { message, isVisible: true } }, false, 'showToast')
+        setTimeout(() => {
+          set({ toast: { message: '', isVisible: false } }, false, 'hideToast')
+        }, durationMs)
+      },
+
+      hideToast: () => set({ toast: { message: '', isVisible: false } }, false, 'hideToast'),
     })),
     { name: 'uiStore' },
   ),
