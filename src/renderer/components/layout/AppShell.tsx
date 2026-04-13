@@ -9,6 +9,7 @@ import { EpisodeSelect } from '@renderer/components/layout/EpisodeSelect'
 import { SaveLoadScreen } from '@renderer/components/layout/SaveLoadScreen'
 import { SettingsPanel } from '@renderer/components/layout/SettingsPanel'
 import { OfuAnimation } from '@renderer/components/layout/OfuAnimation'
+import { EndingView } from '@renderer/components/novel/EndingView'
 
 type AppScreen = 'title' | 'episode-select' | 'game'
 
@@ -140,6 +141,7 @@ export function AppShell({ version }: AppShellProps): JSX.Element {
       <SettingsPanel isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
       <PeekingEffects />
       <OfuAnimation />
+      <EndingView />
       <Toast />
     </div>
   )
