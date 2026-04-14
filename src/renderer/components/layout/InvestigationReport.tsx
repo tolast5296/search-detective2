@@ -19,6 +19,7 @@ const HINT_MODE_LABELS: Record<HintMode, string> = {
   solo: uiText.hintMode.solo,
   partner: uiText.hintMode.partner,
   guided: uiText.hintMode.guided,
+  none: uiText.hintMode.none,
 }
 
 function formatAxisDescription(
@@ -100,7 +101,7 @@ export function InvestigationReport({
         <header className="investigation-report__header">
           <h1 className="investigation-report__title">
             {uiText.header.title}
-            {hintMode === 'solo' && (
+            {(hintMode === 'solo' || hintMode === 'none') && (
               <span
                 className="investigation-report__badge"
                 role="img"
