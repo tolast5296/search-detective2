@@ -29,7 +29,11 @@ export function determineHintLevel(idleSeconds: number, hintMode: HintMode): Hin
   if (idleSeconds < 0) return 0
 
   switch (hintMode) {
+    case 'none':
+      return 0
+
     case 'solo':
+      if (idleSeconds >= PARTNER_LEVEL1_THRESHOLD) return 1
       return 0
 
     case 'partner':
@@ -102,4 +106,31 @@ export function detectStuck(
 
   const progressCount = progress.discoveredRecordIds.length
   return progressCount < thresholds.minProgressDelta
+}
+
+/**
+ * ヒントモードに基づいてヒントテキストをフィルタリングして返す
+ * （game_design_spec.md §3.5.7 Extended: 3モード選択）
+ *
+ * @param hintMode ヒントモード
+ * @param hintLevel 算出済みヒントレベル
+ * @param hintType ヒント種別
+ * @param episodeHints エピソードJSONから読み込んだヒント配列
+ * @param context 現在のゲーム状態コンテキスト
+ * @param randomValue 0-1のランダム値
+ * @returns ヒントテキスト。表示不要の場合は null
+ */
+export function getHintForState(
+  hintMode: HintMode,
+  hintLevel: HintLevel,
+  hintType: 'idle' | 'wrongAnswer' | 'stuckDetection',
+  episodeHints: SearchHint[],
+  context: HintContext,
+  randomValue: number = 0,
+): string | null {
+  if (hintMode === 'none') return null
+  if (hintMode === 'solo' && hintLevel > 1) return null
+
+  const text = selectHintText(hintLevel, hintType, episodeHints, context, randomValue)
+  return text || null
 }
