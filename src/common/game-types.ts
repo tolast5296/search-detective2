@@ -88,6 +88,11 @@ export interface ComparisonDefinition {
   mode?: CrossReferenceMode
   timelineEvents?: TimelineEvent[]
   gapHighlights?: TimelineGapHighlight[]
+  /** ビジュアル対比モード用の画像参照 */
+  visualMode?: {
+    leftImageRef: string
+    rightImageRefs: string[]
+  }
 }
 
 /** 対比行定義の各行 */
@@ -146,8 +151,28 @@ export interface TimelineGapHighlight {
   label: string
 }
 
+/** 丸囲みアノテーション（cross_reference_view.md §3） */
+export interface CircleAnnotation {
+  id: string
+  label: string
+  cx: number
+  cy: number
+  rx: number
+  ry: number
+}
+
+/** ビジュアル対比セッション固有データ（cross_reference_view.md §3） */
+export interface VisualComparisonData {
+  leftImageRef: string
+  rightImageRefs: string[]
+  currentRightIndex: number
+  opacityPercent: number
+  overlayMode: 'side-by-side' | 'overlay'
+  annotations: CircleAnnotation[]
+}
+
 /** 照合モード */
-export type CrossReferenceMode = 'text' | 'timeline'
+export type CrossReferenceMode = 'text' | 'visual' | 'timeline'
 
 /** 照合セッション（state_management.md §4.1） */
 export interface CrossReferenceSession {
@@ -155,6 +180,7 @@ export interface CrossReferenceSession {
   leftRecordId: string
   rightRecordId: string
   rows: CrossReferenceRow[]
+  visualData?: VisualComparisonData
   timelineEvents?: TimelineEvent[]
   gapHighlights?: TimelineGapHighlight[]
 }
@@ -167,6 +193,7 @@ export interface CrossReferenceResultCard {
   rightRecordId: string
   summary: string
   rows: CrossReferenceRow[]
+  annotations?: CircleAnnotation[]
 }
 
 /** 照合ビュー状態（state_management.md §4.1） */
