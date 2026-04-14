@@ -273,7 +273,7 @@ export interface SubStoryDef {
   rewardText: string
 }
 
-/** 自由捕査状態（game_design_spec.md §3.5.6） */
+/** 自由捬査状態（game_design_spec.md §3.5.6） */
 export interface FreeInvestigationState {
   discoveredNoiseRecordIds: string[]
   subStoryProgress: Record<string, { discovered: number; total: number; isComplete: boolean }>
@@ -309,7 +309,7 @@ export interface EpisodeUnlockProgress {
 }
 
 /** ヒントモード（state_management.md §4.1） */
-export type HintMode = 'solo' | 'partner' | 'guided'
+export type HintMode = 'solo' | 'partner' | 'guided' | 'none'
 
 /** ノベルパート状態（state_management.md §4.1） */
 export interface NovelState {
