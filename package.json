@@ -15,7 +15,9 @@
     "lint": "eslint . && prettier --check .",
     "lint:fix": "eslint --fix . && prettier --write .",
     "typecheck": "tsc --noEmit",
-    "prepare": "husky"
+    "prepare": "husky",
+    "package": "electron-vite build && electron-builder --publish never",
+    "package:all": "electron-vite build && electron-builder --win --mac --linux --publish never"
   },
   "dependencies": {
     "react": "^19.0.0",
@@ -32,6 +34,7 @@
     "@vitejs/plugin-react": "^5.2.0",
     "@vitest/coverage-v8": "^4.0.0",
     "electron": "^41.0.0",
+    "electron-builder": "^26.8.1",
     "electron-vite": "^5.0.0",
     "eslint": "^9.0.0",
     "eslint-plugin-react-hooks": "^7.0.0",
@@ -58,30 +61,5 @@
       "electron",
       "esbuild"
     ]
-  },
-  "build": {
-    "appId": "com.searchdetective.patetaro",
-    "productName": "検索探偵パテ太郎",
-    "directories": {
-      "output": "release"
-    },
-    "files": [
-      "out/**/*"
-    ],
-    "win": {
-      "target": [
-        "nsis"
-      ]
-    },
-    "mac": {
-      "target": [
-        "dmg"
-      ]
-    },
-    "linux": {
-      "target": [
-        "AppImage"
-      ]
-    }
   }
 }
