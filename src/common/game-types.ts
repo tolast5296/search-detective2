@@ -85,6 +85,11 @@ export interface ComparisonDefinition {
   rightSourceLabel: string
   rows: ComparisonDefinitionRow[]
   resultCardTexts: string[]
+  /** ビジュアル対比モード用の画像参照 */
+  visualMode?: {
+    leftImageRef: string
+    rightImageRefs: string[]
+  }
 }
 
 /** 対比行定義の各行 */
@@ -126,22 +131,44 @@ export interface CrossReferenceRow {
   judgment: JudgmentMark
 }
 
+/** 丸囲みアノテーション（cross_reference_view.md §3） */
+export interface CircleAnnotation {
+  id: string
+  label: string
+  cx: number
+  cy: number
+  rx: number
+  ry: number
+}
+
+/** ビジュアル対比セッション固有データ（cross_reference_view.md §3） */
+export interface VisualComparisonData {
+  leftImageRef: string
+  rightImageRefs: string[]
+  currentRightIndex: number
+  opacityPercent: number
+  overlayMode: 'side-by-side' | 'overlay'
+  annotations: CircleAnnotation[]
+}
+
 /** 照合セッション（state_management.md §4.1） */
 export interface CrossReferenceSession {
-  mode: 'text'
+  mode: 'text' | 'visual'
   leftRecordId: string
   rightRecordId: string
   rows: CrossReferenceRow[]
+  visualData?: VisualComparisonData
 }
 
 /** 照合結果カード（state_management.md §4.1） */
 export interface CrossReferenceResultCard {
   id: string
-  sessionMode: 'text'
+  sessionMode: 'text' | 'visual'
   leftRecordId: string
   rightRecordId: string
   summary: string
   rows: CrossReferenceRow[]
+  annotations?: CircleAnnotation[]
 }
 
 /** 照合ビュー状態（state_management.md §4.1） */

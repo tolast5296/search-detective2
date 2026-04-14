@@ -4,6 +4,7 @@ import { useGameStore } from '@renderer/stores/gameStore'
 import { Button } from '@renderer/components/common/Button'
 import { ComparisonTable } from '@renderer/components/reasoning/ComparisonTable'
 import { ResultSummaryDialog } from '@renderer/components/reasoning/ResultSummaryDialog'
+import { VisualComparisonView } from '@renderer/components/reasoning/VisualComparisonView'
 import uiText from '@renderer/data/cross-reference-ui-text.json'
 
 export function CrossReferenceView(): JSX.Element | null {
@@ -107,6 +108,11 @@ export function CrossReferenceView(): JSX.Element | null {
   }, [showResultDialog, closeCrossReference])
 
   if (!activeSession) return null
+
+  // ビジュアル対比モードの場合はVisualComparisonViewに委譲
+  if (activeSession.mode === 'visual') {
+    return <VisualComparisonView />
+  }
 
   const summary = `${uiText.footer.matchLabel}${progressCounts.match} / ${uiText.footer.mismatchLabel}${progressCounts.mismatch} / ${uiText.footer.unknownLabel}${progressCounts.unknown}`
 

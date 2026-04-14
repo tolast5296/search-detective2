@@ -2,7 +2,8 @@
   "header": {
     "backButton": "← 戻る",
     "modeLabels": {
-      "text": "テキスト対比"
+      "text": "テキスト対比",
+      "visual": "ビジュアル対比"
     },
     "generateButton": "結果カード生成"
   },
@@ -16,7 +17,7 @@
   "judgment": {
     "match": "○一致",
     "mismatch": "×不一致",
-    "unknown": "\u25b3\u4e0d\u660e"
+    "unknown": "△不明"
   },
   "resultDialog": {
     "title": "照合結果",
@@ -25,5 +26,16 @@
   },
   "diffHighlight": {
     "tooltip": "差分箇所"
+  },
+  "visual": {
+    "sideBySide": "並べて表示",
+    "overlay": "重ね合わせ表示",
+    "opacityLabel": "透過度",
+    "annotationTool": "丸囲みツール",
+    "annotationMax": "注目領域は最大10個まで作成可能です",
+    "deleteHint": "Deleteキーで削除",
+    "similarLabel": "類似",
+    "dissimilarLabel": "非類似",
+    "pendingLabel": "判断保留"
   }
 }
