@@ -185,15 +185,33 @@ export function TimelineComparisonView({
           role="list"
           aria-label="タイムライン対比"
         >
-          <line x1="5%" y1={(TRACK_A_Y + TRACK_B_Y) / 2} x2="95%" y2={(TRACK_A_Y + TRACK_B_Y) / 2} className="timeline-comparison__axis" />
+          <line
+            x1="5%"
+            y1={(TRACK_A_Y + TRACK_B_Y) / 2}
+            x2="95%"
+            y2={(TRACK_A_Y + TRACK_B_Y) / 2}
+            className="timeline-comparison__axis"
+          />
           {gapHighlights.map((gap, i) => {
             const pos = calculateGapPosition(gap, scale)
             const x1 = (pos.startX - 0.5) * zoomLevel * 100 + 50 + (panOffset / svgWidth) * 100
             const x2 = (pos.endX - 0.5) * zoomLevel * 100 + 50 + (panOffset / svgWidth) * 100
             return (
               <g key={`gap-${i}`}>
-                <rect x={`${x1}%`} y={TIMELINE_PADDING_TOP} width={`${x2 - x1}%`} height={TIMELINE_HEIGHT - TIMELINE_PADDING_TOP - 10} className="timeline-comparison__gap-rect" />
-                <text x={`${(x1 + x2) / 2}%`} y={(TRACK_A_Y + TRACK_B_Y) / 2 + 4} className="timeline-comparison__gap-label">{gap.label}</text>
+                <rect
+                  x={`${x1}%`}
+                  y={TIMELINE_PADDING_TOP}
+                  width={`${x2 - x1}%`}
+                  height={TIMELINE_HEIGHT - TIMELINE_PADDING_TOP - 10}
+                  className="timeline-comparison__gap-rect"
+                />
+                <text
+                  x={`${(x1 + x2) / 2}%`}
+                  y={(TRACK_A_Y + TRACK_B_Y) / 2 + 4}
+                  className="timeline-comparison__gap-label"
+                >
+                  {gap.label}
+                </text>
               </g>
             )
           })}
@@ -206,8 +224,17 @@ export function TimelineComparisonView({
             const midY = (y1 + y2) / 2
             return (
               <g key={conn.id}>
-                <line x1={x1} y1={y1} x2={x2} y2={y2} className="timeline-comparison__connection" markerEnd="url(#arrowhead)" />
-                <text x={midX} y={midY - 8} className="timeline-comparison__period-label">{calculatePeriodLabel(conn.fromEvent.dateValue, conn.toEvent.dateValue)}</text>
+                <line
+                  x1={x1}
+                  y1={y1}
+                  x2={x2}
+                  y2={y2}
+                  className="timeline-comparison__connection"
+                  markerEnd="url(#arrowhead)"
+                />
+                <text x={midX} y={midY - 8} className="timeline-comparison__period-label">
+                  {calculatePeriodLabel(conn.fromEvent.dateValue, conn.toEvent.dateValue)}
+                </text>
               </g>
             )
           })}
@@ -223,16 +250,50 @@ export function TimelineComparisonView({
             const isSelected = selectedEventId === event.id
             const isFocused = focusedIndex === index
             return (
-              <g key={event.id} role="listitem" aria-label={`${event.date}: ${event.label}`} className="timeline-comparison__event-group">
-                <circle cx={x} cy={y} r={isHovered || isSelected || isFocused ? NODE_RADIUS + 2 : NODE_RADIUS} className={`timeline-comparison__node timeline-comparison__node--${event.subject.toLowerCase()} ${isSelected ? 'timeline-comparison__node--selected' : ''} ${isFocused ? 'timeline-comparison__node--focused' : ''}`} onMouseEnter={() => setHoveredEventId(event.id)} onMouseLeave={() => setHoveredEventId(null)} onClick={() => handleEventClick(event)} />
-                <text x={x} y={TIMELINE_PADDING_TOP + 16} className="timeline-comparison__date-label">{event.date}</text>
-                <text x={x} y={y + NODE_RADIUS + 16} className="timeline-comparison__event-label">{event.label}</text>
-                <text x={x} y={y + NODE_RADIUS + 30} className="timeline-comparison__source-label">({event.source})</text>
+              <g
+                key={event.id}
+                role="listitem"
+                aria-label={`${event.date}: ${event.label}`}
+                className="timeline-comparison__event-group"
+              >
+                <circle
+                  cx={x}
+                  cy={y}
+                  r={isHovered || isSelected || isFocused ? NODE_RADIUS + 2 : NODE_RADIUS}
+                  className={`timeline-comparison__node timeline-comparison__node--${event.subject.toLowerCase()} ${isSelected ? 'timeline-comparison__node--selected' : ''} ${isFocused ? 'timeline-comparison__node--focused' : ''}`}
+                  onMouseEnter={() => setHoveredEventId(event.id)}
+                  onMouseLeave={() => setHoveredEventId(null)}
+                  onClick={() => handleEventClick(event)}
+                />
+                <text
+                  x={x}
+                  y={TIMELINE_PADDING_TOP + 16}
+                  className="timeline-comparison__date-label"
+                >
+                  {event.date}
+                </text>
+                <text x={x} y={y + NODE_RADIUS + 16} className="timeline-comparison__event-label">
+                  {event.label}
+                </text>
+                <text x={x} y={y + NODE_RADIUS + 30} className="timeline-comparison__source-label">
+                  ({event.source})
+                </text>
                 {isHovered && (
                   <g className="timeline-comparison__tooltip-group">
-                    <rect x={x - 80} y={y - 60} width={160} height={44} rx={4} className="timeline-comparison__tooltip-bg" />
-                    <text x={x} y={y - 42} className="timeline-comparison__tooltip-text">{event.date}</text>
-                    <text x={x} y={y - 26} className="timeline-comparison__tooltip-text">{event.label} ({event.source})</text>
+                    <rect
+                      x={x - 80}
+                      y={y - 60}
+                      width={160}
+                      height={44}
+                      rx={4}
+                      className="timeline-comparison__tooltip-bg"
+                    />
+                    <text x={x} y={y - 42} className="timeline-comparison__tooltip-text">
+                      {event.date}
+                    </text>
+                    <text x={x} y={y - 26} className="timeline-comparison__tooltip-text">
+                      {event.label} ({event.source})
+                    </text>
                   </g>
                 )}
               </g>
@@ -241,13 +302,27 @@ export function TimelineComparisonView({
           {axisLabels.map((al, i) => {
             const x = (al.x - 0.5) * zoomLevel * 100 + 50 + (panOffset / svgWidth) * 100
             return (
-              <line key={`tick-${i}`} x1={`${x}%`} y1={(TRACK_A_Y + TRACK_B_Y) / 2 - 4} x2={`${x}%`} y2={(TRACK_A_Y + TRACK_B_Y) / 2 + 4} className="timeline-comparison__tick" />
+              <line
+                key={`tick-${i}`}
+                x1={`${x}%`}
+                y1={(TRACK_A_Y + TRACK_B_Y) / 2 - 4}
+                x2={`${x}%`}
+                y2={(TRACK_A_Y + TRACK_B_Y) / 2 + 4}
+                className="timeline-comparison__tick"
+              />
             )
           })}
         </svg>
       </div>
       <div className="timeline-comparison__table-area">
-        <ComparisonTable leftLabel={leftLabel} rightLabel={rightLabel} rows={rows} judgments={judgments} consecutiveErrors={consecutiveErrors} onJudge={onJudge} />
+        <ComparisonTable
+          leftLabel={leftLabel}
+          rightLabel={rightLabel}
+          rows={rows}
+          judgments={judgments}
+          consecutiveErrors={consecutiveErrors}
+          onJudge={onJudge}
+        />
       </div>
     </div>
   )
