@@ -444,15 +444,20 @@ export const useGameStore = create<GameState & GameActions>()(
           rightValue: r.valueB,
           judgment: null,
         }))
+        const mode = comparisonDef.mode ?? 'text'
         set(
           {
             crossReference: {
               ...get().crossReference,
               activeSession: {
-                mode: 'text' as const,
+                mode,
                 leftRecordId: sourceA.sourceRecordId,
                 rightRecordId: sourceB.sourceRecordId,
                 rows,
+                ...(mode === 'timeline' && {
+                  timelineEvents: comparisonDef.timelineEvents ?? [],
+                  gapHighlights: comparisonDef.gapHighlights ?? [],
+                }),
               },
             },
           },
