@@ -17,12 +17,13 @@ import type {
   SearchHint,
   EpisodeProgressRequest,
   EpisodeProgress,
+  DisplayInfo,
   PreloadAPI,
 } from './ipc-types'
 
 describe('IPC_CHANNELS', () => {
-  it('全10チャンネル + 1イベントが定義されている', () => {
-    expect(Object.keys(IPC_CHANNELS)).toHaveLength(11)
+  it('全11チャンネル + 2イベントが定義されている', () => {
+    expect(Object.keys(IPC_CHANNELS)).toHaveLength(13)
   })
 
   it('チャンネル名が domain:action 形式に準拠している', () => {
@@ -51,6 +52,7 @@ describe('IPC型 export の検証', () => {
       | SearchHint
       | EpisodeProgressRequest
       | EpisodeProgress
+      | DisplayInfo
       | PreloadAPI
       | undefined = undefined
     expect(_check).toBeUndefined()

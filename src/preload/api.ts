@@ -16,6 +16,7 @@ export const api: PreloadAPI = {
     ipcRenderer.invoke(IPC_CHANNELS.EPISODE_UNLOCK_WRITE, progress),
 
   getVersion: () => ipcRenderer.invoke(IPC_CHANNELS.APP_GET_VERSION),
+  getDisplayInfo: () => ipcRenderer.invoke(IPC_CHANNELS.DISPLAY_GET_INFO),
 
   // send パターン: renderer→main 一方向通知
   quit: () => ipcRenderer.send(IPC_CHANNELS.APP_QUIT),
@@ -24,7 +25,11 @@ export const api: PreloadAPI = {
   onSaveLoaded: (callback) =>
     ipcRenderer.on(IPC_CHANNELS.EVENT_SAVE_LOADED, (_event, data) => callback(data)),
 
+  onZoomFactorChanged: (callback) =>
+    ipcRenderer.on(IPC_CHANNELS.EVENT_ZOOM_FACTOR_CHANGED, (_event, factor) => callback(factor)),
+
   removeAllListeners: () => {
     ipcRenderer.removeAllListeners(IPC_CHANNELS.EVENT_SAVE_LOADED)
+    ipcRenderer.removeAllListeners(IPC_CHANNELS.EVENT_ZOOM_FACTOR_CHANGED)
   },
 }
