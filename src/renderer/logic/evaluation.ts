@@ -1,4 +1,4 @@
-import type { EvaluationMetrics } from '@common/game-types'
+import type { EvaluationMetrics, HintMode } from '@common/game-types'
 
 /**
  * 探偵評価ロジック pure functions（game_design_spec.md §3.5.5）
@@ -71,6 +71,20 @@ export function calculateCuriosity(freeDiscoveries: number): 1 | 2 | 3 {
   if (freeDiscoveries >= 3) return 3
   if (freeDiscoveries >= 1) return 2
   return 1
+}
+
+/**
+ * ヒントモードに応じた効率スコアボーナスを算出する
+ * none: +1段階、solo: +0.5段階（端数切り上げで★が1つ上がる可能性）
+ */
+export function applyHintModeBonus(baseEfficiency: 1 | 2 | 3, hintMode: HintMode): 1 | 2 | 3 {
+  if (hintMode === 'none') {
+    return Math.min(baseEfficiency + 1, 3) as 1 | 2 | 3
+  }
+  if (hintMode === 'solo' && baseEfficiency < 3) {
+    return (baseEfficiency + 1) as 1 | 2 | 3
+  }
+  return baseEfficiency
 }
 
 /**
