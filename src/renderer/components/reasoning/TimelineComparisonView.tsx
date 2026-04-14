@@ -23,6 +23,7 @@ interface TimelineComparisonViewProps {
   judgments: Map<string, ComparisonAnswer>
   consecutiveErrors: Map<string, number>
   onJudge: (rowId: string, judgment: ComparisonAnswer) => void
+  onGapClick?: (gap: TimelineGapHighlight) => void
 }
 
 interface ConnectionLine {
@@ -46,6 +47,7 @@ export function TimelineComparisonView({
   judgments,
   consecutiveErrors,
   onJudge,
+  onGapClick,
 }: TimelineComparisonViewProps): JSX.Element {
   const svgRef = useRef<SVGSVGElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -197,7 +199,13 @@ export function TimelineComparisonView({
             const x1 = (pos.startX - 0.5) * zoomLevel * 100 + 50 + (panOffset / svgWidth) * 100
             const x2 = (pos.endX - 0.5) * zoomLevel * 100 + 50 + (panOffset / svgWidth) * 100
             return (
-              <g key={`gap-${i}`}>
+              <g
+                key={`gap-${i}`}
+                className={onGapClick ? 'timeline-comparison__gap-group--clickable' : undefined}
+                onClick={onGapClick ? () => onGapClick(gap) : undefined}
+                role={onGapClick ? 'button' : undefined}
+                aria-label={onGapClick ? `この期間に注目: ${gap.label}` : undefined}
+              >
                 <rect
                   x={`${x1}%`}
                   y={TIMELINE_PADDING_TOP}
