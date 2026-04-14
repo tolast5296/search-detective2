@@ -1,3 +1,5 @@
+import type { HintMode } from '@common/game-types'
+
 /** エラー状態（state_management.md §4.3） */
 export interface ErrorState {
   message: string
@@ -53,6 +55,7 @@ export const TEXT_SPEED_CPS: Record<TextSpeed, number> = {
 export interface SettingsState {
   textSpeed: TextSpeed
   masterVolume: number
+  hintMode: HintMode
 }
 
 /** uiStore 全体型（state_management.md §4.3） */

@@ -14,7 +14,17 @@
   },
   "hintMode": {
     "label": "ヒントモード",
-    "currentMode": "相棒",
-    "description": "Extended版で3モードから選択できるようになります"
+    "partner": {
+      "name": "相棒",
+      "description": "パテ太郎が段階的にヒントを出します（推奨）"
+    },
+    "solo": {
+      "name": "自力",
+      "description": "最小限のヒントのみ。自分の力で解きたい方に"
+    },
+    "none": {
+      "name": "ノーヒント",
+      "description": "ヒントは一切表示されません。上級者向け"
+    }
   }
 }

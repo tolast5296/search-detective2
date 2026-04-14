@@ -262,7 +262,7 @@ export interface EpisodeUnlockProgress {
 }
 
 /** ヒントモード（state_management.md §4.1） */
-export type HintMode = 'solo' | 'partner' | 'guided'
+export type HintMode = 'solo' | 'partner' | 'guided' | 'none'
 
 /** ノベルパート状態（state_management.md §4.1） */
 export interface NovelState {
