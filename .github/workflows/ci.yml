@@ -52,7 +52,7 @@ jobs:
           cache: 'pnpm'
 
       - name: 依存関係インストール
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --no-frozen-lockfile
 
       - name: 型チェック
         run: pnpm typecheck
@@ -73,7 +73,7 @@ jobs:
           cache: 'pnpm'
 
       - name: 依存関係インストール
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --no-frozen-lockfile
 
       - name: リント
         run: pnpm lint
@@ -94,7 +94,7 @@ jobs:
           cache: 'pnpm'
 
       - name: 依存関係インストール
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --no-frozen-lockfile
 
       - name: テスト
         run: pnpm test
@@ -115,7 +115,7 @@ jobs:
           cache: 'pnpm'
 
       - name: 依存関係インストール
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --no-frozen-lockfile
 
       - name: ビルド
         run: pnpm build

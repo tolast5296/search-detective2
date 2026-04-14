@@ -1,0 +1,60 @@
+appId: com.searchdetective.patetaro
+productName: '検索探偵パテ太郎'
+
+directories:
+  output: release
+  buildResources: resources
+
+files:
+  - out/**/*
+  - '!out/**/*.map'
+
+extraResources:
+  - from: src/renderer/data/episodes/
+    to: data/episodes/
+    filter:
+      - '**/*.json'
+      - '!**/*.test.*'
+
+icon: resources/icon.png
+
+# --- Windows ---
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  artifactName: '${productName}-${version}-win-x64-setup.${ext}'
+
+# --- macOS ---
+mac:
+  target:
+    - target: dmg
+      arch:
+        - universal
+  category: public.app-category.games
+  artifactName: '${productName}-${version}-mac-universal.${ext}'
+
+dmg:
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+
+# --- Linux ---
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+  category: Game
+  artifactName: '${productName}-${version}-linux-x64.${ext}'

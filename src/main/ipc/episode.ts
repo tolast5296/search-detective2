@@ -16,6 +16,9 @@ function createEpisodeError(message: string, code: IPCErrorCode): Error {
 }
 
 function getEpisodeDataPath(episodeNumber: number): string {
+  if (app.isPackaged) {
+    return join(process.resourcesPath, 'data', 'episodes', `episode${episodeNumber}.json`)
+  }
   return join(
     app.getAppPath(),
     'src',
