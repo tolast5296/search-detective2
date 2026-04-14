@@ -20,6 +20,7 @@
 - 設計書の進捗管理: [docs/design_roadmap.md](docs/design_roadmap.md)
 - 実装フェーズの進捗管理: [docs/implementation_progress.md](docs/implementation_progress.md)（運用ルールは [docs/issue_management.md](docs/issue_management.md) §8.4 参照）
 - GitHub Issue運用: [docs/issue_management.md](docs/issue_management.md)
+- フィーチャーリクエストプロセス: [docs/issue_management.md](docs/issue_management.md) §10
 
 ## 言語・用語
 - ドキュメント、コミットメッセージ、PR、レビューコメントはすべて日本語で記述すること
