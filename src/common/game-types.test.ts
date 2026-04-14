@@ -18,6 +18,9 @@ import type {
   HintMode,
   NovelState,
   GameState,
+  SubStoryDef,
+  FreeInvestigationState,
+  EventLogEntry,
 } from './game-types'
 
 describe('game-types export の検証', () => {
@@ -41,6 +44,9 @@ describe('game-types export の検証', () => {
       | HintMode
       | NovelState
       | GameState
+      | SubStoryDef
+      | FreeInvestigationState
+      | EventLogEntry
       | undefined = undefined
     expect(_check).toBeUndefined()
   })
