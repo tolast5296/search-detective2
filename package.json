@@ -2,6 +2,7 @@
   "name": "search-detective-patetaro",
   "version": "0.1.0",
   "description": "検索探偵パテ太郎 — 知的財産×ミステリー検索アドベンチャー",
+  "author": "Search Detective Team",
   "type": "module",
   "main": "./out/main/index.js",
   "scripts": {
