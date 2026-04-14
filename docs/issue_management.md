@@ -276,13 +276,18 @@ bash scripts/get_implementation_progress.sh --next   # 次の着手可能Issue�
 
 | タイミング | 更新内容 |
 |-----------|---------|
-| Issue close時 | チェックボックスを `[x]` に更新、サマリーの進捗数・ステータスを更新 |
-| マイルストーン全Issue完了時 | 見出しに ✅ を追加、サマリーのステータスを「完了」に更新 |
-| 新規Issue作成時 | 該当マイルストーンのセクションにエントリを追加 |
-| blocked解消時 | サマリーのステータスを「着手可」に更新 |
-| 定期同期 | `bash scripts/sync_implementation_progress.sh` でGitHub APIと同期（更新漏れの検出・修正） |
+| Issue close/reopen時 | **GitHub Actionsが自動同期**（`.github/workflows/sync-progress.yml`）。チェックボックス・サマリー・全体進捗をmainに直接コミット |
+| マイルストーン全Issue完了時 | 自動同期で見出しの ✅ 追加・サマリーのステータス更新も反映される |
+| 新規Issue作成時 | 該当マイルストーンのセクションにエントリを手動追加 |
+| blocked解消時 | サマリーのステータスを手動更新（またはIssue close時の自動同期で反映） |
+| 手動同期 | `bash scripts/sync_implementation_progress.sh` でGitHub APIと同期（更新漏れの検出・修正） |
 
-> **同期スクリプトの使い方**
+> **自動同期の仕組み**
+> - Issue close / reopen イベントで `sync-progress.yml` ワークフローが起動
+> - `scripts/sync_implementation_progress.sh` を実行し、変更があればmainに自動コミット
+> - コミッターは `github-actions[bot]`、メッセージに対象Issue番号を含む
+>
+> **手動同期スクリプトの使い方**
 > - `bash scripts/sync_implementation_progress.sh` — GitHub APIからIssue状態を取得しチェックボックス・サマリーを自動更新（`GITHUB_TOKEN` 環境変数が必要）
 > - `--dry-run` — 差分表示のみ（ファイル変更なし）
 > - `--local` — API不使用、既存チェックボックスからサマリーのみ再計算
