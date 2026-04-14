@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "description": "横断レコード（ノイズ B-xx / 暗の誘導 D-xx）— cross_episode_records.md 準拠",
+  "records": [
+    {
+      "managementId": "R-TMX-01",
+      "displayId": "登録第6501234号",
+      "type": "trademark",
+      "title": "TSUKUMO",
+      "applicant": "ツクモテクノロジーズ株式会社",
+      "filingDate": "2020-03-15",
+      "registrationDate": "2020-12-22",
+      "status": "登録",
+      "episode": 1,
+      "role": "noise",
+      "noiseId": "B-01",
+      "substories": ["SS-01"],
+      "searchableKeywords": [
+        "つくも",
+        "ツクモ",
+        "TSUKUMO",
+        "ツクモテクノロジーズ",
+        "AI",
+        "エージェント",
+        "人工知能"
+      ],
+      "references": [],
+      "markText": "TSUKUMO",
+      "niceClassification": [9, 42],
+      "designatedGoods": "第9類：人工知能を利用したコンピュータソフトウェア、AIエージェントプログラム、タスク実行支援ソフトウェア／第42類：人工知能を利用した情報処理サービス、AIエージェントの設計・開発・提供、ソフトウェアの設計・開発"
+    },
+    {
+      "managementId": "R-PTX-01",
+      "displayId": "特許第6845123号",
+      "type": "patent",
+      "title": "消去法的推論による自動判定エージェント",
+      "applicant": "ツクモテクノロジーズ株式会社",
+      "inventor": "笹原",
+      "filingDate": "2019-07-08",
+      "registrationDate": "2020-09-18",
+      "status": "登録",
+      "episode": 2,
+      "role": "noise",
+      "noiseId": "B-02",
+      "substories": ["SS-01", "SS-03"],
+      "searchableKeywords": [
+        "消去法",
+        "推論",
+        "排除",
+        "仮説",
+        "エージェント",
+        "判定",
+        "対話型",
+        "タスク実行",
+        "AIエージェント",
+        "ツクモ",
+        "TSUKUMO",
+        "ツクモテクノロジーズ",
+        "笹原",
+        "汎用AIエージェント",
+        "タスク実行エージェント"
+      ],
+      "references": [],
+      "ipcClassification": "G06N 5/04",
+      "claims": "【請求項1】\n(A) 外部からのタスク指示を受信し、\n(B) 前記タスク指示に対し起こりうる複数の仮説を生成し、\n(C) 前記仮説を一つずつ検証して反証された仮説を排除し、\n(D) 残存した仮説を結果として出力する\n汎用タスク実行プログラム。",
+      "specification": {
+        "technicalField": "消去法的推論に基づくAIエージェント技術。汎用的なタスク実行システム",
+        "problem": "従来のAIエージェントは学習済みモデルで最も確からしい結果を直接生成する（生成的アプローチ）。見落としや誤判定が発生しやすい",
+        "solution": "起こりうる仮説を網羅的に生成し、個別に検証・反証して排除し、残存した仮説を結果とする（消去的アプローチ）。「間違いを潰していく」ことで見落としのない結果を保証する",
+        "otherEmbodiments": "エージェントが自律的にタスクを生成する構成も可能である——外部指示なしにエージェント自身が次のタスクを決定し、同様の消去法的推論で処理を実行する変形例"
+      },
+      "prosecutionHistory": {
+        "events": [
+          {
+            "date": "2019-07-08",
+            "type": "出願",
+            "detail": "ツクモテクノロジーズ株式会社が出願"
+          },
+          {
+            "date": "2019-07-08",
+            "type": "早期審査請求",
+            "detail": "出願と同時に早期審査を請求"
+          },
+          {
+            "date": "2020-09-18",
+            "type": "登録",
+            "detail": "補正なしで登録。審査官はG06F/G06N分野内の先行技術のみ調査し、異分野（G16H等）の先行文献を見落とした"
+          },
+          {
+            "date": "2024-02-15",
+            "type": "名義変更",
+            "detail": "権利者がツクモテクノロジーズ株式会社からパラゴンライセンシンググループに変更。経営難による特許譲渡"
+          }
+        ]
+      }
+    },
+    {
+      "managementId": "R-DSX-01",
+      "displayId": "意匠登録第1650789号",
+      "type": "design",
+      "title": "AIエージェント用アバター画像",
+      "applicant": "ツクモテクノロジーズ株式会社",
+      "filingDate": "2020-01-20",
+      "registrationDate": "2020-08-12",
+      "status": "登録",
+      "episode": 4,
+      "role": "noise",
+      "noiseId": "B-04",
+      "substories": ["SS-01"],
+      "searchableKeywords": [
+        "キャラクター",
+        "AIエージェント",
+        "アバター",
+        "ツクモ",
+        "TSUKUMO",
+        "ツクモテクノロジーズ"
+      ],
+      "references": [
+        {
+          "targetId": "R-DSX-02",
+          "type": "relatedDesign",
+          "note": "バリエーション（別ポーズ・別表情）"
+        }
+      ],
+      "article": "画像意匠（AIエージェント用アバター）",
+      "designClassification": "14-04",
+      "imageRef": "assets/designs/dsx-01-tsukumo-avatar.png",
+      "creator": "笹原",
+      "isPartialDesign": false
+    },
+    {
+      "managementId": "R-DSX-02",
+      "displayId": "意匠登録第1650790号",
+      "type": "design",
+      "title": "AIエージェント用アバター画像（バリエーション）",
+      "applicant": "ツクモテクノロジーズ株式会社",
+      "filingDate": "2020-03-10",
+      "registrationDate": "2020-10-05",
+      "status": "登録",
+      "episode": 4,
+      "role": "noise",
+      "noiseId": "B-05",
+      "substories": ["SS-01"],
+      "searchableKeywords": [
+        "キャラクター",
+        "AIエージェント",
+        "アバター",
+        "ツクモ",
+        "TSUKUMO",
+        "ツクモテクノロジーズ"
+      ],
+      "references": [
+        {
+          "targetId": "R-DSX-01",
+          "type": "relatedDesign",
+          "note": "本意匠（メインアバター）の関連意匠"
+        }
+      ],
+      "article": "画像意匠（AIエージェント用アバター）",
+      "designClassification": "14-04",
+      "imageRef": "assets/designs/dsx-02-tsukumo-avatar-var.png",
+      "creator": "笹原",
+      "isPartialDesign": false,
+      "relatedDesignOf": "R-DSX-01"
+    }
+  ],
+  "searchPathways": [
+    {
+      "pathwayId": "D-01",
+      "keywords": ["九十九", "つくも"],
+      "targetRecordIds": ["R-TMX-01"],
+      "note": "第1話の本筋検索と重複するため、通常は本筋結果として消費される"
+    },
+    {
+      "pathwayId": "D-02",
+      "keywords": ["ツクモ", "TSUKUMO"],
+      "targetRecordIds": ["R-TMX-01", "R-PTX-01"]
+    },
+    {
+      "pathwayId": "D-03",
+      "keywords": ["消去法", "推論", "排除"],
+      "targetRecordIds": ["R-PTX-01"],
+      "note": "第2話の本筋検索と部分重複"
+    },
+    {
+      "pathwayId": "D-04",
+      "keywords": ["汎用AIエージェント"],
+      "targetRecordIds": ["R-PTX-01"],
+      "note": "技術分野キーワードでの到達"
+    },
+    {
+      "pathwayId": "D-05",
+      "keywords": ["タスク実行エージェント"],
+      "targetRecordIds": ["R-PTX-01"],
+      "note": "技術分野キーワードでの到達"
+    }
+  ]
+}
