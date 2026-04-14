@@ -23,8 +23,11 @@ export const IPC_CHANNELS = {
   // システム
   APP_GET_VERSION: 'app:get-version',
   APP_QUIT: 'app:quit',
+  // ディスプレイ
+  DISPLAY_GET_INFO: 'display:get-info',
   // イベント（main→renderer プッシュ）
   EVENT_SAVE_LOADED: 'event:save-loaded',
+  EVENT_ZOOM_FACTOR_CHANGED: 'event:zoom-factor-changed',
 } as const
 
 /** IPC チャンネル名の合成型（ipc_design.md §6.3） */
@@ -133,6 +136,15 @@ export interface EpisodeProgress {
   completedAt?: string
 }
 
+// ===== ディスプレイ型（design_system.md §10） =====
+
+export interface DisplayInfo {
+  zoomFactor: number
+  physicalWidth: number
+  physicalHeight: number
+  scaleFactor: number
+}
+
 // ===== Preload API（ipc_design.md §6） =====
 
 export interface PreloadAPI {
@@ -145,7 +157,9 @@ export interface PreloadAPI {
   readEpisodeProgress(): Promise<IPCResult<EpisodeUnlockProgress>>
   writeEpisodeProgress(progress: EpisodeUnlockProgress): Promise<IPCResult<void>>
   getVersion(): Promise<IPCResult<string>>
+  getDisplayInfo(): Promise<IPCResult<DisplayInfo>>
   quit(): void
   onSaveLoaded(callback: (data: SaveData) => void): void
+  onZoomFactorChanged(callback: (factor: number) => void): void
   removeAllListeners(): void
 }
