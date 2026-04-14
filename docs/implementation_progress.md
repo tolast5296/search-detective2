@@ -105,14 +105,14 @@
 - [x] #161 PlaytimeTracker: プレイ時間計測ロジック実装
 - [x] #162 AppPackaging: Electron パッケージング・配布ビルド設定
 - [x] #164 EpisodeUnlock: エピソード解放・クリア進捗永続化
-- [ ] #165 ZoomScaling: 解像度対応・DPIスケーリング実装
+- [x] #165 ZoomScaling: 解像度対応・DPIスケーリング実装
 - [x] #167 CrossEpisodeRecords: 横断レコード・ノイズデータJSON実装
 
 ## Extended（マイルストーン E1-E5）
 
-- [ ] #152 VisualComparison: 意匠ビジュアル対比モード実装（E1）
+- [x] #152 VisualComparison: 意匠ビジュアル対比モード実装（E1）
 - [ ] #153 TimelineComparison: タイムライン対比モード実装（E2）
-- [ ] #154 InvestigationReport: 探偵評価・調査レポート画面実装（E3）
+- [x] #154 InvestigationReport: 探偵評価・調査レポート画面実装（E3）
 - [ ] #168 FreeInvestigation: 自由捜査モード・サブストーリー報酬実装（E4）
 - [ ] #155 HintModeSelector: ヒント3モード選択UI実装（E5）
 - [ ] #169 Ep2Data: 第2話「二番煎じの味」ゲームデータJSON実装
