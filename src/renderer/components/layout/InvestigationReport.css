@@ -1,0 +1,270 @@
+/* 調査レポート — Extended版（investigation_report.md §1.3） */
+
+.investigation-report {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: var(--color-bg-base, #faf8f4);
+  overflow-y: auto;
+  opacity: 0;
+  transition: opacity 800ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.investigation-report--visible {
+  opacity: 1;
+}
+
+.investigation-report__content {
+  max-width: 800px;
+  width: 100%;
+  padding: 32px 24px;
+}
+
+/* 公文書ヘッダー（§1.4） */
+.investigation-report__header {
+  border: 1px solid var(--color-ink-primary, #1a1a2e);
+  padding: 24px;
+  margin-bottom: 24px;
+  background: var(--color-bg-base-soft, #faf6ea);
+}
+
+.investigation-report__title {
+  font-family: var(--font-mincho, 'Yu Mincho', serif);
+  font-size: var(--font-size-xl, 24px);
+  font-weight: var(--font-weight-demibold, 600);
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--color-ink-primary, #1a1a2e);
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgba(26, 26, 46, 0.2);
+}
+
+.investigation-report__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.investigation-report__meta-line {
+  font-family: var(--font-mincho, 'Yu Mincho', serif);
+  font-size: var(--font-size-sm, 14px);
+  color: var(--color-ink-primary, #1a1a2e);
+}
+
+.investigation-report__meta-line--mono {
+  font-family: var(--font-mono, 'Roboto Mono', monospace);
+}
+
+.investigation-report__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent-shu, #c8102e);
+  color: var(--color-accent-shu, #c8102e);
+  font-family: var(--font-mincho, 'Yu Mincho', serif);
+  font-size: var(--font-size-xs, 12px);
+  font-weight: var(--font-weight-demibold, 600);
+  opacity: 0.85;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.investigation-report__guided-label {
+  font-family: var(--font-gothic, 'Yu Gothic', sans-serif);
+  font-size: var(--font-size-xs, 12px);
+  color: var(--color-ink-secondary, #2b2f4a);
+  opacity: 0.5;
+  margin-left: 8px;
+}
+
+/* 4軸評価グリッド（§2.2） */
+.investigation-report__evaluation {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--color-ink-primary, #1a1a2e);
+  height: 96px;
+  margin-bottom: 24px;
+  background: var(--color-bg-base-soft, #faf6ea);
+}
+
+.investigation-report__axis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  gap: 4px;
+}
+
+.investigation-report__axis + .investigation-report__axis {
+  border-left: 1px solid rgba(26, 26, 46, 0.2);
+}
+
+.investigation-report__axis-name {
+  font-family: var(--font-gothic, 'Yu Gothic', sans-serif);
+  font-size: var(--font-size-sm, 14px);
+  font-weight: 500;
+  color: var(--color-ink-primary, #1a1a2e);
+}
+
+.investigation-report__stars {
+  display: flex;
+  gap: 2px;
+}
+
+.investigation-report__star {
+  width: 24px;
+  height: 24px;
+}
+
+.investigation-report__star--filled {
+  color: var(--color-card-classification, #c9a227);
+}
+
+.investigation-report__star--empty {
+  color: var(--color-ink-secondary, #2b2f4a);
+  opacity: 0.2;
+}
+
+.investigation-report__axis-desc {
+  font-family: var(--font-gothic, 'Yu Gothic', sans-serif);
+  font-size: var(--font-size-xs, 12px);
+  color: var(--color-ink-secondary, #2b2f4a);
+}
+
+/* 総合ランク（§3.2） */
+.investigation-report__rank-section {
+  border: 1px solid var(--color-ink-primary, #1a1a2e);
+  padding: 24px;
+  margin-bottom: 24px;
+  text-align: center;
+  background: var(--color-bg-base-soft, #faf6ea);
+  position: relative;
+}
+
+.investigation-report__rank-letter {
+  font-family: var(--font-mincho, 'Yu Mincho', serif);
+  font-size: var(--font-size-2xl, 32px);
+  font-weight: var(--font-weight-bold, 700);
+  display: inline-block;
+}
+
+.investigation-report__rank-letter--S {
+  color: var(--color-card-classification, #c9a227);
+}
+
+.investigation-report__rank-letter--A {
+  color: var(--color-accent-wakakusa, #5b8c5a);
+}
+
+.investigation-report__rank-letter--B {
+  color: var(--color-ink-secondary, #2b2f4a);
+}
+
+.investigation-report__rank-letter--C {
+  color: var(--color-ink-secondary, #2b2f4a);
+  opacity: 0.5;
+}
+
+.investigation-report__rank-comment {
+  font-family: var(--font-mincho, 'Yu Mincho', serif);
+  font-size: var(--font-size-base, 16px);
+  color: var(--color-ink-secondary, #2b2f4a);
+  margin-top: 12px;
+}
+
+/* Sランク朱印「極」（§3.3） */
+.investigation-report__seal {
+  position: absolute;
+  top: 12px;
+  right: 24px;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-accent-shu, #c8102e);
+  color: var(--color-accent-shu, #c8102e);
+  font-family: var(--font-mincho, 'Yu Mincho', serif);
+  font-size: var(--font-size-2xl, 32px);
+  font-weight: var(--font-weight-bold, 700);
+  opacity: 0.85;
+}
+
+/* 見逃した手がかり（§4） */
+.investigation-report__missed {
+  border: 1px solid var(--color-ink-primary, #1a1a2e);
+  padding: 24px;
+  margin-bottom: 24px;
+  background: var(--color-bg-base-soft, #faf6ea);
+}
+
+.investigation-report__missed-title {
+  font-family: var(--font-gothic, 'Yu Gothic', sans-serif);
+  font-size: var(--font-size-lg, 20px);
+  color: var(--color-ink-primary, #1a1a2e);
+  margin: 0 0 8px;
+}
+
+.investigation-report__missed-count {
+  font-family: var(--font-gothic, 'Yu Gothic', sans-serif);
+  font-size: var(--font-size-sm, 14px);
+  color: var(--color-ink-secondary, #2b2f4a);
+  margin-bottom: 12px;
+}
+
+.investigation-report__missed-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.investigation-report__missed-item {
+  font-family: var(--font-mincho, 'Yu Mincho', serif);
+  font-size: var(--font-size-base, 16px);
+  color: var(--color-ink-primary, #1a1a2e);
+  padding: 4px 0;
+}
+
+.investigation-report__missed-motivation {
+  font-family: var(--font-mincho, 'Yu Mincho', serif);
+  font-size: var(--font-size-sm, 14px);
+  color: var(--color-ink-secondary, #2b2f4a);
+  text-align: right;
+  margin-top: 16px;
+}
+
+/* ヒント段階（§5.5） */
+.investigation-report__hint {
+  border: 1px solid var(--color-ink-primary, #1a1a2e);
+  padding: 24px;
+  margin-bottom: 24px;
+  background: var(--color-bg-base-soft, #faf6ea);
+}
+
+.investigation-report__hint-title {
+  font-family: var(--font-gothic, 'Yu Gothic', sans-serif);
+  font-size: var(--font-size-lg, 20px);
+  color: var(--color-ink-primary, #1a1a2e);
+  margin: 0 0 8px;
+}
+
+.investigation-report__hint-mode {
+  font-family: var(--font-mincho, 'Yu Mincho', serif);
+  font-size: var(--font-size-base, 16px);
+  color: var(--color-ink-primary, #1a1a2e);
+}
+
+/* フッター（ボタン） */
+.investigation-report__footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 24px;
+}
