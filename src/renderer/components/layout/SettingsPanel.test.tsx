@@ -60,16 +60,27 @@ describe('SettingsPanel', () => {
   })
 
   describe('ヒントモード', () => {
-    it('現在のヒントモードが表示される', () => {
+    it('3つのヒントモード選択肢が表示される', () => {
       render(<SettingsPanel isOpen={true} onClose={vi.fn()} />)
       expect(screen.getByText('相棒')).toBeInTheDocument()
+      expect(screen.getByText('自力')).toBeInTheDocument()
+      expect(screen.getByText('ノーヒント')).toBeInTheDocument()
     })
 
-    it('Extended版の説明テキストが表示される', () => {
+    it('デフォルトで相棒モードが選択されている', () => {
       render(<SettingsPanel isOpen={true} onClose={vi.fn()} />)
-      expect(
-        screen.getByText('Extended版で3モードから選択できるようになります'),
-      ).toBeInTheDocument()
+      const partnerRadio = screen.getByDisplayValue('partner')
+      expect(partnerRadio).toBeChecked()
+    })
+
+    it('モード変更でlocalStorageに永続化される', () => {
+      render(<SettingsPanel isOpen={true} onClose={vi.fn()} />)
+      const soloRadio = screen.getByDisplayValue('solo')
+      fireEvent.click(soloRadio)
+
+      expect(useUiStore.getState().settings.hintMode).toBe('solo')
+      const stored = JSON.parse(localStorage.getItem('search-detective-settings')!)
+      expect(stored.hintMode).toBe('solo')
     })
   })
 
