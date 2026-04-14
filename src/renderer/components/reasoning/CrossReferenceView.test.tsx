@@ -5,7 +5,7 @@ import { ComparisonTable } from './ComparisonTable'
 import { JudgmentRadio } from './JudgmentRadio'
 import { DiffHighlight } from './DiffHighlight'
 import { ResultSummaryDialog } from './ResultSummaryDialog'
-import type { CrossReferenceRow, ComparisonAnswer } from '@common/game-types'
+import type { CrossReferenceRow, ComparisonAnswer, CrossReferenceMode } from '@common/game-types'
 
 // gameStoreモック
 const mockSetRowJudgment = vi.fn()
@@ -28,10 +28,12 @@ vi.mock('@renderer/stores/gameStore', () => ({
 }))
 
 let mockActiveSession: {
-  mode: 'text'
+  mode: CrossReferenceMode
   leftRecordId: string
   rightRecordId: string
   rows: CrossReferenceRow[]
+  timelineEvents?: unknown[]
+  gapHighlights?: unknown[]
 } | null = null
 
 const sampleRows: CrossReferenceRow[] = [

@@ -3,6 +3,7 @@ import type { ComparisonAnswer } from '@common/game-types'
 import { useGameStore } from '@renderer/stores/gameStore'
 import { Button } from '@renderer/components/common/Button'
 import { ComparisonTable } from '@renderer/components/reasoning/ComparisonTable'
+import { TimelineComparisonView } from '@renderer/components/reasoning/TimelineComparisonView'
 import { ResultSummaryDialog } from '@renderer/components/reasoning/ResultSummaryDialog'
 import uiText from '@renderer/data/cross-reference-ui-text.json'
 
@@ -117,22 +118,39 @@ export function CrossReferenceView(): JSX.Element | null {
         <Button variant="ghost" onClick={handleBack} aria-label={uiText.header.backButton}>
           {uiText.header.backButton}
         </Button>
-        <span className="cross-reference-view__mode-label">{uiText.header.modeLabels.text}</span>
+        <span className="cross-reference-view__mode-label">
+          {activeSession.mode === 'timeline'
+            ? uiText.header.modeLabels.timeline
+            : uiText.header.modeLabels.text}
+        </span>
         <Button variant="primary" onClick={handleComplete} disabled={!allJudged}>
           {uiText.header.generateButton}
         </Button>
       </div>
 
-      {/* 対比テーブル */}
+      {/* 対比コンテンツ */}
       <div className="cross-reference-view__body">
-        <ComparisonTable
-          leftLabel={activeSession.leftRecordId}
-          rightLabel={activeSession.rightRecordId}
-          rows={activeSession.rows}
-          judgments={judgments}
-          consecutiveErrors={consecutiveErrors}
-          onJudge={handleJudge}
-        />
+        {activeSession.mode === 'timeline' ? (
+          <TimelineComparisonView
+            leftLabel={activeSession.leftRecordId}
+            rightLabel={activeSession.rightRecordId}
+            timelineEvents={activeSession.timelineEvents ?? []}
+            gapHighlights={activeSession.gapHighlights ?? []}
+            rows={activeSession.rows}
+            judgments={judgments}
+            consecutiveErrors={consecutiveErrors}
+            onJudge={handleJudge}
+          />
+        ) : (
+          <ComparisonTable
+            leftLabel={activeSession.leftRecordId}
+            rightLabel={activeSession.rightRecordId}
+            rows={activeSession.rows}
+            judgments={judgments}
+            consecutiveErrors={consecutiveErrors}
+            onJudge={handleJudge}
+          />
+        )}
       </div>
 
       {/* フッターバー */}
