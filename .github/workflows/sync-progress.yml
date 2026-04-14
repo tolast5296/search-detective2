@@ -10,6 +10,7 @@ jobs:
     permissions:
       contents: write
       issues: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,15 +22,29 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash scripts/sync_implementation_progress.sh
 
-      - name: 変更があればコミット・プッシュ
+      - name: 変更があればPRを作成
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
           git diff --quiet docs/implementation_progress.md && {
             echo "変更なし: ファイルは最新です"
             exit 0
           }
 
+          BRANCH="chore/sync-progress-${ISSUE_NUMBER}"
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
           git add docs/implementation_progress.md
-          git commit -m "chore: 進捗トラッカーを自動同期（#${{ github.event.issue.number }}）"
-          git push
+          git commit -m "chore: 進捗トラッカーを自動同期（#${ISSUE_NUMBER}）"
+          git push -u origin "$BRANCH"
+
+          gh pr create \
+            --title "chore: 進捗トラッカーを自動同期（#${ISSUE_NUMBER}）" \
+            --body "Issue #${ISSUE_NUMBER} の状態変更を進捗トラッカーに反映します。
+
+          自動生成PR（sync-progress workflow）" \
+            --base main \
+            --head "$BRANCH"
