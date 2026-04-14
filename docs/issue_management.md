@@ -224,8 +224,7 @@ Open → In Progress → Review → Closed
 1. PR本文の「関連Issue」セクションに `Closes #<Issue番号>` を記載すること
 2. `Fixes #番号` も同等に機能する（バグ修正時に使用可）
 3. 複数Issueを閉じる場合は1行ずつ記載する（例: `Closes #42` / `Closes #43`）
-4. CIの「Issue紐付けチェック」ジョブが自動検証する。未記載の場合はマージ不可
-5. コミットメッセージではIssue参照に `refs #番号` を使用する（`closes` はコミットメッセージでは使わない）
+4. コミットメッセージではIssue参照に `refs #番号` を使用する（`closes` はコミットメッセージでは使わない）
 
 **`refs` と `Closes` の使い分け:**
 - コミットメッセージ: `refs #番号`（参照リンクのみ、自動クローズしない）
@@ -248,7 +247,7 @@ Open → In Progress → Review → Closed
 5. **検証**: `pnpm lint` / `pnpm test` / 手動確認で受け入れ条件を検証する
 6. **コミット・プッシュ**: ブランチ名は `feat/issue-{番号}-{slug}` 形式
 7. **PR作成**:
-   - PR本文の「関連Issue」セクションに **`Closes #<Issue番号>`** を必ず記載する（CIで自動チェックされる）
+   - PR本文の「関連Issue」セクションに **`Closes #<Issue番号>`** を必ず記載する
    - 受け入れ条件のチェックリストをPR本文にコピーし、各項目の達成状況を記載する
    - PR作成後、`status:in-progress` → `status:review` のラベル遷移を確認する（GitHub Actionsで自動化されるが、失敗時は手動で行う）
 
