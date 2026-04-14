@@ -1,0 +1,758 @@
+{
+  "episodeNumber": 2,
+  "title": "二番煎じの味",
+  "records": [
+    {
+      "managementId": "R-PT2-01",
+      "displayId": "特許第6789012号",
+      "type": "patent",
+      "title": "血液検査値に基づく生薬配合比率の自動算出システム",
+      "applicant": "ファーマテック株式会社",
+      "inventor": "田所 誠一",
+      "filingDate": "2018-03-22",
+      "registrationDate": "2019-08-15",
+      "status": "登録",
+      "episode": 2,
+      "role": "main",
+      "substories": ["SS-04"],
+      "searchableKeywords": [
+        "生薬",
+        "配合",
+        "最適化",
+        "漢方",
+        "血液検査",
+        "自動算出",
+        "数理最適化",
+        "ファーマテック",
+        "田所"
+      ],
+      "references": [],
+      "ipcClassification": "G16H 20/10",
+      "claims": "【請求項1】\n(A) 患者の血液検査値を入力するステップと、\n(B) 生薬成分データベースから前記検査値に対応する生薬候補群を抽出するステップと、\n(C) 数理最適化モデルにより前記候補群の配合比率を算出するステップと、\n(D) 算出された配合比率に基づき調合指示を出力するステップ\nを含む、生薬配合の最適化方法。",
+      "specification": {
+        "technicalField": "漢方処方における生薬配合の最適化",
+        "problem": "従来の漢方調合は医師・薬剤師の経験的判断に依存し、個人差が大きい。経験に依存しない、数値データに基づく客観的な配合比率の決定方法を提供する",
+        "solution": "患者の血液検査値を入力とし、生薬成分データベースおよび数理最適化モデルにより、個々の患者に最適な配合比率を自動算出する"
+      }
+    },
+    {
+      "managementId": "R-PT2-02",
+      "displayId": "特許第6234567号",
+      "type": "patent",
+      "title": "生薬抽出条件の温度制御方法",
+      "applicant": "漢方製薬工業株式会社",
+      "inventor": "高橋 美咲",
+      "filingDate": "2015-07-10",
+      "registrationDate": "2017-02-28",
+      "status": "登録",
+      "episode": 2,
+      "role": "filler",
+      "substories": [],
+      "searchableKeywords": ["生薬", "抽出", "温度", "制御", "煎出", "漢方", "配合"],
+      "references": [],
+      "ipcClassification": "A61K 36/00",
+      "claims": "【請求項1】\n生薬の種類ごとに予め設定された最適抽出温度プロファイルに基づき、温度センサーからの検出値をPID制御により前記プロファイルに追従させることを特徴とする、生薬抽出条件の温度制御方法。",
+      "specification": {
+        "technicalField": "生薬の製造工程における抽出条件の自動制御",
+        "problem": "生薬の抽出工程において、温度管理が作業者の経験に依存しており、品質のばらつきが大きい",
+        "solution": "生薬種別ごとの最適温度プロファイルをデータベース化し、PID制御により自動追従させる"
+      }
+    },
+    {
+      "managementId": "R-PT2-03",
+      "displayId": "特許第6890145号",
+      "type": "patent",
+      "title": "機械学習を用いた服薬指導支援システム",
+      "applicant": "ファーマテック株式会社",
+      "inventor": "田所 誠一",
+      "filingDate": "2019-09-05",
+      "registrationDate": "2021-01-20",
+      "status": "登録",
+      "episode": 2,
+      "role": "filler",
+      "substories": ["SS-04"],
+      "searchableKeywords": ["機械学習", "服薬指導", "医薬", "田所", "ファーマテック"],
+      "references": [],
+      "ipcClassification": "G16H 20/10",
+      "claims": "【請求項1】\n患者の服薬履歴と副作用データを機械学習モデルに入力し、個別最適化された服薬スケジュールと注意事項を生成することを特徴とする、服薬指導支援システム。",
+      "specification": {
+        "technicalField": "医薬情報処理における服薬指導の支援",
+        "problem": "服薬指導は薬剤師の個人的経験に依存しており、患者ごとの最適化が困難",
+        "solution": "患者の服薬履歴と副作用データを機械学習モデルで分析し、個別最適化された服薬計画を自動生成する"
+      }
+    },
+    {
+      "managementId": "R-PT2-04",
+      "displayId": "特開2022-145678",
+      "type": "patent",
+      "title": "ウェアラブルデバイスによる体質モニタリング方法",
+      "applicant": "ファーマテック株式会社",
+      "inventor": "田所 誠一",
+      "filingDate": "2022-04-18",
+      "status": "公開（審査請求前）",
+      "episode": 2,
+      "role": "filler",
+      "substories": ["SS-04"],
+      "searchableKeywords": ["ウェアラブル", "体質", "モニタリング", "田所", "ファーマテック"],
+      "references": [],
+      "ipcClassification": "A61B 5/00",
+      "claims": "【請求項1】\nウェアラブルデバイスから取得した生体データを用いて体質分類を継続的に更新することを特徴とする、体質モニタリング方法。",
+      "specification": {
+        "technicalField": "ウェアラブルセンサーを用いた体質の継続的モニタリング",
+        "problem": "従来の体質判定は医師の一時的な診察に基づくため、体質の経時変化を捉えられない",
+        "solution": "ウェアラブルデバイスから心拍変動、皮膚温、発汗量等の生体データを継続的に取得し、体質分類を動的に更新する"
+      }
+    },
+    {
+      "managementId": "R-PT2-05",
+      "displayId": "特開2020-078901",
+      "type": "patent",
+      "title": "消去法を用いた故障診断判定システム",
+      "applicant": "東和精密機械株式会社",
+      "inventor": "佐藤 健太",
+      "filingDate": "2020-06-12",
+      "status": "公開（審査中）",
+      "episode": 2,
+      "role": "filler",
+      "substories": [],
+      "searchableKeywords": ["消去法", "故障診断", "判定", "推論"],
+      "references": [],
+      "ipcClassification": "G05B 23/02",
+      "claims": "【請求項1】\n製造ラインのセンサーデータから異常を検知し、故障原因候補を消去法的に逐次排除することを特徴とする、故障診断判定システム。",
+      "specification": {
+        "technicalField": "製造ラインにおける故障診断",
+        "problem": "製造ラインの故障原因特定に熟練作業者の経験が必要であり、診断に時間がかかる",
+        "solution": "センサーデータから異常パターンを検出し、故障候補を消去法的に排除して原因を特定する"
+      }
+    },
+    {
+      "managementId": "R-PT2-06",
+      "displayId": "特許第6567890号",
+      "type": "patent",
+      "title": "消去法的候補絞り込みによる材料選定方法",
+      "applicant": "新日本素材技術株式会社",
+      "inventor": "木村 裕子",
+      "filingDate": "2017-11-30",
+      "registrationDate": "2019-05-22",
+      "status": "登録",
+      "episode": 2,
+      "role": "filler",
+      "substories": [],
+      "searchableKeywords": ["消去法", "候補", "絞り込み", "材料選定", "判定"],
+      "references": [],
+      "ipcClassification": "G01N 33/00",
+      "claims": "【請求項1】\n材料特性データベースから要求仕様に合致しない候補を消去法的に除外し、最適な材料を選定することを特徴とする、材料選定方法。",
+      "specification": {
+        "technicalField": "材料工学における候補材料の選定",
+        "problem": "多数の候補材料から要求仕様に適合するものを効率的に選定する手法が求められている",
+        "solution": "材料特性データベースと要求仕様の照合により、不適合候補を消去法的に除外して最適材料を選定する"
+      }
+    },
+    {
+      "managementId": "R-PTX-01",
+      "displayId": "特許第6845123号",
+      "type": "patent",
+      "title": "消去法的推論による自動判定エージェント",
+      "applicant": "ツクモテクノロジーズ株式会社",
+      "inventor": "笹原",
+      "filingDate": "2019-07-08",
+      "registrationDate": "2020-09-18",
+      "status": "登録",
+      "episode": 2,
+      "role": "noise",
+      "noiseId": "B-02",
+      "substories": ["SS-01", "SS-03"],
+      "searchableKeywords": [
+        "消去法",
+        "推論",
+        "排除",
+        "仮説",
+        "エージェント",
+        "判定",
+        "対話型",
+        "タスク実行",
+        "AIエージェント",
+        "ツクモ",
+        "TSUKUMO",
+        "ツクモテクノロジーズ",
+        "笹原"
+      ],
+      "references": [],
+      "ipcClassification": "G06N 5/04",
+      "claims": "【請求項1】\n(A) 外部からのタスク指示を受信し、\n(B) 前記タスク指示に対し起こりうる複数の仮説を生成し、\n(C) 前記仮説を一つずつ検証して反証された仮説を排除し、\n(D) 残存した仮説を結果として出力する\n汎用タスク実行プログラム。",
+      "specification": {
+        "technicalField": "消去法的推論に基づくAIエージェント技術。汎用的なタスク実行システム",
+        "problem": "従来のAIエージェントは学習済みモデルで最も確からしい結果を直接生成する生成的アプローチであり、見落としや誤判定が発生しやすい",
+        "solution": "起こりうる仮説を網羅的に生成し、個別に検証・反証して排除し、残存した仮説を結果とする消去的アプローチにより、見落としのない結果を保証する",
+        "otherEmbodiments": "エージェントが自律的にタスクを生成する構成も可能である——外部指示なしにエージェント自身が次のタスクを決定し、同様の消去法的推論で処理を実行する変形例"
+      },
+      "prosecutionHistory": {
+        "events": [
+          {
+            "date": "2019-07-08",
+            "type": "出願",
+            "detail": "ツクモテクノロジーズ株式会社が出願"
+          },
+          {
+            "date": "2019-07-08",
+            "type": "早期審査請求",
+            "detail": "出願と同時に早期審査を請求"
+          },
+          {
+            "date": "2020-09-18",
+            "type": "登録",
+            "detail": "補正なしで登録"
+          },
+          {
+            "date": "2024-02-15",
+            "type": "名義変更",
+            "detail": "権利者がツクモテクノロジーズ株式会社からパラゴンライセンシンググループに変更"
+          }
+        ]
+      }
+    }
+  ],
+  "script": {
+    "scenes": [
+      {
+        "id": "ep2-opening",
+        "lines": [
+          {
+            "speaker": "依頼人",
+            "text": "——飲むか？　さっき煎じたやつの二番だが、うちのはまだ出るから"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "いただきます。……と言いたいところですが遠慮しておきます"
+          },
+          {
+            "speaker": "依頼人",
+            "text": "そりゃそうか。——もったいないな、煎じ方にコツがあるんだ。苦いだけじゃないんだが。まあいい、大したことじゃない"
+          },
+          {
+            "speaker": "依頼人",
+            "text": "最近、大手が似たような漢方配合のサプリを出し始めてな。うちの煎じ薬は負けないと思っているが、そろそろきちんと守りたい。特許というのが取れるなら、調べてくれないか"
+          }
+        ],
+        "nextSceneId": "ep2-setup",
+        "characterAppearance": {
+          "characterId": "client-ep2",
+          "position": "center",
+          "expression": "neutral"
+        }
+      },
+      {
+        "id": "ep2-setup",
+        "lines": [
+          {
+            "speaker": "パテ太郎",
+            "text": "特許にしたいのは、どの部分の技術ですか？"
+          },
+          {
+            "speaker": "依頼人",
+            "text": "うちの煎じ薬は、まず体質を見るところから始まる。症状を聞いて、一つずつ当てはまらないものを外していく。最後に残ったのが、その人の「証」だ。それに合わせて生薬を選ぶ"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "……なるほど。合理的なやり方ですね"
+          },
+          {
+            "speaker": "依頼人",
+            "text": "合理的？　ただの経験だよ。当たり前のことだ"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "特許を出す前に、同じような技術がすでに特許になっていないか調べましょう。先行技術調査です"
+          }
+        ],
+        "nextSceneId": "ep2-clue1",
+        "characterAppearance": {
+          "characterId": "client-ep2",
+          "position": "center",
+          "expression": "neutral"
+        }
+      },
+      {
+        "id": "ep2-clue1",
+        "lines": [
+          {
+            "speaker": "パテ太郎",
+            "text": "「生薬 配合 最適化」で検索してみましょう"
+          },
+          {
+            "speaker": "依頼人",
+            "text": "……1番目のやつ、俺のと似てないか？　生薬の配合を最適化するって……"
+          }
+        ],
+        "nextSceneId": "ep2-false-peak",
+        "characterAppearance": {
+          "characterId": "client-ep2",
+          "position": "center",
+          "expression": "shocked"
+        }
+      },
+      {
+        "id": "ep2-false-peak",
+        "lines": [
+          {
+            "speaker": "依頼人",
+            "text": "……やっぱりな。俺の技術は——二番煎じだったか"
+          },
+          {
+            "speaker": "依頼人",
+            "text": "さっき出した茶と同じだ。二番煎じでも飲めるが、一番にはなれない"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "まだ早い。タイトルが似ているだけで諦めないでください。特許の権利範囲を決めるのはタイトルでも要約でもない——クレームです。中身を読みましょう"
+          }
+        ],
+        "nextSceneId": "ep2-clue2",
+        "characterAppearance": {
+          "characterId": "client-ep2",
+          "position": "center",
+          "expression": "hopeful"
+        }
+      },
+      {
+        "id": "ep2-clue2",
+        "lines": [
+          {
+            "speaker": "パテ太郎",
+            "text": "これがこの特許のクレーム——権利範囲です。(A)(B)(C)(D)の4つのステップが書いてある。この4つ全部を使っているものだけが、この特許に触れる。1つでも外れていれば——特許の外です"
+          },
+          {
+            "speaker": "依頼人",
+            "text": "……血液検査値？　俺はそんなもの使ってないぞ。問診と脈と舌で見る"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "じゃあ、あなたの技術とこのクレームを、1つずつ突き合わせてみましょう"
+          }
+        ],
+        "nextSceneId": "ep2-clue3",
+        "characterAppearance": {
+          "characterId": "client-ep2",
+          "position": "center",
+          "expression": "neutral"
+        }
+      },
+      {
+        "id": "ep2-clue3",
+        "lines": [
+          {
+            "speaker": "パテ太郎",
+            "text": "構成要件を1つずつ対比してみてください。先行特許の各ステップと、あなたの技術が同じかどうか"
+          }
+        ],
+        "nextSceneId": "ep2-breakthrough"
+      },
+      {
+        "id": "ep2-breakthrough",
+        "lines": [
+          {
+            "speaker": "パテ太郎",
+            "text": "4要素中、4要素とも不一致。あなたの技術はこの特許の権利範囲に入っていません"
+          },
+          {
+            "speaker": "依頼人",
+            "text": "……別物なのか？　でも結局やってることは同じだろう。患者に合った漢方を選ぶってだけだ"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "同じ結果を目指していても、方法が違えば別の発明です。——もう少し詳しく見てみましょう"
+          }
+        ],
+        "nextSceneId": "ep2-clue4",
+        "characterAppearance": {
+          "characterId": "client-ep2",
+          "position": "center",
+          "expression": "shocked"
+        }
+      },
+      {
+        "id": "ep2-clue4",
+        "lines": [
+          {
+            "speaker": "パテ太郎",
+            "text": "明細書には発明の背景や課題が書いてあります"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "この発明は「経験に依存しない客観的方法」を目指している。あなたの技術は正反対ですね——経験と五感に基づく判断そのものだ。課題意識からして違う"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "——ちなみに、方式が違っても「実質同じ」と判断されて侵害になるケースもあります。均等侵害と言います。ただそれは発明の「本質的な部分」が同じ場合の話。この特許とあなたの技術は、入力も判断方法も本質から違う。均等にもなりません"
+          },
+          {
+            "speaker": "依頼人",
+            "text": "……じゃあ俺の技術は、特許にできるのか？"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "可能性はあります。ただし、あなたの技術に先行技術がないかを確認する必要がある"
+          }
+        ],
+        "nextSceneId": "ep2-clue5",
+        "characterAppearance": {
+          "characterId": "client-ep2",
+          "position": "center",
+          "expression": "neutral"
+        }
+      },
+      {
+        "id": "ep2-clue5",
+        "lines": [
+          {
+            "speaker": "パテ太郎",
+            "text": "念のため、先行特許の発明者がどんな人か調べておきましょう。発明者名で検索すると、同じ人の別の出願が見つかることがあります"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "田所さんは一貫してデータ駆動・自動化の方向で研究している。あなたの五感に基づく伝統的な技術とは完全に別系譜です"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "あなたの証の見立て——症状を一つずつ外していくと言いましたね。それは消去法です。この「消去法で判定する」という方法自体が特許になっていないか、調べてみましょう"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "消去法で判定する方法はいくつかありますね。ただ、いずれも機械やシステムの話で、漢方の体質判定に使っている例は見当たらない。……最後のはAIエージェント？　煎じ薬とは関係なさそうだ"
+          },
+          {
+            "speaker": "依頼人",
+            "text": "……でもな。俺のやり方なんて、ただの経験だぞ。特許になるようなもんか？"
+          }
+        ],
+        "nextSceneId": "ep2-truth",
+        "characterAppearance": {
+          "characterId": "client-ep2",
+          "position": "center",
+          "expression": "neutral"
+        }
+      },
+      {
+        "id": "ep2-truth",
+        "lines": [
+          {
+            "speaker": "パテ太郎",
+            "text": "あなたの技術を整理しましょう。証の見立て自体は古典的な技術です。では、証に応じて煎じ方を変えるという部分はどうか——あなたは同じ処方でも体質によって煎じ方を変えると言いましたね"
+          },
+          {
+            "speaker": "依頼人",
+            "text": "そりゃそうだ。冷え証の人にはじっくり煮出す。熱証気味なら短く。当たり前のことだ"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "では、それを調べましょう"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "…………"
+          },
+          {
+            "speaker": "依頼人",
+            "text": "どうした？"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "証に応じて煎じ方を変えるという技法に関する文献は見つかりませんでした"
+          },
+          {
+            "speaker": "依頼人",
+            "text": "……え？",
+            "emotion": "shocked"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "通常、証の見立てはどの生薬を使うかを決めるためのもので、煎じ方は配合が決まれば一律です。でもあなたは証に応じて煎じ方そのものを変えている。配合の判断と製法の判断が連動している——この組み合わせがどこにもない"
+          },
+          {
+            "speaker": "依頼人",
+            "text": "……こんなの誰でもやっているだろう"
+          }
+        ],
+        "nextSceneId": "ep2-ending",
+        "characterAppearance": {
+          "characterId": "client-ep2",
+          "position": "center",
+          "expression": "shocked"
+        }
+      },
+      {
+        "id": "ep2-ending",
+        "lines": [
+          {
+            "speaker": "パテ太郎",
+            "text": "データベースは嘘をつきません。ここがあなたの発明の核になると思います。特許される可能性があります"
+          },
+          {
+            "speaker": "依頼人",
+            "text": "……証に合わせて煎じ方を変える——あれが、発明？　ずっとこうやってきただけなのに",
+            "emotion": "shocked"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "ずっとやってきたこと——それがどこにもなかった"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "特許が守るのは、結果ではなく方法です。「体質に合った漢方を出す」——それ自体は誰のものでもない。でも「証に応じて煎じ方を変える」という方法は、あなただけのものだった"
+          },
+          {
+            "speaker": "パテ太郎",
+            "text": "あなたは最初に、二番煎じでもうちのはまだ出る、と言いましたね。出るのは当然です。煎じ方そのものが違うんですから"
+          },
+          {
+            "speaker": "依頼人",
+            "text": "……そうか。——じゃあ、その特許ってやつ、出してみるか",
+            "emotion": "hopeful"
+          }
+        ],
+        "characterAppearance": {
+          "characterId": "client-ep2",
+          "position": "center",
+          "expression": "hopeful"
+        }
+      }
+    ],
+    "startingSceneId": "ep2-opening",
+    "phaseTransitionTriggers": {
+      "toPhase2": "ep2-breakthrough",
+      "toEnding": "ep2-truth"
+    }
+  },
+  "searchHints": [
+    {
+      "triggerId": "idle-level-1-phase1",
+      "hintText": "まずは「生薬 配合」で検索してみましょう。先行技術調査の第一歩です",
+      "phase": 1,
+      "hintLevel": 1,
+      "triggerCondition": "idle"
+    },
+    {
+      "triggerId": "idle-level-2-phase1",
+      "hintText": "検索結果の中から、「最適化」「配合比率」をタイトルに含む特許に注目してみてください",
+      "phase": 1,
+      "hintLevel": 2,
+      "triggerCondition": "idle"
+    },
+    {
+      "triggerId": "stuckDetection-level-1-phase1",
+      "hintText": "先行特許のクレームタブを開いてみてください。(A)(B)(C)(D)の4つのステップに注目",
+      "phase": 1,
+      "hintLevel": 1,
+      "triggerCondition": "stuckDetection"
+    },
+    {
+      "triggerId": "stuckDetection-level-2-phase1",
+      "hintText": "構成要件(A)の「血液検査値」と依頼人の「問診・脈・舌」——入力が違いませんか？",
+      "phase": 1,
+      "hintLevel": 2,
+      "triggerCondition": "stuckDetection"
+    },
+    {
+      "triggerId": "idle-level-1-phase2",
+      "hintText": "明細書の【課題】セクションを読んでみましょう。この発明は何を目指していますか？",
+      "phase": 2,
+      "hintLevel": 1,
+      "triggerCondition": "idle"
+    },
+    {
+      "triggerId": "idle-level-2-phase2",
+      "hintText": "発明者「田所」で検索してみてください。同じ人の別の出願が見つかるかもしれません",
+      "phase": 2,
+      "hintLevel": 2,
+      "triggerCondition": "idle"
+    },
+    {
+      "triggerId": "stuckDetection-level-1-phase2",
+      "hintText": "依頼人の「消去法で体質を判定する」技法——「消去法 判定」で検索してみてください",
+      "phase": 2,
+      "hintLevel": 1,
+      "triggerCondition": "stuckDetection"
+    },
+    {
+      "triggerId": "stuckDetection-level-2-phase2",
+      "hintText": "消去法の検索結果は機械やシステムの話ばかり。漢方の体質判定に使っている例はありますか？",
+      "phase": 2,
+      "hintLevel": 2,
+      "triggerCondition": "stuckDetection"
+    },
+    {
+      "triggerId": "idle-level-1-phase3",
+      "hintText": "依頼人が「当たり前」と言った煎じ方の調整——「漢方 証 煎出条件」で検索してみましょう",
+      "phase": 3,
+      "hintLevel": 1,
+      "triggerCondition": "idle"
+    },
+    {
+      "triggerId": "idle-level-2-phase3",
+      "hintText": "検索結果がない？　それは「先行技術がない」ことを意味します。これが発明の核です",
+      "phase": 3,
+      "hintLevel": 2,
+      "triggerCondition": "idle"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "hyp-ep2-01",
+      "episodeId": 2,
+      "text": "先行特許と同一の技術であり、特許にできない",
+      "status": "candidate"
+    },
+    {
+      "id": "hyp-ep2-02",
+      "episodeId": 2,
+      "text": "文言は違うが実質同じ発明であり、均等侵害になる",
+      "status": "candidate"
+    },
+    {
+      "id": "hyp-ep2-03",
+      "episodeId": 2,
+      "text": "独自の技術であり、特許にできる可能性がある",
+      "status": "locked",
+      "unlockCondition": {
+        "requiredEvidenceIds": ["cmp-2-claims-mismatch"]
+      }
+    }
+  ],
+  "eliminationPairings": [
+    {
+      "factCardRecordId": "cmp-2-claims-mismatch",
+      "factCardField": "comparisonResult",
+      "hypothesisId": "hyp-ep2-01",
+      "feedbackText": "4つの構成要件がすべて不一致。入力も手法も出力も違う。同一の技術とは言えない"
+    },
+    {
+      "factCardRecordId": "R-PT2-01",
+      "factCardField": "specification",
+      "hypothesisId": "hyp-ep2-02",
+      "feedbackText": "先行特許は「経験に依存しない客観的方法」を課題としている。依頼人の技術は逆に経験と五感に基づく。課題も手段も本質から異なり、均等侵害も成立しない"
+    }
+  ],
+  "comparisonDefinitions": [
+    {
+      "id": "cmpdef-ep2-claims",
+      "leftSourceLabel": "依頼人の漢方配合技術（証言）",
+      "rightSourceLabel": "R-PT2-01 請求項1",
+      "rows": [
+        {
+          "id": "cmprow-ep2-cl-01",
+          "fieldLabel": "技術分野",
+          "valueA": "漢方処方における生薬配合の判断（経験と五感）",
+          "valueB": "漢方処方における生薬配合の最適化（数理モデル）",
+          "correctAnswer": "unknown"
+        },
+        {
+          "id": "cmprow-ep2-cl-02",
+          "fieldLabel": "課題意識",
+          "valueA": "経験と五感に基づく職人的な配合",
+          "valueB": "経験に依存しない客観的な配合",
+          "correctAnswer": "mismatch"
+        },
+        {
+          "id": "cmprow-ep2-cl-03",
+          "fieldLabel": "要件(A) 入力",
+          "valueA": "患者の脈・顔色・舌を観察",
+          "valueB": "患者の血液検査値を入力",
+          "correctAnswer": "mismatch"
+        },
+        {
+          "id": "cmprow-ep2-cl-04",
+          "fieldLabel": "要件(B) 候補抽出",
+          "valueA": "職人の経験知から候補を想起",
+          "valueB": "生薬成分DBから血液値に対応する候補を抽出",
+          "correctAnswer": "mismatch"
+        },
+        {
+          "id": "cmprow-ep2-cl-05",
+          "fieldLabel": "要件(C) 配合算出",
+          "valueA": "職人の判断で配合比率を決定",
+          "valueB": "数理最適化モデルで配合比率を自動算出",
+          "correctAnswer": "mismatch"
+        },
+        {
+          "id": "cmprow-ep2-cl-06",
+          "fieldLabel": "要件(D) 出力",
+          "valueA": "口頭・手書きで調合",
+          "valueB": "調合指示をデジタル出力",
+          "correctAnswer": "mismatch"
+        }
+      ],
+      "resultCardTexts": ["4要件とも不一致——文言侵害不成立。依頼人の技術は先行特許とは別物"]
+    },
+    {
+      "id": "cmpdef-ep2-inventor",
+      "leftSourceLabel": "R-PT2-01（田所 誠一）",
+      "rightSourceLabel": "R-PT2-03 / R-PT2-04（田所 誠一）",
+      "rows": [
+        {
+          "id": "cmprow-ep2-inv-01",
+          "fieldLabel": "発明者",
+          "valueA": "田所 誠一",
+          "valueB": "田所 誠一",
+          "correctAnswer": "match"
+        },
+        {
+          "id": "cmprow-ep2-inv-02",
+          "fieldLabel": "技術分野",
+          "valueA": "生薬配合最適化",
+          "valueB": "服薬指導 / 体質モニタリング",
+          "correctAnswer": "unknown"
+        },
+        {
+          "id": "cmprow-ep2-inv-03",
+          "fieldLabel": "入力データ",
+          "valueA": "血液検査値",
+          "valueB": "服薬履歴・副作用データ / ウェアラブル生体データ",
+          "correctAnswer": "unknown"
+        },
+        {
+          "id": "cmprow-ep2-inv-04",
+          "fieldLabel": "アプローチ",
+          "valueA": "数理最適化",
+          "valueB": "機械学習 / センサーモニタリング",
+          "correctAnswer": "unknown"
+        }
+      ],
+      "resultCardTexts": [
+        "田所は一貫してデータ駆動型の医薬研究者——依頼人の五感ベース技術とは別系譜"
+      ]
+    }
+  ],
+  "rebuttalScenario": {
+    "npcClaimText": "依頼人の調合法は伝統的な漢方知識の応用にすぎず、新規性のある発明ではない",
+    "claims": [
+      {
+        "id": "claim-ep2-01",
+        "text": "伝統的な",
+        "isCorrect": true,
+        "isDisabled": false
+      },
+      {
+        "id": "claim-ep2-02",
+        "text": "漢方知識の応用",
+        "isCorrect": false,
+        "isDisabled": false
+      },
+      {
+        "id": "claim-ep2-03",
+        "text": "新規性のある発明ではない",
+        "isCorrect": false,
+        "isDisabled": false
+      }
+    ],
+    "evidenceRequirement": {
+      "mode": "single",
+      "requiredCardIds": ["cmp-2-no-prior-art"]
+    },
+    "hintTexts": [
+      "この主張の中に、事実と異なる部分があります",
+      "依頼人の技術は本当に「伝統的」でしょうか？先行技術検索の結果を思い出してください",
+      "証に応じて煎じ方を変える技法——先行技術のどこにもなかったはずです"
+    ],
+    "cooperativeText": "依頼人が「当たり前」と言い続けた技術——証に応じて煎出条件を変えるという方法は、先行技術のどこにも記載されていませんでした。「伝統的」どころか、依頼人だけが実践していた独自の技法だったのです。"
+  }
+}
