@@ -2,6 +2,10 @@ import { defineConfig, externalizeDepsPlugin } from 'electron-vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
 
+// VS Code統合ターミナルが設定するELECTRON_RUN_AS_NODEを解除
+// （設定されたままだとElectronがNode.jsモードで起動しAPIが使えない）
+delete process.env.ELECTRON_RUN_AS_NODE
+
 export default defineConfig({
   main: {
     plugins: [externalizeDepsPlugin()],
