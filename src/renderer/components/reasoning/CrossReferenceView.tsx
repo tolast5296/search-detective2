@@ -3,6 +3,7 @@ import type { ComparisonAnswer } from '@common/game-types'
 import { useGameStore } from '@renderer/stores/gameStore'
 import { Button } from '@renderer/components/common/Button'
 import { ComparisonTable } from '@renderer/components/reasoning/ComparisonTable'
+import { TimelineComparisonView } from '@renderer/components/reasoning/TimelineComparisonView'
 import { ResultSummaryDialog } from '@renderer/components/reasoning/ResultSummaryDialog'
 import { VisualComparisonView } from '@renderer/components/reasoning/VisualComparisonView'
 import uiText from '@renderer/data/cross-reference-ui-text.json'
@@ -54,19 +55,13 @@ export function CrossReferenceView(): JSX.Element | null {
       const row = activeSession.rows[rowIndex]
       if (!row) return
 
-      // 正誤判定のためにcorrectAnswerが必要だが、activeSession.rowsにはcorrectAnswerが含まれない
-      // ストア側に判定を委ね、ローカルでは記録のみ
       const prevErrors = consecutiveErrors.get(rowId) ?? 0
 
       setJudgments((prev) => new Map(prev).set(rowId, judgment))
       setRowJudgment(rowId, judgment)
 
-      // consecutiveErrorsの更新（UIヒント用に追跡）
-      // 正誤判定はcorrectAnswerがないため、ストア側で行われる想定
-      // ここでは連続エラー追跡のみ
       setConsecutiveErrors((prev) => {
         const next = new Map(prev)
-        // 判定変更時はエラーカウントをリセット
         next.set(rowId, prev.has(rowId) ? prevErrors : 0)
         return next
       })
@@ -123,22 +118,39 @@ export function CrossReferenceView(): JSX.Element | null {
         <Button variant="ghost" onClick={handleBack} aria-label={uiText.header.backButton}>
           {uiText.header.backButton}
         </Button>
-        <span className="cross-reference-view__mode-label">{uiText.header.modeLabels.text}</span>
+        <span className="cross-reference-view__mode-label">
+          {activeSession.mode === 'timeline'
+            ? uiText.header.modeLabels.timeline
+            : uiText.header.modeLabels.text}
+        </span>
         <Button variant="primary" onClick={handleComplete} disabled={!allJudged}>
           {uiText.header.generateButton}
         </Button>
       </div>
 
-      {/* 対比テーブル */}
+      {/* 対比コンテンツ */}
       <div className="cross-reference-view__body">
-        <ComparisonTable
-          leftLabel={activeSession.leftRecordId}
-          rightLabel={activeSession.rightRecordId}
-          rows={activeSession.rows}
-          judgments={judgments}
-          consecutiveErrors={consecutiveErrors}
-          onJudge={handleJudge}
-        />
+        {activeSession.mode === 'timeline' ? (
+          <TimelineComparisonView
+            leftLabel={activeSession.leftRecordId}
+            rightLabel={activeSession.rightRecordId}
+            timelineEvents={activeSession.timelineEvents ?? []}
+            gapHighlights={activeSession.gapHighlights ?? []}
+            rows={activeSession.rows}
+            judgments={judgments}
+            consecutiveErrors={consecutiveErrors}
+            onJudge={handleJudge}
+          />
+        ) : (
+          <ComparisonTable
+            leftLabel={activeSession.leftRecordId}
+            rightLabel={activeSession.rightRecordId}
+            rows={activeSession.rows}
+            judgments={judgments}
+            consecutiveErrors={consecutiveErrors}
+            onJudge={handleJudge}
+          />
+        )}
       </div>
 
       {/* フッターバー */}

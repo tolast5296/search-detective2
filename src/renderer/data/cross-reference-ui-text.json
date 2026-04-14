@@ -3,7 +3,8 @@
     "backButton": "← 戻る",
     "modeLabels": {
       "text": "テキスト対比",
-      "visual": "ビジュアル対比"
+      "visual": "ビジュアル対比",
+      "timeline": "タイムライン対比"
     },
     "generateButton": "結果カード生成"
   },
