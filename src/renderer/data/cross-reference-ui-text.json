@@ -27,5 +27,15 @@
   },
   "diffHighlight": {
     "tooltip": "差分箇所"
+  },
+  "visual": {
+    "sideBySide": "並べて表示",
+    "overlay": "重ね合わせ表示",
+    "opacityLabel": "不透明度",
+    "annotationDelete": "削除",
+    "maxAnnotations": "最大10個まで作成可能です",
+    "similar": "類似",
+    "dissimilar": "非類似",
+    "pending": "判断保留"
   }
 }
