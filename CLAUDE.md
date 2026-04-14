@@ -90,6 +90,8 @@
 - `pnpm build` — プロダクションビルド
 - `pnpm test` — テスト実行
 - `pnpm lint` — リント実行
+- `pnpm package` — 現プラットフォーム向け配布パッケージ生成
+- `pnpm package:all` — 全プラットフォーム向けパッケージ生成（CI用）
 
 ## プロジェクト構造・Electronセキュリティ
 - `src/main/` — メインプロセス（Node.js API、ファイルI/O、セーブデータ管理）
