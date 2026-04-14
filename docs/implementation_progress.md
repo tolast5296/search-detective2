@@ -113,9 +113,9 @@
 - [x] #152 VisualComparison: 意匠ビジュアル対比モード実装（E1）
 - [ ] #153 TimelineComparison: タイムライン対比モード実装（E2） `in-progress`
 - [x] #154 InvestigationReport: 探偵評価・調査レポート画面実装（E3）
-- [ ] #168 FreeInvestigation: 自由捜査モード・サブストーリー報酬実装（E4）
-- [ ] #155 HintModeSelector: ヒント3モード選択UI実装（E5）
-- [ ] #169 Ep2Data: 第2話「二番煎じの味」ゲームデータJSON実装
+- [x] #168 FreeInvestigation: 自由捜査モード・サブストーリー報酬実装（E4）
+- [x] #155 HintModeSelector: ヒント3モード選択UI実装（E5）
+- [x] #169 Ep2Data: 第2話「二番煎じの味」ゲームデータJSON実装
 - [ ] #170 Ep3Data: 第3話「聞きたかった答え」ゲームデータJSON実装
 - [ ] #171 Ep4Data: 第4話「もうひとつの顔」ゲームデータJSON実装
 
