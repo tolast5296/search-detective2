@@ -104,7 +104,7 @@ if [ "$LOCAL_ONLY" = false ]; then
       new_line=$(echo "$line" | sed 's/- \[ \]/- [x]/' | sed 's/ `in-progress`$//' | sed 's/ `review`$//' | sed 's/ `blocked`$//')
 
       # 行番号で置換（特殊文字のエスケープ問題を回避）
-      line_num=$(grep -nF "$line" "$TMPFILE" | head -1 | cut -d: -f1)
+      line_num=$(grep -nF -- "$line" "$TMPFILE" | head -1 | cut -d: -f1)
       if [ -n "$line_num" ]; then
         awk -v ln="$line_num" -v rep="$new_line" 'NR==ln{print rep; next}{print}' "$TMPFILE" > "${TMPFILE}.tmp" && mv "${TMPFILE}.tmp" "$TMPFILE"
       fi

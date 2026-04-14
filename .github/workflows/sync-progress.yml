@@ -1,0 +1,35 @@
+name: 進捗トラッカー自動同期
+
+on:
+  issues:
+    types: [closed, reopened]
+
+jobs:
+  sync-progress:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 進捗トラッカーを同期
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/sync_implementation_progress.sh
+
+      - name: 変更があればコミット・プッシュ
+        run: |
+          git diff --quiet docs/implementation_progress.md && {
+            echo "変更なし: ファイルは最新です"
+            exit 0
+          }
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/implementation_progress.md
+          git commit -m "chore: 進捗トラッカーを自動同期（#${{ github.event.issue.number }}）"
+          git push
