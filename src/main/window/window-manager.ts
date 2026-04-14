@@ -10,7 +10,8 @@ import {
   MIN_HEIGHT,
 } from './window-state'
 import type { WindowState } from './window-state'
-import { calculateZoomFactor } from './zoom-calculator'
+import { computeFinalZoom, zoomIn, zoomOut, resetUserZoom } from './zoom-state'
+import { setupApplicationMenu } from './app-menu'
 
 let mainWindow: BrowserWindow | null = null
 
@@ -38,6 +39,7 @@ export async function createMainWindow(): Promise<BrowserWindow> {
     y: state.y === -1 ? undefined : state.y,
     minWidth: MIN_WIDTH,
     minHeight: MIN_HEIGHT,
+    autoHideMenuBar: true,
     useContentSize: true,
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
@@ -59,6 +61,20 @@ export async function createMainWindow(): Promise<BrowserWindow> {
   registerWindowEvents(mainWindow)
   registerDisplayEvents()
   registerDisplayIPCHandler()
+  setupApplicationMenu({
+    onZoomIn: () => {
+      zoomIn()
+      applyZoomFactor()
+    },
+    onZoomOut: () => {
+      zoomOut()
+      applyZoomFactor()
+    },
+    onZoomReset: () => {
+      resetUserZoom()
+      applyZoomFactor()
+    },
+  })
   loadContent(mainWindow)
 
   return mainWindow
@@ -82,7 +98,7 @@ function loadContent(win: BrowserWindow): void {
 function applyZoomFactor(): void {
   if (!mainWindow) return
   const [contentWidth] = mainWindow.getContentSize()
-  const factor = calculateZoomFactor(contentWidth)
+  const factor = computeFinalZoom(contentWidth)
   mainWindow.webContents.setZoomFactor(factor)
   mainWindow.webContents.send(IPC_CHANNELS.EVENT_ZOOM_FACTOR_CHANGED, factor)
 }
@@ -103,7 +119,7 @@ function getCurrentDisplayInfo(): DisplayInfo {
   const [contentWidth] = win.getContentSize()
   const display = screen.getDisplayMatching(win.getBounds())
   return {
-    zoomFactor: calculateZoomFactor(contentWidth),
+    zoomFactor: computeFinalZoom(contentWidth),
     physicalWidth: display.size.width,
     physicalHeight: display.size.height,
     scaleFactor: display.scaleFactor,
