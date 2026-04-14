@@ -29,5 +29,9 @@ coverage/
 # Electronパッケージ
 *.asar
 
+# E2Eテスト
+test-results/
+playwright-report/
+
 # その他
 .VSCodeCounter/

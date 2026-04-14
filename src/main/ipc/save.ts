@@ -85,7 +85,8 @@ export async function handleSaveList(): Promise<SaveSlotMeta[]> {
         isEmpty: false,
         savedAt: data.meta.savedAt ?? fileStat.mtime.toISOString(),
         episode: data.meta.episodeNumber,
-        phase: data.game?.phase as number | undefined,
+        phase: extractPhaseNumber(data.game?.phase),
+        subPhase: extractSubPhase(data.game?.phase),
         playTimeSeconds: data.meta.playTime,
       })
     } catch {
@@ -94,6 +95,21 @@ export async function handleSaveList(): Promise<SaveSlotMeta[]> {
   }
 
   return slots
+}
+
+function extractPhaseNumber(phase: unknown): number | undefined {
+  if (typeof phase === 'number') return phase
+  if (phase && typeof phase === 'object' && 'phase' in phase) {
+    return (phase as { phase: number }).phase
+  }
+  return undefined
+}
+
+function extractSubPhase(phase: unknown): string | null | undefined {
+  if (phase && typeof phase === 'object' && 'subPhase' in phase) {
+    return (phase as { subPhase: string | null }).subPhase
+  }
+  return undefined
 }
 
 export async function handleSaveDelete(req: SaveDeleteRequest): Promise<void> {
