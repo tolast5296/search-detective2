@@ -85,6 +85,9 @@ export interface ComparisonDefinition {
   rightSourceLabel: string
   rows: ComparisonDefinitionRow[]
   resultCardTexts: string[]
+  mode?: CrossReferenceMode
+  timelineEvents?: TimelineEvent[]
+  gapHighlights?: TimelineGapHighlight[]
   /** ビジュアル対比モード用の画像参照 */
   visualMode?: {
     leftImageRef: string
@@ -131,6 +134,23 @@ export interface CrossReferenceRow {
   judgment: JudgmentMark
 }
 
+/** タイムラインイベント（cross_reference_view.md §4.3） */
+export interface TimelineEvent {
+  id: string
+  date: string
+  dateValue: number
+  label: string
+  source: string
+  subject: 'A' | 'B'
+}
+
+/** タイムライン空白期間ハイライト（cross_reference_view.md §4.3） */
+export interface TimelineGapHighlight {
+  startDateValue: number
+  endDateValue: number
+  label: string
+}
+
 /** 丸囲みアノテーション（cross_reference_view.md §3） */
 export interface CircleAnnotation {
   id: string
@@ -151,19 +171,24 @@ export interface VisualComparisonData {
   annotations: CircleAnnotation[]
 }
 
+/** 照合モード */
+export type CrossReferenceMode = 'text' | 'visual' | 'timeline'
+
 /** 照合セッション（state_management.md §4.1） */
 export interface CrossReferenceSession {
-  mode: 'text' | 'visual'
+  mode: CrossReferenceMode
   leftRecordId: string
   rightRecordId: string
   rows: CrossReferenceRow[]
   visualData?: VisualComparisonData
+  timelineEvents?: TimelineEvent[]
+  gapHighlights?: TimelineGapHighlight[]
 }
 
 /** 照合結果カード（state_management.md §4.1） */
 export interface CrossReferenceResultCard {
   id: string
-  sessionMode: 'text' | 'visual'
+  sessionMode: CrossReferenceMode
   leftRecordId: string
   rightRecordId: string
   summary: string
