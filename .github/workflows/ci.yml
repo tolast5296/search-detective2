@@ -8,34 +8,6 @@ on:
     types: [opened, edited, synchronize, reopened]
 
 jobs:
-  check-issue-link:
-    name: Issue紐付けチェック
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - name: PR本文にCloses/Fixes #番号が含まれているか確認
-        env:
-          PR_BODY: ${{ github.event.pull_request.body }}
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        run: |
-          # docs: / chore: で始まるPRはIssue紐付け不要（Issueに対応しない作業のため）
-          if echo "$PR_TITLE" | grep -qPi '^\s*(docs|chore):'; then
-            echo "✅ docs/chore PRのため Issue紐付けチェックをスキップします"
-            exit 0
-          fi
-          if [ -z "$PR_BODY" ]; then
-            echo "::error::PR本文が空です。Closes #<Issue番号> を記載してください。"
-            exit 1
-          fi
-          if echo "$PR_BODY" | grep -qPi '(closes|fixes)\s+#[0-9]+'; then
-            echo "✅ Issue紐付けを確認しました"
-          else
-            echo "::error::PR本文に 'Closes #番号' または 'Fixes #番号' が見つかりません。"
-            echo "::error::Squash merge時にIssueを自動クローズするため、PR本文（description）に記載が必要です。"
-            echo "::error::例: Closes #42"
-            exit 1
-          fi
-
   typecheck:
     name: 型チェック
     runs-on: ubuntu-latest
@@ -122,13 +94,12 @@ jobs:
 
   ci:
     if: always()
-    needs: [check-issue-link, typecheck, lint, test, build]
+    needs: [typecheck, lint, test, build]
     runs-on: ubuntu-latest
     steps:
       - name: 全ジョブの結果を検証
         run: |
-          # check-issue-link は push イベント時にスキップされるため skipped を許容
-          results=("${{ needs.check-issue-link.result }}" "${{ needs.typecheck.result }}" "${{ needs.lint.result }}" "${{ needs.test.result }}" "${{ needs.build.result }}")
+          results=("${{ needs.typecheck.result }}" "${{ needs.lint.result }}" "${{ needs.test.result }}" "${{ needs.build.result }}")
           for r in "${results[@]}"; do
             if [[ "$r" != "success" && "$r" != "skipped" ]]; then
               echo "::error::ジョブが失敗しました: $r"

@@ -50,7 +50,7 @@
 - mainブランチへの直接pushは禁止（ブランチ保護）
 - PRマージ要件: CI全ステップ通過 + 1名以上の承認
 - マージ方法: Squash merge（1 PR = 1コミットでmainに入る）
-- **PR本文に `Closes #番号` を必ず記載すること**（CIで自動チェックされる）
+- **PR本文に `Closes #番号` を必ず記載すること**
   - Squash merge時、GitHubはPR本文の `Closes #番号` / `Fixes #番号` を検出してIssueを自動クローズする
   - コミットメッセージ内の `closes` はSquash mergeでは機能しないため、必ずPR本文に書くこと
   - 複数Issueを閉じる場合は `Closes #42` / `Closes #43` のように1行ずつ記載
