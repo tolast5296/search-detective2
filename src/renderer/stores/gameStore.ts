@@ -194,29 +194,18 @@ export const useGameStore = create<GameState & GameActions>()(
       advanceLine: () => {
         const { novel } = get()
         if (!novel.currentSceneId) return
-
         const scene = findScene(novel.currentSceneId)
         if (!scene) return
-
         const currentLine = scene.lines[novel.currentLineIndex]
-        const history = currentLine
-          ? [...novel.dialogueHistory, currentLine]
-          : novel.dialogueHistory
+        const history = currentLine ? [...novel.dialogueHistory, currentLine] : novel.dialogueHistory
         const nextIndex = novel.currentLineIndex + 1
         const isLastLine = nextIndex >= scene.lines.length
-
         set(
           {
             novel: {
               ...novel,
-              currentSceneId: isLastLine
-                ? (scene.nextSceneId ?? novel.currentSceneId)
-                : novel.currentSceneId,
-              currentLineIndex: isLastLine
-                ? scene.nextSceneId
-                  ? 0
-                  : novel.currentLineIndex
-                : nextIndex,
+              currentSceneId: isLastLine ? (scene.nextSceneId ?? novel.currentSceneId) : novel.currentSceneId,
+              currentLineIndex: isLastLine ? (scene.nextSceneId ? 0 : novel.currentLineIndex) : nextIndex,
               dialogueHistory: history,
             },
           },
@@ -228,34 +217,15 @@ export const useGameStore = create<GameState & GameActions>()(
       selectChoice: (choiceId: string) => {
         const { novel } = get()
         if (!novel.currentSceneId) return
-
         const scene = findScene(novel.currentSceneId)
         if (!scene?.choices) return
-
         const choice = scene.choices.find((c) => c.id === choiceId)
         if (!choice) return
-
-        set(
-          {
-            novel: {
-              ...novel,
-              currentSceneId: choice.nextSceneId,
-              currentLineIndex: 0,
-            },
-          },
-          false,
-          'selectChoice',
-        )
+        set({ novel: { ...novel, currentSceneId: choice.nextSceneId, currentLineIndex: 0 } }, false, 'selectChoice')
       },
 
       setAutoMode: (enabled: boolean) => {
-        set(
-          (state) => ({
-            novel: { ...state.novel, isAutoMode: enabled },
-          }),
-          false,
-          'setAutoMode',
-        )
+        set((state) => ({ novel: { ...state.novel, isAutoMode: enabled } }), false, 'setAutoMode')
       },
 
       addFactCard: (card: FactCard) => {
@@ -263,188 +233,65 @@ export const useGameStore = create<GameState & GameActions>()(
         const result = validateFactCardAddition(card, investigationBoard.factCards)
         if (!result.valid) return { added: false, reason: result.reason }
         const snapped = snapToGrid(card.position.x, card.position.y)
-        set(
-          {
-            investigationBoard: {
-              ...investigationBoard,
-              factCards: [...investigationBoard.factCards, { ...card, position: snapped }],
-            },
-          },
-          false,
-          'addFactCard',
-        )
+        set({ investigationBoard: { ...investigationBoard, factCards: [...investigationBoard.factCards, { ...card, position: snapped }] } }, false, 'addFactCard')
         return { added: true }
       },
 
       removeFactCard: (cardId: string) => {
         const { investigationBoard } = get()
-        set(
-          {
-            investigationBoard: {
-              ...investigationBoard,
-              factCards: investigationBoard.factCards.filter((c) => c.id !== cardId),
-              connections: investigationBoard.connections.filter(
-                (conn) => conn.fromCardId !== cardId && conn.toCardId !== cardId,
-              ),
-            },
-          },
-          false,
-          'removeFactCard',
-        )
+        set({ investigationBoard: { ...investigationBoard, factCards: investigationBoard.factCards.filter((c) => c.id !== cardId), connections: investigationBoard.connections.filter((conn) => conn.fromCardId !== cardId && conn.toCardId !== cardId) } }, false, 'removeFactCard')
       },
 
       updateCardPosition: (cardId: string, position: { x: number; y: number }) => {
         const { investigationBoard } = get()
         const snapped = snapToGrid(position.x, position.y)
-        set(
-          {
-            investigationBoard: {
-              ...investigationBoard,
-              factCards: investigationBoard.factCards.map((c) =>
-                c.id === cardId ? { ...c, position: snapped } : c,
-              ),
-            },
-          },
-          false,
-          'updateCardPosition',
-        )
+        set({ investigationBoard: { ...investigationBoard, factCards: investigationBoard.factCards.map((c) => c.id === cardId ? { ...c, position: snapped } : c) } }, false, 'updateCardPosition')
       },
 
       addConnection: (fromCardId: string, toCardId: string, label?: string) => {
         const { investigationBoard } = get()
         const id = `conn-${fromCardId}-${toCardId}`
-        const exists = investigationBoard.connections.some(
-          (conn) =>
-            (conn.fromCardId === fromCardId && conn.toCardId === toCardId) ||
-            (conn.fromCardId === toCardId && conn.toCardId === fromCardId),
-        )
+        const exists = investigationBoard.connections.some((conn) => (conn.fromCardId === fromCardId && conn.toCardId === toCardId) || (conn.fromCardId === toCardId && conn.toCardId === fromCardId))
         if (exists) return
-        set(
-          {
-            investigationBoard: {
-              ...investigationBoard,
-              connections: [
-                ...investigationBoard.connections,
-                { id, fromCardId, toCardId, label: label ?? '' },
-              ],
-            },
-          },
-          false,
-          'addConnection',
-        )
+        set({ investigationBoard: { ...investigationBoard, connections: [...investigationBoard.connections, { id, fromCardId, toCardId, label: label ?? '' }] } }, false, 'addConnection')
       },
 
       removeConnection: (connectionId: string) => {
         const { investigationBoard } = get()
-        set(
-          {
-            investigationBoard: {
-              ...investigationBoard,
-              connections: investigationBoard.connections.filter((c) => c.id !== connectionId),
-            },
-          },
-          false,
-          'removeConnection',
-        )
+        set({ investigationBoard: { ...investigationBoard, connections: investigationBoard.connections.filter((c) => c.id !== connectionId) } }, false, 'removeConnection')
       },
 
       toggleBoardCollapse: () => {
         const { investigationBoard } = get()
-        set(
-          {
-            investigationBoard: {
-              ...investigationBoard,
-              isCollapsed: !investigationBoard.isCollapsed,
-            },
-          },
-          false,
-          'toggleBoardCollapse',
-        )
+        set({ investigationBoard: { ...investigationBoard, isCollapsed: !investigationBoard.isCollapsed } }, false, 'toggleBoardCollapse')
       },
 
       initializeHypotheses: (hypotheses: HypothesisCard[]) => {
-        set(
-          {
-            hypotheses: {
-              hypotheses,
-              eliminatedStack: [],
-              isDisabled: false,
-            },
-          },
-          false,
-          'initializeHypotheses',
-        )
+        set({ hypotheses: { hypotheses, eliminatedStack: [], isDisabled: false } }, false, 'initializeHypotheses')
       },
 
-      eliminateHypothesis: (
-        hypothesisId: string,
-        factCardId: string,
-        correctPairings: EliminationPairing[],
-      ) => {
+      eliminateHypothesis: (hypothesisId: string, factCardId: string, correctPairings: EliminationPairing[]) => {
         const { hypotheses, investigationBoard } = get()
         const hypothesis = hypotheses.hypotheses.find((h) => h.id === hypothesisId)
         if (!hypothesis) return { eliminated: false, reason: 'not_found' }
-
         const factCard = investigationBoard.factCards.find((c) => c.id === factCardId)
         if (!factCard) return { eliminated: false, reason: 'card_not_found' }
-
         const result = validateElimination(factCard, hypothesis, correctPairings)
         if (!result.valid) return { eliminated: false, reason: result.reason }
-
-        set(
-          {
-            hypotheses: {
-              hypotheses: hypotheses.hypotheses.map((h) =>
-                h.id === hypothesisId
-                  ? { ...h, status: 'eliminated' as const, eliminatedByCardId: factCardId }
-                  : h,
-              ),
-              eliminatedStack: [...hypotheses.eliminatedStack, hypothesisId],
-            },
-          },
-          false,
-          'eliminateHypothesis',
-        )
+        set({ hypotheses: { hypotheses: hypotheses.hypotheses.map((h) => h.id === hypothesisId ? { ...h, status: 'eliminated' as const, eliminatedByCardId: factCardId } : h), eliminatedStack: [...hypotheses.eliminatedStack, hypothesisId] } }, false, 'eliminateHypothesis')
         return { eliminated: true }
       },
 
       unlockHypothesis: (hypothesisId: string) => {
         const { hypotheses } = get()
-        set(
-          {
-            hypotheses: {
-              ...hypotheses,
-              hypotheses: hypotheses.hypotheses.map((h) =>
-                h.id === hypothesisId && h.status === 'locked'
-                  ? { ...h, status: 'candidate' as const }
-                  : h,
-              ),
-            },
-          },
-          false,
-          'unlockHypothesis',
-        )
+        set({ hypotheses: { ...hypotheses, hypotheses: hypotheses.hypotheses.map((h) => h.id === hypothesisId && h.status === 'locked' ? { ...h, status: 'candidate' as const } : h) } }, false, 'unlockHypothesis')
       },
 
       checkAndUnlockHypotheses: (discoveredEvidence: string[]) => {
         const { hypotheses } = get()
         const unlocked: string[] = []
-
-        const updated = hypotheses.hypotheses.map((h) => {
-          if (checkLockRelease(h, discoveredEvidence)) {
-            unlocked.push(h.id)
-            return { ...h, status: 'candidate' as const }
-          }
-          return h
-        })
-
-        if (unlocked.length > 0) {
-          set(
-            { hypotheses: { ...hypotheses, hypotheses: updated } },
-            false,
-            'checkAndUnlockHypotheses',
-          )
-        }
+        const updated = hypotheses.hypotheses.map((h) => { if (checkLockRelease(h, discoveredEvidence)) { unlocked.push(h.id); return { ...h, status: 'candidate' as const } } return h })
+        if (unlocked.length > 0) { set({ hypotheses: { ...hypotheses, hypotheses: updated } }, false, 'checkAndUnlockHypotheses') }
         return unlocked
       },
 
@@ -453,125 +300,36 @@ export const useGameStore = create<GameState & GameActions>()(
         set({ hypotheses: { ...hypotheses, isDisabled: disabled } }, false, 'setHypothesesDisabled')
       },
 
-      startCrossReference: (
-        sourceA: FactCard,
-        sourceB: FactCard,
-        comparisonDef: ComparisonDefinition,
-      ) => {
+      startCrossReference: (sourceA: FactCard, sourceB: FactCard, comparisonDef: ComparisonDefinition) => {
         const compRows = buildComparisonRows(sourceA, sourceB, comparisonDef)
-        const rows: CrossReferenceRow[] = compRows.map((r) => ({
-          fieldName: r.fieldLabel,
-          leftValue: r.valueA,
-          rightValue: r.valueB,
-          judgment: null,
-        }))
-        set(
-          {
-            crossReference: {
-              ...get().crossReference,
-              activeSession: {
-                mode: 'text' as const,
-                leftRecordId: sourceA.sourceRecordId,
-                rightRecordId: sourceB.sourceRecordId,
-                rows,
-              },
-            },
-          },
-          false,
-          'startCrossReference',
-        )
+        const rows: CrossReferenceRow[] = compRows.map((r) => ({ fieldName: r.fieldLabel, leftValue: r.valueA, rightValue: r.valueB, judgment: null }))
+        const mode = comparisonDef.mode ?? 'text'
+        set({ crossReference: { ...get().crossReference, activeSession: { mode, leftRecordId: sourceA.sourceRecordId, rightRecordId: sourceB.sourceRecordId, rows, ...(mode === 'timeline' && { timelineEvents: comparisonDef.timelineEvents ?? [], gapHighlights: comparisonDef.gapHighlights ?? [] }) } } }, false, 'startCrossReference')
       },
 
       setRowJudgment: (rowId: string, judgment: ComparisonAnswer) => {
         const { crossReference } = get()
         if (!crossReference.activeSession) return
-
-        const markMap: Record<ComparisonAnswer, JudgmentMark> = {
-          match: '○',
-          mismatch: '×',
-          unknown: '△',
-        }
+        const markMap: Record<ComparisonAnswer, JudgmentMark> = { match: '\u25cb', mismatch: '\u00d7', unknown: '\u25b3' }
         const mark = markMap[judgment]
-
-        const updatedRows = crossReference.activeSession.rows.map((row, index) =>
-          String(index) === rowId || row.fieldName === rowId ? { ...row, judgment: mark } : row,
-        )
-        set(
-          {
-            crossReference: {
-              ...crossReference,
-              activeSession: {
-                ...crossReference.activeSession,
-                rows: updatedRows,
-              },
-            },
-          },
-          false,
-          'setRowJudgment',
-        )
+        const updatedRows = crossReference.activeSession.rows.map((row, index) => String(index) === rowId || row.fieldName === rowId ? { ...row, judgment: mark } : row)
+        set({ crossReference: { ...crossReference, activeSession: { ...crossReference.activeSession, rows: updatedRows } } }, false, 'setRowJudgment')
       },
 
       completeCrossReference: (resultCardId: string) => {
         const { crossReference } = get()
         if (!crossReference.activeSession) return
-
-        const judgments = crossReference.activeSession.rows
-          .filter(
-            (r): r is CrossReferenceRow & { judgment: NonNullable<JudgmentMark> } =>
-              r.judgment !== null,
-          )
-          .map((r, index) => {
-            const markToAnswer: Record<string, ComparisonAnswer> = {
-              '○': 'match',
-              '×': 'mismatch',
-              '△': 'unknown',
-            }
-            return {
-              rowId: String(index),
-              judgment: markToAnswer[r.judgment] as ComparisonAnswer,
-              isCorrect: true,
-            }
-          })
-
+        const judgments = crossReference.activeSession.rows.filter((r): r is CrossReferenceRow & { judgment: NonNullable<JudgmentMark> } => r.judgment !== null).map((r, index) => { const markToAnswer: Record<string, ComparisonAnswer> = { '\u25cb': 'match', '\u00d7': 'mismatch', '\u25b3': 'unknown' }; return { rowId: String(index), judgment: markToAnswer[r.judgment] as ComparisonAnswer, isCorrect: true } })
         const resultCard = generateResultCard(crossReference.activeSession, judgments, resultCardId)
-
-        set(
-          {
-            crossReference: {
-              activeSession: null,
-              completedResults: [...crossReference.completedResults, resultCard],
-            },
-          },
-          false,
-          'completeCrossReference',
-        )
+        set({ crossReference: { activeSession: null, completedResults: [...crossReference.completedResults, resultCard] } }, false, 'completeCrossReference')
       },
 
       closeCrossReference: () => {
-        set(
-          (state) => ({
-            crossReference: {
-              ...state.crossReference,
-              activeSession: null,
-            },
-          }),
-          false,
-          'closeCrossReference',
-        )
+        set((state) => ({ crossReference: { ...state.crossReference, activeSession: null } }), false, 'closeCrossReference')
       },
 
       startRebuttal: (config: RebuttalConfig) => {
-        const rebuttal: RebuttalState = {
-          phase: 'npc-assertion',
-          npcClaimText: config.npcClaimText,
-          claims: config.claims,
-          selectedClaimId: null,
-          evidenceTray: [],
-          evidenceRequirement: config.evidenceRequirement,
-          wrongAttempts: 0,
-          hintTexts: config.hintTexts,
-          cooperativeText: config.cooperativeText,
-        }
+        const rebuttal: RebuttalState = { phase: 'npc-assertion', npcClaimText: config.npcClaimText, claims: config.claims, selectedClaimId: null, evidenceTray: [], evidenceRequirement: config.evidenceRequirement, wrongAttempts: 0, hintTexts: config.hintTexts, cooperativeText: config.cooperativeText }
         set({ activeRebuttal: rebuttal }, false, 'startRebuttal')
       },
 
@@ -580,11 +338,7 @@ export const useGameStore = create<GameState & GameActions>()(
         if (!activeRebuttal) return
         const nextPhase = determineRebuttalTransition(activeRebuttal.phase, event)
         if (nextPhase === activeRebuttal.phase) return
-        set(
-          { activeRebuttal: { ...activeRebuttal, phase: nextPhase } },
-          false,
-          'advanceRebuttalState',
-        )
+        set({ activeRebuttal: { ...activeRebuttal, phase: nextPhase } }, false, 'advanceRebuttalState')
       },
 
       selectContradiction: (claimId: string) => {
@@ -593,52 +347,24 @@ export const useGameStore = create<GameState & GameActions>()(
         const correctClaim = activeRebuttal.claims.find((c) => c.isCorrect)
         if (!correctClaim) return { correct: false }
         const correct = validateContradictionSelection(claimId, correctClaim.id)
-        if (correct) {
-          set(
-            { activeRebuttal: { ...activeRebuttal, selectedClaimId: claimId } },
-            false,
-            'selectContradiction',
-          )
-        }
+        if (correct) { set({ activeRebuttal: { ...activeRebuttal, selectedClaimId: claimId } }, false, 'selectContradiction') }
         return { correct }
       },
 
       addEvidenceToTray: (factCardId: string) => {
         const { activeRebuttal } = get()
         if (!activeRebuttal) return { added: false, reason: 'no_rebuttal' }
-        if (activeRebuttal.evidenceTray.includes(factCardId)) {
-          return { added: false, reason: 'duplicate' }
-        }
+        if (activeRebuttal.evidenceTray.includes(factCardId)) return { added: false, reason: 'duplicate' }
         const maxCards = activeRebuttal.evidenceRequirement.mode === 'single' ? 1 : 4
-        if (activeRebuttal.evidenceTray.length >= maxCards) {
-          return { added: false, reason: 'tray_full' }
-        }
-        set(
-          {
-            activeRebuttal: {
-              ...activeRebuttal,
-              evidenceTray: [...activeRebuttal.evidenceTray, factCardId],
-            },
-          },
-          false,
-          'addEvidenceToTray',
-        )
+        if (activeRebuttal.evidenceTray.length >= maxCards) return { added: false, reason: 'tray_full' }
+        set({ activeRebuttal: { ...activeRebuttal, evidenceTray: [...activeRebuttal.evidenceTray, factCardId] } }, false, 'addEvidenceToTray')
         return { added: true }
       },
 
       removeEvidenceFromTray: (factCardId: string) => {
         const { activeRebuttal } = get()
         if (!activeRebuttal) return
-        set(
-          {
-            activeRebuttal: {
-              ...activeRebuttal,
-              evidenceTray: activeRebuttal.evidenceTray.filter((id) => id !== factCardId),
-            },
-          },
-          false,
-          'removeEvidenceFromTray',
-        )
+        set({ activeRebuttal: { ...activeRebuttal, evidenceTray: activeRebuttal.evidenceTray.filter((id) => id !== factCardId) } }, false, 'removeEvidenceFromTray')
       },
 
       clearEvidenceTray: () => {
@@ -650,28 +376,14 @@ export const useGameStore = create<GameState & GameActions>()(
       submitEvidence: () => {
         const { activeRebuttal } = get()
         if (!activeRebuttal) return { correct: false, reason: 'no_rebuttal' }
-        const result = validateEvidenceSet(
-          activeRebuttal.evidenceTray,
-          activeRebuttal.evidenceRequirement,
-        )
+        const result = validateEvidenceSet(activeRebuttal.evidenceTray, activeRebuttal.evidenceRequirement)
         if (result.valid) {
           const nextPhase = determineRebuttalTransition('judging', 'correct')
           set({ activeRebuttal: { ...activeRebuttal, phase: nextPhase } }, false, 'submitEvidence')
           return { correct: true }
         }
         const nextPhase = determineRebuttalTransition('judging', 'wrong')
-        set(
-          {
-            activeRebuttal: {
-              ...activeRebuttal,
-              phase: nextPhase,
-              wrongAttempts: activeRebuttal.wrongAttempts + 1,
-              evidenceTray: [],
-            },
-          },
-          false,
-          'submitEvidence',
-        )
+        set({ activeRebuttal: { ...activeRebuttal, phase: nextPhase, wrongAttempts: activeRebuttal.wrongAttempts + 1, evidenceTray: [] } }, false, 'submitEvidence')
         return { correct: false, reason: result.reason }
       },
 
@@ -679,52 +391,19 @@ export const useGameStore = create<GameState & GameActions>()(
         set({ activeRebuttal: null }, false, 'endRebuttal')
       },
 
-      discoverNoiseRecord: (
-        recordId: string,
-        label: string,
-        subStoryDefinitions: SubStoryDef[],
-        now: number,
-      ) => {
+      discoverNoiseRecord: (recordId: string, label: string, subStoryDefinitions: SubStoryDef[], now: number) => {
         const { freeInvestigation, eventLog } = get()
         if (freeInvestigation.discoveredNoiseRecordIds.includes(recordId)) return
-
         const updatedIds = [...freeInvestigation.discoveredNoiseRecordIds, recordId]
         const updatedProgress = { ...freeInvestigation.subStoryProgress }
-        const newEntries: EventLogEntry[] = [
-          {
-            id: `event-noise-${recordId}`,
-            type: 'noise-record',
-            label,
-            discoveredAt: now,
-          },
-        ]
-
+        const newEntries: EventLogEntry[] = [{ id: `event-noise-${recordId}`, type: 'noise-record', label, discoveredAt: now }]
         for (const ss of subStoryDefinitions) {
           const progress = calculateSubStoryProgress(ss, updatedIds)
           const wasPreviouslyComplete = freeInvestigation.subStoryProgress[ss.id]?.isComplete
           updatedProgress[ss.id] = progress
-
-          if (progress.isComplete && !wasPreviouslyComplete) {
-            newEntries.push({
-              id: `event-ss-${ss.id}`,
-              type: 'sub-story-complete',
-              label: ss.title,
-              discoveredAt: now,
-            })
-          }
+          if (progress.isComplete && !wasPreviouslyComplete) { newEntries.push({ id: `event-ss-${ss.id}`, type: 'sub-story-complete', label: ss.title, discoveredAt: now }) }
         }
-
-        set(
-          {
-            freeInvestigation: {
-              discoveredNoiseRecordIds: updatedIds,
-              subStoryProgress: updatedProgress,
-            },
-            eventLog: [...eventLog, ...newEntries],
-          },
-          false,
-          'discoverNoiseRecord',
-        )
+        set({ freeInvestigation: { discoveredNoiseRecordIds: updatedIds, subStoryProgress: updatedProgress }, eventLog: [...eventLog, ...newEntries] }, false, 'discoverNoiseRecord')
       },
 
       startSession: () => {
@@ -735,17 +414,7 @@ export const useGameStore = create<GameState & GameActions>()(
         const { sessionStartTime, progress } = get()
         if (sessionStartTime === null) return
         const elapsed = calculateElapsedTime(sessionStartTime, Date.now())
-        set(
-          {
-            progress: {
-              ...progress,
-              playTimeSeconds: addPlaytime(progress.playTimeSeconds, elapsed),
-            },
-            sessionStartTime: null,
-          },
-          false,
-          'pauseSession',
-        )
+        set({ progress: { ...progress, playTimeSeconds: addPlaytime(progress.playTimeSeconds, elapsed) }, sessionStartTime: null }, false, 'pauseSession')
       },
 
       setEvaluation: (metrics: EvaluationMetrics) => {
