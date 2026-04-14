@@ -1,12 +1,14 @@
 import { create } from 'zustand'
 import { devtools, subscribeWithSelector } from 'zustand/middleware'
 import type { UIState, ErrorState, HintDisplay, SettingsState, TextSpeed } from '@common/types/ui'
+import type { HintMode } from '@common/game-types'
 
 const SETTINGS_STORAGE_KEY = 'search-detective-settings'
 
 const DEFAULT_SETTINGS: SettingsState = {
   textSpeed: 'normal',
   masterVolume: 80,
+  hintMode: 'partner',
 }
 
 function loadSettings(): SettingsState {
@@ -25,6 +27,13 @@ function loadSettings(): SettingsState {
         typeof obj.masterVolume === 'number' && obj.masterVolume >= 0 && obj.masterVolume <= 100
           ? obj.masterVolume
           : DEFAULT_SETTINGS.masterVolume,
+      hintMode:
+        obj.hintMode === 'solo' ||
+        obj.hintMode === 'partner' ||
+        obj.hintMode === 'guided' ||
+        obj.hintMode === 'none'
+          ? (obj.hintMode as HintMode)
+          : DEFAULT_SETTINGS.hintMode,
     }
   } catch {
     return DEFAULT_SETTINGS
@@ -55,6 +64,7 @@ export interface UIActions {
   setTransitionState: (state: UIState['transitionState']) => void
   setTextSpeed: (speed: TextSpeed) => void
   setMasterVolume: (volume: number) => void
+  setHintMode: (mode: HintMode) => void
 }
 
 export const initialUIState: UIState = {
@@ -144,6 +154,12 @@ export const useUiStore = create<UIState & UIActions>()(
         const settings = { ...useUiStore.getState().settings, masterVolume: clamped }
         persistSettings(settings)
         set({ settings }, false, 'setMasterVolume')
+      },
+
+      setHintMode: (mode: HintMode) => {
+        const settings = { ...useUiStore.getState().settings, hintMode: mode }
+        persistSettings(settings)
+        set({ settings }, false, 'setHintMode')
       },
     })),
     { name: 'uiStore' },
