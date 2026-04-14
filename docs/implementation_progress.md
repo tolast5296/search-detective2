@@ -111,13 +111,14 @@
 ## Extended（マイルストーン E1-E5）
 
 - [x] #152 VisualComparison: 意匠ビジュアル対比モード実装（E1）
-- [ ] #153 TimelineComparison: タイムライン対比モード実装（E2） `in-progress`
+- [x] #153 TimelineComparison: タイムライン対比モード実装（E2）
 - [x] #154 InvestigationReport: 探偵評価・調査レポート画面実装（E3）
-- [ ] #168 FreeInvestigation: 自由捜査モード・サブストーリー報酬実装（E4）
-- [ ] #155 HintModeSelector: ヒント3モード選択UI実装（E5）
-- [ ] #169 Ep2Data: 第2話「二番煎じの味」ゲームデータJSON実装
+- [x] #168 FreeInvestigation: 自由捜査モード・サブストーリー報酬実装（E4）
+- [x] #155 HintModeSelector: ヒント3モード選択UI実装（E5）
+- [x] #169 Ep2Data: 第2話「二番煎じの味」ゲームデータJSON実装
 - [ ] #170 Ep3Data: 第3話「聞きたかった答え」ゲームデータJSON実装
 - [ ] #171 Ep4Data: 第4話「もうひとつの顔」ゲームデータJSON実装
+- [ ] Ep5Data: 第5話「AIエージェント編」ゲームデータJSON実装
 
 ---
 
@@ -132,6 +133,7 @@
 
 | 日付 | 変更内容 |
 |------|----------|
+| 2026-04-14 | 実態同期: #153 TimelineComparison / #168 FreeInvestigation / #155 HintModeSelector / #169 Ep2Data を完了扱いに更新（実装コードが存在しテスト通過済み）。Ep3Data/Ep4Data/Ep5Data を残タスクとして登録（Ep5Dataは新規追加） |
 | 2026-04-14 | GitHub Issue同期: #165 ZoomScaling, #152 VisualComparison, #154 InvestigationReport のクローズを反映。#153 TimelineComparison を in-progress に更新 |
 | 2026-04-14 | #162 AppPackaging closed を反映。自動同期ワークフローをPR方式に修正（ブランチ保護対応） |
 | 2026-04-14 | 一括同期: 9件の更新漏れを反映（#108,#128,#133,#147,#149,#150,#151,#160,#167）。M8/M9完了、**MVP全体100%**。GitHub Actions自動同期ワークフロー追加 |
