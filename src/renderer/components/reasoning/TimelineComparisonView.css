@@ -118,6 +118,19 @@
   pointer-events: none;
 }
 
+/* クリック可能な空白期間 */
+.timeline-comparison__gap-group--clickable {
+  cursor: pointer;
+}
+
+.timeline-comparison__gap-group--clickable:hover .timeline-comparison__gap-rect {
+  opacity: 0.2;
+}
+
+.timeline-comparison__gap-group--clickable:hover .timeline-comparison__gap-label {
+  fill: var(--color-ink-primary);
+}
+
 /* 接続線 */
 .timeline-comparison__connection {
   stroke: var(--color-ink-secondary);

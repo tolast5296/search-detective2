@@ -1,5 +1,5 @@
 import { useState, useCallback, useMemo, useEffect } from 'react'
-import type { ComparisonAnswer } from '@common/game-types'
+import type { ComparisonAnswer, TimelineGapHighlight } from '@common/game-types'
 import { useGameStore } from '@renderer/stores/gameStore'
 import { Button } from '@renderer/components/common/Button'
 import { ComparisonTable } from '@renderer/components/reasoning/ComparisonTable'
@@ -13,6 +13,7 @@ export function CrossReferenceView(): JSX.Element | null {
   const setRowJudgment = useGameStore((s) => s.setRowJudgment)
   const completeCrossReference = useGameStore((s) => s.completeCrossReference)
   const closeCrossReference = useGameStore((s) => s.closeCrossReference)
+  const addFactCard = useGameStore((s) => s.addFactCard)
 
   const [judgments, setJudgments] = useState<Map<string, ComparisonAnswer>>(new Map())
   const [consecutiveErrors, setConsecutiveErrors] = useState<Map<string, number>>(new Map())
@@ -67,6 +68,22 @@ export function CrossReferenceView(): JSX.Element | null {
       })
     },
     [activeSession, consecutiveErrors, setRowJudgment],
+  )
+
+  const handleGapClick = useCallback(
+    (gap: TimelineGapHighlight) => {
+      if (!activeSession) return
+      addFactCard({
+        id: `gap-${gap.startDateValue}-${gap.endDateValue}`,
+        category: 'date',
+        value: `この期間に注目: ${gap.label}`,
+        sourceRecordId: activeSession.leftRecordId,
+        sourceField: 'timeline-gap',
+        position: { x: 400, y: 300 },
+        isSelected: false,
+      })
+    },
+    [activeSession, addFactCard],
   )
 
   const handleComplete = useCallback(() => {
@@ -140,6 +157,7 @@ export function CrossReferenceView(): JSX.Element | null {
             judgments={judgments}
             consecutiveErrors={consecutiveErrors}
             onJudge={handleJudge}
+            onGapClick={handleGapClick}
           />
         ) : (
           <ComparisonTable

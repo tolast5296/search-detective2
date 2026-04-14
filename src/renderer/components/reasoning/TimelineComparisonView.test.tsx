@@ -148,4 +148,21 @@ describe('TimelineComparisonView', () => {
     fireEvent.wheel(svg, { deltaY: -100 })
     expect(svg).toBeInTheDocument()
   })
+
+  it('空白期間クリックでonGapClickが呼ばれる', () => {
+    const onGapClick = vi.fn()
+    const { container } = render(
+      <TimelineComparisonView {...defaultProps} onGapClick={onGapClick} />,
+    )
+    const gapGroup = container.querySelector('.timeline-comparison__gap-group--clickable')
+    expect(gapGroup).toBeInTheDocument()
+    fireEvent.click(gapGroup!)
+    expect(onGapClick).toHaveBeenCalledWith(sampleGapHighlights[0])
+  })
+
+  it('onGapClick未指定時は空白期間がクリック不可', () => {
+    const { container } = render(<TimelineComparisonView {...defaultProps} />)
+    const gapGroup = container.querySelector('.timeline-comparison__gap-group--clickable')
+    expect(gapGroup).not.toBeInTheDocument()
+  })
 })
