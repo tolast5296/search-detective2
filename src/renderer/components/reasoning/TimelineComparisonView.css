@@ -1,0 +1,161 @@
+/* TimelineComparisonView — cross_reference_view.md §4 */
+
+.timeline-comparison {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* タイムライン領域（上部60%） */
+.timeline-comparison__timeline-area {
+  flex: 0 0 60%;
+  position: relative;
+  overflow: hidden;
+  border-bottom: var(--border-hairline);
+  padding: var(--space-3);
+}
+
+/* 凡例 */
+.timeline-comparison__legend {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-gothic);
+  font-size: var(--font-size-sm);
+  color: var(--color-ink-primary);
+}
+
+.timeline-comparison__legend-item--a {
+  color: var(--color-accent-ai);
+}
+
+.timeline-comparison__legend-item--b {
+  color: var(--color-card-date);
+}
+
+/* SVG */
+.timeline-comparison__svg {
+  cursor: grab;
+  user-select: none;
+}
+
+.timeline-comparison__svg:active {
+  cursor: grabbing;
+}
+
+/* 時間軸 */
+.timeline-comparison__axis {
+  stroke: var(--color-ink-secondary);
+  stroke-width: 1px;
+}
+
+.timeline-comparison__tick {
+  stroke: var(--color-ink-secondary);
+  stroke-width: 1px;
+}
+
+/* イベントノード */
+.timeline-comparison__node {
+  cursor: pointer;
+  transition: r var(--duration-fast) var(--ease-decelerate);
+}
+
+.timeline-comparison__node--a {
+  fill: var(--color-accent-ai);
+}
+
+.timeline-comparison__node--b {
+  fill: var(--color-card-date);
+}
+
+.timeline-comparison__node--selected {
+  stroke: var(--color-ink-primary);
+  stroke-width: 2px;
+}
+
+.timeline-comparison__node--focused {
+  stroke: var(--color-accent-shu);
+  stroke-width: 2px;
+}
+
+/* 日付ラベル（軸上） */
+.timeline-comparison__date-label {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  fill: var(--color-ink-primary);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+/* イベントラベル（ノード下） */
+.timeline-comparison__event-label {
+  font-family: var(--font-gothic);
+  font-size: var(--font-size-sm);
+  fill: var(--color-ink-primary);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.timeline-comparison__source-label {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  fill: var(--color-ink-secondary);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+/* 空白期間ハイライト */
+.timeline-comparison__gap-rect {
+  fill: var(--color-semantic-warning);
+  opacity: 0.1;
+}
+
+.timeline-comparison__gap-label {
+  font-family: var(--font-gothic);
+  font-size: var(--font-size-xs);
+  fill: var(--color-ink-secondary);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+/* 接続線 */
+.timeline-comparison__connection {
+  stroke: var(--color-ink-secondary);
+  stroke-width: 1px;
+  stroke-dasharray: 4 2;
+}
+
+.timeline-comparison__arrow {
+  fill: var(--color-ink-secondary);
+}
+
+.timeline-comparison__period-label {
+  font-family: var(--font-gothic);
+  font-size: var(--font-size-xs);
+  fill: var(--color-ink-primary);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+/* ツールチップ */
+.timeline-comparison__tooltip-bg {
+  fill: var(--color-bg-base-soft);
+  stroke: var(--color-ink-secondary);
+  stroke-width: 1px;
+  filter: drop-shadow(0 2px 4px rgba(26, 26, 46, 0.12));
+}
+
+.timeline-comparison__tooltip-text {
+  font-family: var(--font-gothic);
+  font-size: var(--font-size-xs);
+  fill: var(--color-ink-primary);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+/* 判定行テーブル領域（下部40%） */
+.timeline-comparison__table-area {
+  flex: 0 0 40%;
+  overflow-y: auto;
+  padding: var(--space-2);
+}

@@ -194,17 +194,14 @@ export const useGameStore = create<GameState & GameActions>()(
       advanceLine: () => {
         const { novel } = get()
         if (!novel.currentSceneId) return
-
         const scene = findScene(novel.currentSceneId)
         if (!scene) return
-
         const currentLine = scene.lines[novel.currentLineIndex]
         const history = currentLine
           ? [...novel.dialogueHistory, currentLine]
           : novel.dialogueHistory
         const nextIndex = novel.currentLineIndex + 1
         const isLastLine = nextIndex >= scene.lines.length
-
         set(
           {
             novel: {
@@ -228,34 +225,19 @@ export const useGameStore = create<GameState & GameActions>()(
       selectChoice: (choiceId: string) => {
         const { novel } = get()
         if (!novel.currentSceneId) return
-
         const scene = findScene(novel.currentSceneId)
         if (!scene?.choices) return
-
         const choice = scene.choices.find((c) => c.id === choiceId)
         if (!choice) return
-
         set(
-          {
-            novel: {
-              ...novel,
-              currentSceneId: choice.nextSceneId,
-              currentLineIndex: 0,
-            },
-          },
+          { novel: { ...novel, currentSceneId: choice.nextSceneId, currentLineIndex: 0 } },
           false,
           'selectChoice',
         )
       },
 
       setAutoMode: (enabled: boolean) => {
-        set(
-          (state) => ({
-            novel: { ...state.novel, isAutoMode: enabled },
-          }),
-          false,
-          'setAutoMode',
-        )
+        set((state) => ({ novel: { ...state.novel, isAutoMode: enabled } }), false, 'setAutoMode')
       },
 
       addFactCard: (card: FactCard) => {
@@ -364,13 +346,7 @@ export const useGameStore = create<GameState & GameActions>()(
 
       initializeHypotheses: (hypotheses: HypothesisCard[]) => {
         set(
-          {
-            hypotheses: {
-              hypotheses,
-              eliminatedStack: [],
-              isDisabled: false,
-            },
-          },
+          { hypotheses: { hypotheses, eliminatedStack: [], isDisabled: false } },
           false,
           'initializeHypotheses',
         )
@@ -384,13 +360,10 @@ export const useGameStore = create<GameState & GameActions>()(
         const { hypotheses, investigationBoard } = get()
         const hypothesis = hypotheses.hypotheses.find((h) => h.id === hypothesisId)
         if (!hypothesis) return { eliminated: false, reason: 'not_found' }
-
         const factCard = investigationBoard.factCards.find((c) => c.id === factCardId)
         if (!factCard) return { eliminated: false, reason: 'card_not_found' }
-
         const result = validateElimination(factCard, hypothesis, correctPairings)
         if (!result.valid) return { eliminated: false, reason: result.reason }
-
         set(
           {
             hypotheses: {
@@ -429,7 +402,6 @@ export const useGameStore = create<GameState & GameActions>()(
       checkAndUnlockHypotheses: (discoveredEvidence: string[]) => {
         const { hypotheses } = get()
         const unlocked: string[] = []
-
         const updated = hypotheses.hypotheses.map((h) => {
           if (checkLockRelease(h, discoveredEvidence)) {
             unlocked.push(h.id)
@@ -437,7 +409,6 @@ export const useGameStore = create<GameState & GameActions>()(
           }
           return h
         })
-
         if (unlocked.length > 0) {
           set(
             { hypotheses: { ...hypotheses, hypotheses: updated } },
@@ -465,15 +436,20 @@ export const useGameStore = create<GameState & GameActions>()(
           rightValue: r.valueB,
           judgment: null,
         }))
+        const mode = comparisonDef.mode ?? 'text'
         set(
           {
             crossReference: {
               ...get().crossReference,
               activeSession: {
-                mode: 'text' as const,
+                mode,
                 leftRecordId: sourceA.sourceRecordId,
                 rightRecordId: sourceB.sourceRecordId,
                 rows,
+                ...(mode === 'timeline' && {
+                  timelineEvents: comparisonDef.timelineEvents ?? [],
+                  gapHighlights: comparisonDef.gapHighlights ?? [],
+                }),
               },
             },
           },
@@ -485,14 +461,12 @@ export const useGameStore = create<GameState & GameActions>()(
       setRowJudgment: (rowId: string, judgment: ComparisonAnswer) => {
         const { crossReference } = get()
         if (!crossReference.activeSession) return
-
         const markMap: Record<ComparisonAnswer, JudgmentMark> = {
           match: '○',
           mismatch: '×',
           unknown: '△',
         }
         const mark = markMap[judgment]
-
         const updatedRows = crossReference.activeSession.rows.map((row, index) =>
           String(index) === rowId || row.fieldName === rowId ? { ...row, judgment: mark } : row,
         )
@@ -500,10 +474,7 @@ export const useGameStore = create<GameState & GameActions>()(
           {
             crossReference: {
               ...crossReference,
-              activeSession: {
-                ...crossReference.activeSession,
-                rows: updatedRows,
-              },
+              activeSession: { ...crossReference.activeSession, rows: updatedRows },
             },
           },
           false,
@@ -514,7 +485,6 @@ export const useGameStore = create<GameState & GameActions>()(
       completeCrossReference: (resultCardId: string) => {
         const { crossReference } = get()
         if (!crossReference.activeSession) return
-
         const judgments = crossReference.activeSession.rows
           .filter(
             (r): r is CrossReferenceRow & { judgment: NonNullable<JudgmentMark> } =>
@@ -532,9 +502,7 @@ export const useGameStore = create<GameState & GameActions>()(
               isCorrect: true,
             }
           })
-
         const resultCard = generateResultCard(crossReference.activeSession, judgments, resultCardId)
-
         set(
           {
             crossReference: {
@@ -549,12 +517,7 @@ export const useGameStore = create<GameState & GameActions>()(
 
       closeCrossReference: () => {
         set(
-          (state) => ({
-            crossReference: {
-              ...state.crossReference,
-              activeSession: null,
-            },
-          }),
+          (state) => ({ crossReference: { ...state.crossReference, activeSession: null } }),
           false,
           'closeCrossReference',
         )
@@ -606,13 +569,11 @@ export const useGameStore = create<GameState & GameActions>()(
       addEvidenceToTray: (factCardId: string) => {
         const { activeRebuttal } = get()
         if (!activeRebuttal) return { added: false, reason: 'no_rebuttal' }
-        if (activeRebuttal.evidenceTray.includes(factCardId)) {
+        if (activeRebuttal.evidenceTray.includes(factCardId))
           return { added: false, reason: 'duplicate' }
-        }
         const maxCards = activeRebuttal.evidenceRequirement.mode === 'single' ? 1 : 4
-        if (activeRebuttal.evidenceTray.length >= maxCards) {
+        if (activeRebuttal.evidenceTray.length >= maxCards)
           return { added: false, reason: 'tray_full' }
-        }
         set(
           {
             activeRebuttal: {
@@ -687,23 +648,15 @@ export const useGameStore = create<GameState & GameActions>()(
       ) => {
         const { freeInvestigation, eventLog } = get()
         if (freeInvestigation.discoveredNoiseRecordIds.includes(recordId)) return
-
         const updatedIds = [...freeInvestigation.discoveredNoiseRecordIds, recordId]
         const updatedProgress = { ...freeInvestigation.subStoryProgress }
         const newEntries: EventLogEntry[] = [
-          {
-            id: `event-noise-${recordId}`,
-            type: 'noise-record',
-            label,
-            discoveredAt: now,
-          },
+          { id: `event-noise-${recordId}`, type: 'noise-record', label, discoveredAt: now },
         ]
-
         for (const ss of subStoryDefinitions) {
           const progress = calculateSubStoryProgress(ss, updatedIds)
           const wasPreviouslyComplete = freeInvestigation.subStoryProgress[ss.id]?.isComplete
           updatedProgress[ss.id] = progress
-
           if (progress.isComplete && !wasPreviouslyComplete) {
             newEntries.push({
               id: `event-ss-${ss.id}`,
@@ -713,7 +666,6 @@ export const useGameStore = create<GameState & GameActions>()(
             })
           }
         }
-
         set(
           {
             freeInvestigation: {
