@@ -42,7 +42,7 @@ export function setupSubscriptions(): () => void {
     if (idleTimer.lastInteractionAt === 0) return
 
     const idleSeconds = (Date.now() - idleTimer.lastInteractionAt) / 1000
-    const hintMode: HintMode = useGameStore.getState().hintMode
+    const hintMode: HintMode = useUiStore.getState().settings.hintMode
     const newLevel: HintLevel = determineHintLevel(idleSeconds, hintMode)
 
     if (newLevel !== idleTimer.currentHintLevel) {
@@ -68,10 +68,20 @@ export function setupSubscriptions(): () => void {
     { fireImmediately: true },
   )
 
+  // uiStore.settings.hintMode → gameStore.hintMode 同期
+  const unsubHintMode = useUiStore.subscribe(
+    (state) => state.settings.hintMode,
+    (hintMode: HintMode) => {
+      useGameStore.setState({ hintMode }, false, 'syncHintMode')
+    },
+    { fireImmediately: true },
+  )
+
   return () => {
     unsubPhase()
     unsubAutoSave()
     unsubVolume()
+    unsubHintMode()
     clearInterval(idleTimerInterval)
   }
 }

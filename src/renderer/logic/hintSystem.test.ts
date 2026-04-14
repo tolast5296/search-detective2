@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { determineHintLevel, selectHintText, detectStuck } from './hintSystem'
+import { determineHintLevel, selectHintText, detectStuck, getHintForState } from './hintSystem'
 import type { HintContext, StuckThreshold } from '@common/types/hint'
 import type { EpisodeProgressState, PhaseState } from '@common/game-types'
 import type { SearchHint } from '@common/ipc-types'
@@ -35,17 +35,39 @@ describe('determineHintLevel', () => {
     })
   })
 
-  describe('自力捜査モード (solo)', () => {
+  describe('自力モード (solo)', () => {
     it('0秒: レベル0を返す', () => {
       expect(determineHintLevel(0, 'solo')).toBe(0)
     })
 
-    it('60秒: レベル0を返す（タイマーなし）', () => {
-      expect(determineHintLevel(60, 'solo')).toBe(0)
+    it('29秒: レベル0を返す', () => {
+      expect(determineHintLevel(29, 'solo')).toBe(0)
+    })
+
+    it('30秒: レベル1を返す（独り言レベルまで）', () => {
+      expect(determineHintLevel(30, 'solo')).toBe(1)
+    })
+
+    it('60秒: レベル1を返す（レベル2以上には上がらない）', () => {
+      expect(determineHintLevel(60, 'solo')).toBe(1)
+    })
+
+    it('120秒: レベル1を返す', () => {
+      expect(determineHintLevel(120, 'solo')).toBe(1)
+    })
+  })
+
+  describe('ノーヒントモード (none)', () => {
+    it('0秒: レベル0を返す', () => {
+      expect(determineHintLevel(0, 'none')).toBe(0)
+    })
+
+    it('60秒: レベル0を返す', () => {
+      expect(determineHintLevel(60, 'none')).toBe(0)
     })
 
     it('120秒: レベル0を返す', () => {
-      expect(determineHintLevel(120, 'solo')).toBe(0)
+      expect(determineHintLevel(120, 'none')).toBe(0)
     })
   })
 
@@ -173,5 +195,68 @@ describe('detectStuck', () => {
       discoveredRecordIds: ['R1'],
     }
     expect(detectStuck(progress, 120, thresholds)).toBe(true)
+  })
+})
+
+describe('getHintForState', () => {
+  const basePhase: PhaseState = {
+    phase: 2,
+    subPhase: null,
+    isPlayerControlActive: true,
+    currentEpisode: 1,
+    playerChoice: null,
+  }
+
+  const baseContext: HintContext = {
+    currentPhase: basePhase,
+    discoveredCount: 2,
+    viewedCount: 3,
+    lastHintLevel: 0,
+  }
+
+  const sampleHints: SearchHint[] = [
+    { triggerId: 'ep1-idle-level-1', hintText: '独り言ヒント', phase: 2 },
+    { triggerId: 'ep1-idle-level-2', hintText: '具体ヒント', phase: 2 },
+  ]
+
+  describe('noneモード', () => {
+    it('ヒントが一切返されない', () => {
+      expect(getHintForState('none', 1, 'idle', sampleHints, baseContext)).toBeNull()
+    })
+
+    it('レベル2でもnullを返す', () => {
+      expect(getHintForState('none', 2, 'idle', sampleHints, baseContext)).toBeNull()
+    })
+  })
+
+  describe('soloモード', () => {
+    it('レベル1のヒントは返される', () => {
+      const result = getHintForState('solo', 1, 'idle', sampleHints, baseContext, 0)
+      expect(result).toBe('独り言ヒント')
+    })
+
+    it('レベル2以上のヒントはnullを返す', () => {
+      expect(getHintForState('solo', 2, 'idle', sampleHints, baseContext)).toBeNull()
+    })
+
+    it('レベル3のヒントもnullを返す', () => {
+      expect(getHintForState('solo', 3, 'idle', sampleHints, baseContext)).toBeNull()
+    })
+  })
+
+  describe('partnerモード', () => {
+    it('レベル1のヒントが返される', () => {
+      const result = getHintForState('partner', 1, 'idle', sampleHints, baseContext, 0)
+      expect(result).toBe('独り言ヒント')
+    })
+
+    it('レベル2のヒントが返される', () => {
+      const result = getHintForState('partner', 2, 'idle', sampleHints, baseContext, 0)
+      expect(result).toBe('具体ヒント')
+    })
+  })
+
+  it('レベル0ではnullを返す', () => {
+    expect(getHintForState('partner', 0, 'idle', sampleHints, baseContext)).toBeNull()
   })
 })

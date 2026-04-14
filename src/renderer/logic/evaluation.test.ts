@@ -7,6 +7,7 @@ import {
   calculateEvaluation,
   calculateRank,
   extractMissedClues,
+  applyHintModeBonus,
 } from './evaluation'
 import type { EvaluationMetrics } from '@common/game-types'
 
@@ -244,5 +245,42 @@ describe('extractMissedClues', () => {
     const records = [{ id: 'R-01', label: 'ABC' }]
     const result = extractMissedClues([], records)
     expect(result[0].maskedHint).toBe('●●●')
+  })
+})
+
+describe('applyHintModeBonus', () => {
+  it('noneモード: 効率★1 → ★2にボーナス', () => {
+    expect(applyHintModeBonus(1, 'none')).toBe(2)
+  })
+
+  it('noneモード: 効率★2 → ★3にボーナス', () => {
+    expect(applyHintModeBonus(2, 'none')).toBe(3)
+  })
+
+  it('noneモード: 効率★3は★3のまま（上限）', () => {
+    expect(applyHintModeBonus(3, 'none')).toBe(3)
+  })
+
+  it('soloモード: 効率★1 → ★2にボーナス', () => {
+    expect(applyHintModeBonus(1, 'solo')).toBe(2)
+  })
+
+  it('soloモード: 効率★2 → ★3にボーナス', () => {
+    expect(applyHintModeBonus(2, 'solo')).toBe(3)
+  })
+
+  it('soloモード: 効率★3は★3のまま', () => {
+    expect(applyHintModeBonus(3, 'solo')).toBe(3)
+  })
+
+  it('partnerモード: ボーナスなし', () => {
+    expect(applyHintModeBonus(1, 'partner')).toBe(1)
+    expect(applyHintModeBonus(2, 'partner')).toBe(2)
+    expect(applyHintModeBonus(3, 'partner')).toBe(3)
+  })
+
+  it('guidedモード: ボーナスなし', () => {
+    expect(applyHintModeBonus(1, 'guided')).toBe(1)
+    expect(applyHintModeBonus(2, 'guided')).toBe(2)
   })
 })

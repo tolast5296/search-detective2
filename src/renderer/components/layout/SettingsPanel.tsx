@@ -2,7 +2,9 @@ import { useEffect, useCallback } from 'react'
 import { useUiStore } from '@renderer/stores/uiStore'
 import { Button } from '@renderer/components/common/Button'
 import { Select } from '@renderer/components/common/Select'
+import { HintModeSelector } from '@renderer/components/layout/HintModeSelector'
 import type { TextSpeed } from '@common/types/ui'
+import type { HintMode } from '@common/game-types'
 import uiText from '@renderer/data/settings-ui-text.json'
 import './SettingsPanel.css'
 
@@ -20,8 +22,10 @@ const TEXT_SPEED_OPTIONS = [
 export function SettingsPanel({ isOpen, onClose }: SettingsPanelProps): JSX.Element | null {
   const textSpeed = useUiStore((s) => s.settings.textSpeed)
   const masterVolume = useUiStore((s) => s.settings.masterVolume)
+  const hintMode = useUiStore((s) => s.settings.hintMode)
   const setTextSpeed = useUiStore((s) => s.setTextSpeed)
   const setMasterVolume = useUiStore((s) => s.setMasterVolume)
+  const setHintMode = useUiStore((s) => s.setHintMode)
 
   useEffect(() => {
     if (!isOpen) return
@@ -46,6 +50,13 @@ export function SettingsPanel({ isOpen, onClose }: SettingsPanelProps): JSX.Elem
       setMasterVolume(Number(e.target.value))
     },
     [setMasterVolume],
+  )
+
+  const handleHintModeChange = useCallback(
+    (mode: HintMode) => {
+      setHintMode(mode)
+    },
+    [setHintMode],
   )
 
   if (!isOpen) return null
@@ -105,10 +116,7 @@ export function SettingsPanel({ isOpen, onClose }: SettingsPanelProps): JSX.Elem
 
           <div className="settings-item">
             <span className="settings-item__label">{uiText.hintMode.label}</span>
-            <div className="settings-item__hint-mode">
-              <span className="settings-item__hint-current">{uiText.hintMode.currentMode}</span>
-              <p className="settings-item__hint-description">{uiText.hintMode.description}</p>
-            </div>
+            <HintModeSelector value={hintMode} onChange={handleHintModeChange} />
           </div>
         </div>
 

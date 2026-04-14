@@ -35,7 +35,8 @@
     "sectionTitle": "ヒント段階",
     "solo": "自力捜査",
     "partner": "相棒",
-    "guided": "指導"
+    "guided": "指導",
+    "none": "ノーヒント"
   },
   "footer": {
     "replay": "リプレイ",

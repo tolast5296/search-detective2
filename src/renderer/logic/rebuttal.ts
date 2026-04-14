@@ -75,6 +75,7 @@ export function validateEvidenceSet(
  */
 export function calculateHintLevel(wrongCount: number, hintMode: HintMode): HintLevel {
   const matrix: Record<HintMode, HintLevel[]> = {
+    none: [0, 0, 0, 0],
     solo: [0, 0, 1, 2],
     partner: [0, 1, 2, 3],
     guided: [1, 2, 3, 3],
