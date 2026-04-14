@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { render, screen, fireEvent, act } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import { EndingView } from './EndingView'
 import { useGameStore, _resetLoadedScenes } from '@renderer/stores/gameStore'
 import { setLoadedScenes } from '@renderer/stores/novelSceneCache'
@@ -101,12 +101,12 @@ describe('EndingView', () => {
     expect(screen.getByText('タイトルへ戻る')).toBeInTheDocument()
   })
 
-  it('「タイトルへ戻る」クリックで resetEpisode が呼ばれる', () => {
+  it('「タイトルへ戻る」クリックで setEvaluation が呼ばれる', () => {
     setLoadedScenes([endingScene])
     setEndingPhase()
 
-    const resetSpy = vi.fn()
-    useGameStore.setState({ resetEpisode: resetSpy })
+    const setEvalSpy = vi.fn()
+    useGameStore.setState({ setEvaluation: setEvalSpy })
 
     render(<EndingView />)
 
@@ -117,15 +117,10 @@ describe('EndingView', () => {
     fireEvent.click(view)
     fireEvent.click(view)
 
-    // タイトルへ戻る
+    // タイトルへ戻る → 評価算出 → レポート表示
     fireEvent.click(screen.getByText('タイトルへ戻る'))
 
-    // フェードアウト後に resetEpisode が呼ばれる
-    act(() => {
-      vi.advanceTimersByTime(800)
-    })
-
-    expect(resetSpy).toHaveBeenCalledWith(1)
+    expect(setEvalSpy).toHaveBeenCalledOnce()
   })
 
   it('エンディングシーンが存在しない場合は非表示', () => {

@@ -1,6 +1,8 @@
 import { useState, useCallback, useEffect } from 'react'
 import { useGameStore } from '@renderer/stores/gameStore'
+import { useSearchStore } from '@renderer/stores/searchStore'
 import { findScene } from '@renderer/stores/novelSceneCache'
+import { calculateEvaluation } from '@renderer/logic/evaluation'
 import endingUiText from '@renderer/data/ending-ui-text.json'
 import './EndingView.css'
 
@@ -16,7 +18,7 @@ const { endingView } = endingUiText
 export function EndingView(): JSX.Element | null {
   const subPhase = useGameStore((s) => s.phase.subPhase)
   const currentEpisode = useGameStore((s) => s.phase.currentEpisode)
-  const resetEpisode = useGameStore((s) => s.resetEpisode)
+  const hasEvaluation = useGameStore((s) => s.evaluation !== null)
 
   const [lineIndex, setLineIndex] = useState(0)
   const [isTextComplete, setIsTextComplete] = useState(false)
@@ -50,25 +52,44 @@ export function EndingView(): JSX.Element | null {
     }
   }, [lineIndex, lines.length, isTextComplete, isFadingOut])
 
-  const handleBackToTitle = useCallback(() => {
+  /** エンディング完了 → 評価算出 → レポート表示 */
+  const handleShowReport = useCallback(() => {
+    const gameState = useGameStore.getState()
+    const searchState = useSearchStore.getState()
+    const { progress } = gameState
+    const totalRecords = searchState.allRecords.length
+    const searchCount = searchState.searchHistory.length
+    const correctEliminations = gameState.hypotheses.eliminatedStack.length
+    const totalEliminationAttempts = Math.max(correctEliminations, 1)
+    const wrongRebuttalAttempts = gameState.activeRebuttal?.wrongAttempts ?? 0
+    const correctAnswers = correctEliminations + (wrongRebuttalAttempts === 0 ? 1 : 0)
+    const totalAttempts = totalEliminationAttempts + 1 + wrongRebuttalAttempts
+
+    const metrics = calculateEvaluation({
+      recordsViewed: progress.viewedRecordIds.length,
+      totalRecords,
+      correctAnswers,
+      totalAttempts,
+      searchCount,
+      baselineSearchCount: 10,
+      freeDiscoveries: 0,
+    })
+    useGameStore.getState().setEvaluation(metrics)
     setIsFadingOut(true)
-    setTimeout(() => {
-      resetEpisode(currentEpisode)
-    }, 800) // --duration-deliberate
-  }, [resetEpisode, currentEpisode])
+  }, [])
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
       if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault()
         if (isTextComplete) {
-          handleBackToTitle()
+          handleShowReport()
         } else {
           advanceLine()
         }
       }
     },
-    [advanceLine, isTextComplete, handleBackToTitle],
+    [advanceLine, isTextComplete, handleShowReport],
   )
 
   const handleClick = useCallback(() => {
@@ -77,7 +98,7 @@ export function EndingView(): JSX.Element | null {
     }
   }, [advanceLine, isTextComplete])
 
-  if (!isEnding || lines.length === 0) return null
+  if (!isEnding || lines.length === 0 || hasEvaluation) return null
 
   const currentLine = lines[lineIndex]
 
@@ -107,7 +128,7 @@ export function EndingView(): JSX.Element | null {
               className="ending-view__back-button"
               onClick={(e) => {
                 e.stopPropagation()
-                handleBackToTitle()
+                handleShowReport()
               }}
               type="button"
             >
