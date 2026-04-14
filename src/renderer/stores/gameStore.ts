@@ -19,6 +19,7 @@ import type {
   RebuttalConfig,
   RebuttalEvent,
   RebuttalState,
+  EvaluationMetrics,
 } from '@common/game-types'
 import type { EpisodeScript } from '@common/ipc-types'
 import { setLoadedScenes, findScene, resetLoadedScenes } from '@renderer/stores/novelSceneCache'
@@ -73,6 +74,7 @@ export interface GameActions {
   endRebuttal: () => void
   startSession: () => void
   pauseSession: () => void
+  setEvaluation: (metrics: EvaluationMetrics) => void
 }
 
 const initialPhase: PhaseState = {
@@ -677,6 +679,10 @@ export const useGameStore = create<GameState & GameActions>()(
           false,
           'pauseSession',
         )
+      },
+
+      setEvaluation: (metrics: EvaluationMetrics) => {
+        set({ evaluation: metrics }, false, 'setEvaluation')
       },
     })),
     { name: 'gameStore' },

@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useMemo } from 'react'
 import { useUiStore } from '@renderer/stores/uiStore'
 import { useGameStore } from '@renderer/stores/gameStore'
 import { useSearchStore } from '@renderer/stores/searchStore'
@@ -11,6 +11,7 @@ import { SaveLoadScreen } from '@renderer/components/layout/SaveLoadScreen'
 import { SettingsPanel } from '@renderer/components/layout/SettingsPanel'
 import { OfuAnimation } from '@renderer/components/layout/OfuAnimation'
 import { EndingView } from '@renderer/components/novel/EndingView'
+import { InvestigationReport } from '@renderer/components/layout/InvestigationReport'
 import { GameScreen } from '@renderer/components/layout/GameScreen'
 import type { EpisodeData } from '@common/ipc-types'
 
@@ -31,6 +32,7 @@ const UNLOCKED_EPISODES = new Set([1])
 export function AppShell({ version }: AppShellProps): JSX.Element {
   const frameShadow = useUiStore((s) => s.frameShadow)
   const currentSceneId = useGameStore((s) => s.novel.currentSceneId)
+  const evaluation = useGameStore((s) => s.evaluation)
 
   const [screen, setScreen] = useState<AppScreen>('title')
   const [isTransitioning, setIsTransitioning] = useState(false)
@@ -39,6 +41,11 @@ export function AppShell({ version }: AppShellProps): JSX.Element {
   const [episodeData, setEpisodeData] = useState<EpisodeData | null>(null)
 
   const hasEpisodeStarted = currentSceneId !== null
+
+  const allRecordLabels = useMemo(
+    () => episodeData?.records.map((r) => ({ id: r.managementId, label: r.title })) ?? [],
+    [episodeData],
+  )
 
   const transitionTo = useCallback((target: AppScreen) => {
     setIsTransitioning(true)
@@ -91,6 +98,20 @@ export function AppShell({ version }: AppShellProps): JSX.Element {
 
   const handleBackToTitle = useCallback(() => {
     setScreen('title')
+  }, [])
+
+  /** レポートからリプレイ */
+  const handleReportReplay = useCallback(() => {
+    const ep = useGameStore.getState().phase.currentEpisode
+    useGameStore.getState().resetEpisode(ep)
+    handleSelectEpisode(ep)
+  }, [handleSelectEpisode])
+
+  /** レポートからエピソード選択 */
+  const handleReportEpisodeSelect = useCallback(() => {
+    useGameStore.getState().resetEpisode(useGameStore.getState().phase.currentEpisode)
+    setEpisodeData(null)
+    setScreen('episode-select')
   }, [])
 
   const handleSaveLoadClose = useCallback(() => {
@@ -164,6 +185,14 @@ export function AppShell({ version }: AppShellProps): JSX.Element {
       <PeekingEffects />
       <OfuAnimation />
       <EndingView />
+      {evaluation && episodeData && (
+        <InvestigationReport
+          allRecordLabels={allRecordLabels}
+          episodeTitle={episodeData.title}
+          onReplay={handleReportReplay}
+          onEpisodeSelect={handleReportEpisodeSelect}
+        />
+      )}
       <Toast />
     </div>
   )

@@ -1,0 +1,46 @@
+{
+  "header": {
+    "title": "調 査 報 告 書",
+    "reportNumberPrefix": "INV-EP",
+    "reportDate": "報告日",
+    "investigator": "担当調査官: パテ太郎",
+    "client": "依頼人",
+    "case": "案件"
+  },
+  "axes": {
+    "thoroughness": "徹底度",
+    "reasoning": "推理力",
+    "efficiency": "効率性",
+    "curiosity": "好奇心"
+  },
+  "axisDescriptions": {
+    "thoroughnessTemplate": "全レコードの{rate}%を閲覧",
+    "reasoningTemplate": "正答率{rate}%",
+    "efficiencyTemplate": "検索{count}回",
+    "curiosityTemplate": "{count}件のサブストーリーを発見"
+  },
+  "rankComments": {
+    "S": "完璧な調査だ。何一つ見逃さなかった",
+    "A": "なかなかの調査だった",
+    "B": "まだ見落としがあるかもしれないな",
+    "C": "もう少し丁寧に調べてみろ"
+  },
+  "missedClues": {
+    "sectionTitle": "見逃した手がかり",
+    "countTemplate": "未発見の手がかり: {count}件",
+    "allFound": "全ての手がかりを発見しました",
+    "replayMotivation": "もう一度調査すれば、見つかるかもしれない"
+  },
+  "hintMode": {
+    "sectionTitle": "ヒント段階",
+    "solo": "自力捜査",
+    "partner": "相棒",
+    "guided": "指導"
+  },
+  "footer": {
+    "replay": "リプレイ",
+    "episodeSelect": "エピソード選択"
+  },
+  "sRankSeal": "極",
+  "detectiveBadge": "名探偵"
+}
