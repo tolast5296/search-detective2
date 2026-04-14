@@ -2,7 +2,8 @@
   "header": {
     "backButton": "← 戻る",
     "modeLabels": {
-      "text": "テキスト対比"
+      "text": "テキスト対比",
+      "timeline": "タイムライン対比"
     },
     "generateButton": "結果カード生成"
   },
@@ -16,7 +17,7 @@
   "judgment": {
     "match": "○一致",
     "mismatch": "×不一致",
-    "unknown": "\u25b3\u4e0d\u660e"
+    "unknown": "△不明"
   },
   "resultDialog": {
     "title": "照合結果",
