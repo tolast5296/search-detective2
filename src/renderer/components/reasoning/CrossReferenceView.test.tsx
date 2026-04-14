@@ -5,9 +5,8 @@ import { ComparisonTable } from './ComparisonTable'
 import { JudgmentRadio } from './JudgmentRadio'
 import { DiffHighlight } from './DiffHighlight'
 import { ResultSummaryDialog } from './ResultSummaryDialog'
-import type { CrossReferenceRow, ComparisonAnswer } from '@common/game-types'
+import type { CrossReferenceRow, ComparisonAnswer, CrossReferenceMode } from '@common/game-types'
 
-// gameStoreモック
 const mockSetRowJudgment = vi.fn()
 const mockCompleteCrossReference = vi.fn()
 const mockCloseCrossReference = vi.fn()
@@ -28,14 +27,16 @@ vi.mock('@renderer/stores/gameStore', () => ({
 }))
 
 let mockActiveSession: {
-  mode: 'text'
+  mode: CrossReferenceMode
   leftRecordId: string
   rightRecordId: string
   rows: CrossReferenceRow[]
+  timelineEvents?: unknown[]
+  gapHighlights?: unknown[]
 } | null = null
 
 const sampleRows: CrossReferenceRow[] = [
-  { fieldName: '出願人', leftValue: '山瀬 彩', rightValue: '山瀬 彩', judgment: null },
+  { fieldName: '出願人', leftValue: '山瀐 彩', rightValue: '山瀐 彩', judgment: null },
   { fieldName: '指定商品', leftValue: '和生菓子', rightValue: '洋菓子', judgment: null },
   { fieldName: '区分', leftValue: '第30類', rightValue: '第30類', judgment: null },
 ]
@@ -80,12 +81,9 @@ describe('CrossReferenceView', () => {
 
   it('全行判定完了で照合完了ボタンが活性化する', () => {
     render(<CrossReferenceView />)
-    // 3行分のラジオを選択（○一致の「○」ボタンを各行でクリック）
     const matchButtons = screen.getAllByRole('radio', { name: '○一致' })
     matchButtons.forEach((btn) => fireEvent.click(btn))
-
     const completeButtons = screen.getAllByText('照合完了')
-    // ヘッダー側のボタンが活性化
     const headerBtn = completeButtons.find((btn) => !btn.closest('button')?.disabled)
     expect(headerBtn).toBeDefined()
   })
@@ -106,7 +104,7 @@ describe('ComparisonTable', () => {
     expect(screen.getAllByText('出願人')).toHaveLength(2)
     expect(screen.getAllByText('指定商品')).toHaveLength(2)
     expect(screen.getAllByText('区分')).toHaveLength(2)
-    expect(screen.getAllByText('山瀬 彩').length).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByText('山瀐 彩').length).toBeGreaterThanOrEqual(1)
     expect(screen.getByText('和生菓子')).toBeInTheDocument()
   })
 
