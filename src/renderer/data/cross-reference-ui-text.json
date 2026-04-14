@@ -31,11 +31,12 @@
   "visual": {
     "sideBySide": "並べて表示",
     "overlay": "重ね合わせ表示",
-    "opacityLabel": "不透明度",
-    "annotationDelete": "削除",
-    "maxAnnotations": "最大10個まで作成可能です",
-    "similar": "類似",
-    "dissimilar": "非類似",
-    "pending": "判断保留"
+    "opacityLabel": "透過度",
+    "annotationTool": "丸囲みツール",
+    "annotationMax": "注目領域は最大10個まで作成可能です",
+    "deleteHint": "Deleteキーで削除",
+    "similarLabel": "類似",
+    "dissimilarLabel": "非類似",
+    "pendingLabel": "判断保留"
   }
 }
