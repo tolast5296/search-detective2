@@ -7,7 +7,7 @@ import type { EvaluationMetrics } from '@common/game-types'
 const allRecordLabels = [
   { id: 'R-TM1-01', label: '九十九屋商標' },
   { id: 'R-TM1-02', label: '先行商標A' },
-  { id: 'R-TM1-03', label: '暫簾分け証拠' },
+  { id: 'R-TM1-03', label: '暖簾分け証拠' },
 ]
 
 const mockEvaluation: EvaluationMetrics = {
