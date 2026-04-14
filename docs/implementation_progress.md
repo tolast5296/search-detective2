@@ -105,7 +105,7 @@
 - [x] #161 PlaytimeTracker: プレイ時間計測ロジック実装
 - [x] #162 AppPackaging: Electron パッケージング・配布ビルド設定
 - [x] #164 EpisodeUnlock: エピソード解放・クリア進捗永続化
-- [ ] #165 ZoomScaling: 解像度対応・DPIスケーリング実装
+- [x] #165 ZoomScaling: 解像度対応・DPIスケーリング実装
 - [x] #167 CrossEpisodeRecords: 横断レコード・ノイズデータJSON実装
 
 ## Extended（マイルストーン E1-E5）
