@@ -240,6 +240,28 @@ export interface RebuttalState {
   cooperativeText: string
 }
 
+/** サブストーリー定義（search_database_spec.md §4） */
+export interface SubStoryDef {
+  id: string
+  title: string
+  participantRecordIds: string[]
+  rewardText: string
+}
+
+/** 自由捜査状態（game_design_spec.md §3.5.6） */
+export interface FreeInvestigationState {
+  discoveredNoiseRecordIds: string[]
+  subStoryProgress: Record<string, { discovered: number; total: number; isComplete: boolean }>
+}
+
+/** 事件簿タイムラインエントリ */
+export interface EventLogEntry {
+  id: string
+  type: 'noise-record' | 'sub-story-complete'
+  label: string
+  discoveredAt: number
+}
+
 /** 探偵評価メトリクス [Extended]（state_management.md §4.1） */
 export interface EvaluationMetrics {
   thoroughness: 1 | 2 | 3
@@ -283,6 +305,8 @@ export interface GameState {
   activeRebuttal: RebuttalState | null
   evaluation: EvaluationMetrics | null
   hintMode: HintMode
+  freeInvestigation: FreeInvestigationState
+  eventLog: EventLogEntry[]
   /** セッション開始時刻（transient: セーブ対象外） */
   sessionStartTime: number | null
 }

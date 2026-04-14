@@ -35,6 +35,8 @@ export function buildSaveData(
     activeRebuttal: gameState.activeRebuttal,
     evaluation: gameState.evaluation,
     hintMode: gameState.hintMode,
+    freeInvestigation: gameState.freeInvestigation,
+    eventLog: gameState.eventLog,
   }
 
   const search: Record<string, unknown> = {

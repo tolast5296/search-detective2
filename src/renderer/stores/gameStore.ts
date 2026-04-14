@@ -20,6 +20,9 @@ import type {
   RebuttalEvent,
   RebuttalState,
   EvaluationMetrics,
+  FreeInvestigationState,
+  EventLogEntry,
+  SubStoryDef,
 } from '@common/game-types'
 import type { EpisodeScript } from '@common/ipc-types'
 import { setLoadedScenes, findScene, resetLoadedScenes } from '@renderer/stores/novelSceneCache'
@@ -32,6 +35,7 @@ import {
   determineRebuttalTransition,
 } from '@renderer/logic/rebuttal'
 import { calculateElapsedTime, addPlaytime } from '@renderer/logic/playtimeTracker'
+import { calculateSubStoryProgress } from '@renderer/logic/freeInvestigation'
 
 /** gameStore アクション型 */
 export interface GameActions {
@@ -75,6 +79,12 @@ export interface GameActions {
   startSession: () => void
   pauseSession: () => void
   setEvaluation: (metrics: EvaluationMetrics) => void
+  discoverNoiseRecord: (
+    recordId: string,
+    label: string,
+    subStoryDefinitions: SubStoryDef[],
+    now: number,
+  ) => void
 }
 
 const initialPhase: PhaseState = {
@@ -119,6 +129,11 @@ const initialCrossReference: CrossReferenceState = {
   completedResults: [],
 }
 
+const initialFreeInvestigation: FreeInvestigationState = {
+  discoveredNoiseRecordIds: [],
+  subStoryProgress: {},
+}
+
 export const initialGameState: GameState = {
   phase: initialPhase,
   progress: initialProgress,
@@ -129,6 +144,8 @@ export const initialGameState: GameState = {
   activeRebuttal: null,
   evaluation: null,
   hintMode: 'partner' as HintMode,
+  freeInvestigation: initialFreeInvestigation,
+  eventLog: [] as EventLogEntry[],
   sessionStartTime: null,
 }
 
@@ -151,6 +168,8 @@ export const useGameStore = create<GameState & GameActions>()(
             crossReference: initialCrossReference,
             activeRebuttal: null,
             evaluation: null,
+            freeInvestigation: initialFreeInvestigation,
+            eventLog: [],
             sessionStartTime: null,
           },
           false,
@@ -658,6 +677,54 @@ export const useGameStore = create<GameState & GameActions>()(
 
       endRebuttal: () => {
         set({ activeRebuttal: null }, false, 'endRebuttal')
+      },
+
+      discoverNoiseRecord: (
+        recordId: string,
+        label: string,
+        subStoryDefinitions: SubStoryDef[],
+        now: number,
+      ) => {
+        const { freeInvestigation, eventLog } = get()
+        if (freeInvestigation.discoveredNoiseRecordIds.includes(recordId)) return
+
+        const updatedIds = [...freeInvestigation.discoveredNoiseRecordIds, recordId]
+        const updatedProgress = { ...freeInvestigation.subStoryProgress }
+        const newEntries: EventLogEntry[] = [
+          {
+            id: `event-noise-${recordId}`,
+            type: 'noise-record',
+            label,
+            discoveredAt: now,
+          },
+        ]
+
+        for (const ss of subStoryDefinitions) {
+          const progress = calculateSubStoryProgress(ss, updatedIds)
+          const wasPreviouslyComplete = freeInvestigation.subStoryProgress[ss.id]?.isComplete
+          updatedProgress[ss.id] = progress
+
+          if (progress.isComplete && !wasPreviouslyComplete) {
+            newEntries.push({
+              id: `event-ss-${ss.id}`,
+              type: 'sub-story-complete',
+              label: ss.title,
+              discoveredAt: now,
+            })
+          }
+        }
+
+        set(
+          {
+            freeInvestigation: {
+              discoveredNoiseRecordIds: updatedIds,
+              subStoryProgress: updatedProgress,
+            },
+            eventLog: [...eventLog, ...newEntries],
+          },
+          false,
+          'discoverNoiseRecord',
+        )
       },
 
       startSession: () => {

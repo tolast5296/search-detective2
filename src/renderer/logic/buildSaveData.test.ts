@@ -37,6 +37,8 @@ function createGameState(overrides?: Partial<GameState>): GameState {
     activeRebuttal: null,
     evaluation: null,
     hintMode: 'partner',
+    freeInvestigation: { discoveredNoiseRecordIds: [], subStoryProgress: {} },
+    eventLog: [],
     sessionStartTime: null,
     ...overrides,
   }
