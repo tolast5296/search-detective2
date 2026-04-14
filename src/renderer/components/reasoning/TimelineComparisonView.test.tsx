@@ -15,11 +15,46 @@ const d20240601 = new Date('2024-06-01').getTime()
 const d20240801 = new Date('2024-08-01').getTime()
 
 const sampleEvents: TimelineEvent[] = [
-  { id: 'ev1', date: '2024-02頃', dateValue: d20240201, label: '開店準備', source: '証言', subject: 'B' },
-  { id: 'ev2', date: '2024-04-08', dateValue: d20240408, label: '入院', source: '証言', subject: 'B' },
-  { id: 'ev3', date: '2024-04-15', dateValue: d20240415, label: '出願', source: 'R-TM1-01', subject: 'A' },
-  { id: 'ev4', date: '2024-06頃', dateValue: d20240601, label: '復帰', source: '証言', subject: 'B' },
-  { id: 'ev5', date: '2024-08頃', dateValue: d20240801, label: '開店', source: '証言', subject: 'B' },
+  {
+    id: 'ev1',
+    date: '2024-02頃',
+    dateValue: d20240201,
+    label: '開店準備',
+    source: '証言',
+    subject: 'B',
+  },
+  {
+    id: 'ev2',
+    date: '2024-04-08',
+    dateValue: d20240408,
+    label: '入院',
+    source: '証言',
+    subject: 'B',
+  },
+  {
+    id: 'ev3',
+    date: '2024-04-15',
+    dateValue: d20240415,
+    label: '出願',
+    source: 'R-TM1-01',
+    subject: 'A',
+  },
+  {
+    id: 'ev4',
+    date: '2024-06頃',
+    dateValue: d20240601,
+    label: '復帰',
+    source: '証言',
+    subject: 'B',
+  },
+  {
+    id: 'ev5',
+    date: '2024-08頃',
+    dateValue: d20240801,
+    label: '開店',
+    source: '証言',
+    subject: 'B',
+  },
 ]
 
 const sampleGapHighlights: TimelineGapHighlight[] = [
@@ -27,7 +62,12 @@ const sampleGapHighlights: TimelineGapHighlight[] = [
 ]
 
 const sampleRows: CrossReferenceRow[] = [
-  { fieldName: '洋菓子店の開店時期', leftValue: '（出願なし）', rightValue: '2024-02頃', judgment: null },
+  {
+    fieldName: '洋菓子店の開店時期',
+    leftValue: '（出願なし）',
+    rightValue: '2024-02頃',
+    judgment: null,
+  },
   { fieldName: '入院〜出願の間隔', leftValue: '1週間後', rightValue: '—', judgment: null },
   { fieldName: '開店〜出願の間隔', leftValue: '2ヶ月の空白', rightValue: '—', judgment: null },
 ]
