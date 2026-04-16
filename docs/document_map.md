@@ -51,7 +51,8 @@ docs/evaluation/
 ├── document_management_evaluation_v2.md   — 文書管理評価（第2回、4.5/5.0）
 ├── claude_md_evaluation.md                — CLAUDE.md肥大化評価レポート
 ├── implementation_readiness_evaluation.md — 実装移行準備評価（第1回・判定B）
-└── implementation_readiness_evaluation_v2.md — 実装移行準備評価（第2回・判定A）
+├── implementation_readiness_evaluation_v2.md — 実装移行準備評価（第2回・判定A）
+└── comprehensive_document_system_remediation_plan.md — 文書体系是正計画書（Phase 1〜4構成）
 ```
 
 ## 5. 技術詳細
@@ -145,4 +146,5 @@ docs/ui/
 
 | 日付 | 変更内容 |
 |------|---------|
+| 2026-04-16 | §4 に文書体系是正計画書を追記 |
 | 2026-04-13 | CLAUDE.md から分離して新規作成。カテゴリ別構成に再編 |
