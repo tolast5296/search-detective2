@@ -88,6 +88,16 @@
 - Read ツールは構造の把握や少量の確認に使い、大量のテキスト操作には使わない
 - ドキュメント横断の情報収集には `scripts/` 配下の抽出スクリプトを使い、ファイル全体の読み込みを避けること
 
+### git push 失敗時の MCP フォールバック
+- `git push` が 503 等で失敗した場合、MCP `push_files` / `create_or_update_file` を代替経路とする
+- **MCP インライン安全上限: 推定 3,500 トークン（日本語 ~80行 / ~5KB）**。超過するとストリームアイドルタイムアウトが発生する
+- 上限を超えるファイルの対処優先順:
+  1. `git push` のリトライ（指数バックオフ 2s→4s→8s→16s、計4回）
+  2. PR を作成し `update_pull_request_branch` で main をマージ（対象ファイルが main に存在する場合）
+  3. 上限以下の複数ファイルに恒久分割（文書構造として妥当な場合のみ）
+  4. 次セッションへの引き継ぎ（未push コミットを引き継ぎプロンプトに明記）
+- MCP push 後は必ず `git fetch origin <branch> && git reset --hard origin/<branch>` でローカルを同期すること
+
 ## 技術スタック・開発コマンド
 - Electron + React + TypeScript（ESM）
 - パッケージマネージャ: pnpm / ビルド: electron-vite
